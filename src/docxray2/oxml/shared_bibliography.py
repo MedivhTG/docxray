@@ -3,13 +3,16 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.oxml.parser import Oxml
+from docxray2.schemas.schemas import SHARED_BIBLIOGRAPHY_SCHEMAS
 from docxray2.simple_types.shared_cst import ST_String
 from docxray2.xmlchemy import Content, Nsmap
 
 NSMAP: Nsmap = {"b": NAMESPACE.BIBLIOGRAPHY}
 
 
-class OxmlNSBibliography(Oxml, ns="b", nsmap=NSMAP):
+class OxmlNSBibliography(
+    Oxml, ns="b", nsmap=NSMAP, schemas=SHARED_BIBLIOGRAPHY_SCHEMAS
+):
     pass
 
 

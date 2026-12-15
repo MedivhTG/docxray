@@ -3,6 +3,7 @@ from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
+from docxray2.schemas.schemas import CORE_PROPERTIES_SCHEMAS
 from docxray2.xmlchemy import AttrOptional, Content, Nsmap
 from docxray2.xsd.primitives import XsdDateTime, XsdString
 
@@ -26,7 +27,12 @@ NSMAP: Nsmap = {
 }
 
 
-class OpcOxmlNSCoreProperties(OpcOxml, ns="cp", nsmap=NSMAP):
+class OpcOxmlNSCoreProperties(
+    OpcOxml,
+    ns="cp",
+    nsmap=NSMAP,
+    schemas=CORE_PROPERTIES_SCHEMAS,
+):
     pass
 
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
+from docxray2.schemas.schemas import SHARED_DPE_SCHEMAS
 from docxray2.xmlchemy import Content
 from docxray2.xsd.primitives import XsdBoolean, XsdInt, XsdString
 
@@ -14,7 +15,9 @@ NSMAP = {
 }
 
 
-class OxmlNSDocumentPropertiesExtended(Oxml, nsmap=NSMAP):
+class OxmlNSDocumentPropertiesExtended(
+    Oxml, nsmap=NSMAP, schemas=SHARED_DPE_SCHEMAS
+):
     pass
 
 

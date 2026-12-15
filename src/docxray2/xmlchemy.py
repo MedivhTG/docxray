@@ -6,7 +6,8 @@ from abc import abstractmethod
 from typing import Any, ClassVar, Literal, Self, TypeVar
 
 from lxml import etree
-from typing_extensions import Sentinel
+from xsdkit import AttributeUse, Child, Element, SchemaSet, Type
+from xsdkit.typing import XsdValue
 
 from .exceptions import (
     OxmlAttrOptionalError,
@@ -22,13 +23,46 @@ from .xsd.exceptions import XsdStringifyError, XsdValidationError
 from .xsd.primitives import XsdAnySimpleType
 from .xsd.simple_type import SimpleType
 
-MISSING = Sentinel("MISSING")
 T = TypeVar("T")
 ELM_T = TypeVar("ELM_T", bound="BaseOxmlElement")
 
 type Nsmap = dict[str | None, str]
 type NsmapMode = Literal["single_ns_no_prefix", "single_ns", "full_nsmap"]
 type Attrib = dict[str | etree.QName, Any]
+
+
+class _Registry:
+    _attrs_map: dict[type[BaseOxmlElement], dict[str, Attr]] = {}
+    _elm_schemas: dict[type[BaseOxmlElement], Type | Element | Child] = {}
+
+    @classmethod
+    def attrs(cls, elm_cls: type[BaseOxmlElement]) -> dict[str, Attr]:
+        merged: dict[str, Attr] = {}
+        for base in reversed(elm_cls.__mro__):
+            merged.update(cls._attrs_map.get(base, {}))
+        return merged
+
+    @classmethod
+    def register_attr(
+        cls, elm_cls: type[BaseOxmlElement], name: str, attr: Attr
+    ) -> None:
+        attr_map = cls._attrs_map.get(elm_cls)
+        if attr_map:
+            attr_map[name] = attr
+        else:
+            cls._attrs_map[elm_cls] = {name: attr}
+
+    @classmethod
+    def set_schema(
+        cls, elm_cls: type[BaseOxmlElement], schema: Element | Child | Type
+    ) -> None:
+        cls._elm_schemas[elm_cls] = schema
+
+    @classmethod
+    def get_schema(
+        cls, elm_cls: type[BaseOxmlElement]
+    ) -> Type | Element | Child | None:
+        return cls._elm_schemas.get(elm_cls)
 
 
 class BaseOxmlElement(etree.ElementBase):
@@ -38,26 +72,7 @@ class BaseOxmlElement(etree.ElementBase):
     _tagname: ClassVar[str | None] = None
     _qname: ClassVar[etree.QName | None] = None
     _attrs: ClassVar[dict[str, Attr] | None] = None
-
-    class _Registry:
-        _attrs_map: dict[type[BaseOxmlElement], dict[str, Attr]] = {}
-
-        @classmethod
-        def attrs(cls, elm_cls: type[BaseOxmlElement]) -> dict[str, Attr]:
-            merged: dict[str, Attr] = {}
-            for base in reversed(elm_cls.__mro__):
-                merged.update(cls._attrs_map.get(base, {}))
-            return merged
-
-        @classmethod
-        def register_attr(
-            cls, elm_cls: type[BaseOxmlElement], name: str, attr: Attr
-        ) -> None:
-            attr_map = cls._attrs_map.get(elm_cls)
-            if attr_map:
-                attr_map[name] = attr
-            else:
-                cls._attrs_map[elm_cls] = {name: attr}
+    _schemas: ClassVar[SchemaSet | None] = None
 
     def __init_subclass__(
         cls,
@@ -65,10 +80,12 @@ class BaseOxmlElement(etree.ElementBase):
         nsmap: Nsmap | None = None,
         ns: str | None = None,
         tag: str | None = None,
+        schemas: SchemaSet | None = None,
     ) -> None:
         super().__init_subclass__()
         cls._register_elm(nslookup, nsmap, ns, tag)
         cls._register_attrs()
+        cls._resolve_schemas(schemas)
 
     def __repr__(self) -> str:
         # Now we can watch right cls name in debug
@@ -89,12 +106,14 @@ class BaseOxmlElement(etree.ElementBase):
     def all(self, *elements: type[ELM_T]) -> list[ELM_T]:
         return list(self.iterchildren(*[e.qname() for e in elements]))  # type: ignore[arg-type]
 
-    def one_or_none(self, element: type[ELM_T]) -> ELM_T | None:
-        return next(self.iterchildren(element.qname(), reversed=True), None)  # type: ignore[return-value]
+    def one_or_none(
+        self, element: type[ELM_T], get_last: bool = False
+    ) -> ELM_T | None:
+        return next(self.iterchildren(element.qname(), reversed=get_last), None)  # type: ignore[return-value]
 
-    def one(self, element: type[ELM_T]) -> ELM_T:
+    def one(self, element: type[ELM_T], get_last: bool = False) -> ELM_T:
         found_elm = next(
-            self.iterchildren(element.qname(), reversed=True), None
+            self.iterchildren(element.qname(), reversed=get_last), None
         )
         if found_elm is None:
             raise OxmlExactlyOneError(
@@ -112,7 +131,7 @@ class BaseOxmlElement(etree.ElementBase):
 
     def sequence(
         self,
-        *descriptions: tuple[
+        *content: tuple[
             type[ELM_T],
             int,
             int | Literal["unbounded"],
@@ -121,7 +140,7 @@ class BaseOxmlElement(etree.ElementBase):
         hits: dict[type[BaseOxmlElement], dict[str, Any]] = {}
         selectors: set[etree.QName] = set()
         sequence_indexes: dict[type[BaseOxmlElement], int] = {}
-        for i, desc in enumerate(descriptions):
+        for i, desc in enumerate(content):
             elm_cls, min_occurs, max_occurs = desc
             hits[elm_cls] = {
                 "min": min_occurs,
@@ -208,39 +227,39 @@ class BaseOxmlElement(etree.ElementBase):
     def remove_child(self, element: BaseOxmlElement) -> None:
         return self.remove(element)  # pyright: ignore[reportArgumentType]
 
-    def _attr_required(
-        self,
-        name: str | etree.QName,
-        simple_type: type[SimpleType[T]] = XsdAnySimpleType[str],  # type: ignore[assignment]
-        fixed: str | None = None,
-    ) -> T:
-        value = self.get(name, MISSING)
-        if value is MISSING:
+    def _attr_required(self, attr: AttrRequired) -> XsdValue:
+        lexical = self.get(attr.qname)
+        if lexical is None:
             raise OxmlAttrRequiredError(
-                f"Cannot get required attribute `{name}` from `{self.__class__}`: missing"
+                f"Cannot get required attribute `{attr.name}` from `{self.__class__}`: missing"
             )
-        if fixed is not None and value != fixed:
+        if attr.fixed is not None and lexical != attr.fixed:
             raise OxmlAttrRequiredError(
-                f"Cannot get required attribute `{name}` from `{self.__class__}`: value must equals to `{fixed}`, got `{value}`"
+                f"Cannot get required attribute `{attr.name}` from `{self.__class__}`: value must equals to `{attr.fixed}`, got `{lexical}`"
             )
-        return simple_type.validate_schema(
-            value  # pyright: ignore[reportArgumentType]
-        )
+        if attr.schema:
+            try:
+                return attr.schema.type.validate(lexical)
+            except ValueError as e:
+                raise OxmlAttrRequiredError(
+                    f"Cannot get required attribute `{attr.name}` from `{self.__class__}`: `{e}`"
+                )
+        return lexical
 
-    def _attr_optional(
-        self,
-        name: str | etree.QName,
-        simple_type: type[SimpleType[T]] = XsdAnySimpleType[str],  # type: ignore[assignment]
-        default: str | None = None,
-    ) -> T | None:
-        value = self.get(name, MISSING)
-        if value is MISSING:
-            if default is not None:
-                return simple_type.validate_schema(default)
-            return None
-        return simple_type.validate_schema(
-            value  # pyright: ignore[reportArgumentType]
-        )
+    def _attr_optional(self, attr: AttrOptional) -> XsdValue | None:
+        lexical = self.get(attr.qname)
+        if lexical is None:
+            if attr.default is None:
+                return None
+            lexical = attr.default
+        if attr.schema:
+            try:
+                return attr.schema.type.validate(lexical)
+            except ValueError as e:
+                raise OxmlAttrOptionalError(
+                    f"Cannot get optional attribute `{attr.name}` from `{self.__class__}`: `{e}`"
+                )
+        return lexical
 
     @classmethod
     def qname(cls) -> etree.QName:
@@ -346,14 +365,62 @@ class BaseOxmlElement(etree.ElementBase):
     @classmethod
     def _register_attrs(cls) -> None:
         if cls._qname is not None:
-            for attr_name, attr in cls._Registry.attrs(cls).items():
+            for attr_name, attr in _Registry.attrs(cls).items():
                 attr.compute_qname()
                 if cls._attrs is None:
                     cls._attrs = {}
                 cls._attrs[attr_name] = attr
 
+    @classmethod
+    def _resolve_schemas(cls, schemas: SchemaSet | None = None) -> None:
+        if schemas is not None:
+            cls._schemas = schemas
+        if cls._schemas is None:
+            return
+        schemas = cls._schemas
+        current_schema: Type | Element | Child | None = None
+        if cls._tagname is None:
+            name = cls.__name__
+            if not name.startswith("CT_"):
+                return
+            nsmap = cls._nsmap or {}
+            ns = nsmap.get(cls._namespace)
+            tuple_name = (ns, name)
+            for type_schema in schemas.types:
+                if type_schema.name == tuple_name:
+                    current_schema = type_schema
+                    break
+        else:
+            qn = cls.qname()
+            tuple_name = (qn.namespace, qn.localname)
+            for element_schema in schemas.elements:
+                if element_schema.name == tuple_name:
+                    current_schema = element_schema
+                    break
+            for type_schema in schemas.types:
+                for child_schema in type_schema.children:
+                    if child_schema.name == tuple_name:
+                        current_schema = child_schema
+                        break
+        if current_schema is None:
+            return
+        _Registry.set_schema(cls, current_schema)
+        attr_schemas = {a.name: a for a in current_schema.attributes}
+        for attr in cls.attributes().values():
+            if attr._qname is None:
+                continue
+            attr_qn = attr._qname
+            attr_schema = attr_schemas.get(
+                (attr_qn.namespace, attr_qn.localname)
+            )
+            if attr_schema:
+                attr.set_schema(attr_schema)
+
 
 class Attr:
+    def __init__(self, attr_name: str) -> None:
+        self._attr_name = attr_name
+
     def __set_name__(self, owner: type[BaseOxmlElement], name: str) -> None:
         if not issubclass(owner, BaseOxmlElement):
             raise TypeError(
@@ -362,14 +429,28 @@ class Attr:
         self.owner = owner
         self.name = name
         self._qname: etree.QName | None = None
-        owner._Registry.register_attr(owner, name, self)
+        self._schema: AttributeUse | None = None
+        _Registry.register_attr(owner, name, self)
+
+    @property
+    def schema(self) -> AttributeUse | None:
+        return self._schema
+
+    @property
+    def qname(self) -> etree.QName:
+        if self._qname is None:
+            self._qname = qname(self.owner._nsmap or {}, self._attr_name)
+        return self._qname
+
+    def set_schema(self, schema: AttributeUse) -> None:
+        self._schema = schema
+
+    def compute_qname(self) -> None:
+        self._compute_qname(self._attr_name)
 
     def _compute_qname(self, attr_name: str) -> None:
         if self._qname is None and self.owner._nsmap is not None:
             self._qname = qname(self.owner._nsmap, attr_name)
-
-    @abstractmethod
-    def compute_qname(self) -> None: ...
 
 
 class AttrRequired[T](Attr):
@@ -379,25 +460,16 @@ class AttrRequired[T](Attr):
         simple_type: type[SimpleType[T]] = XsdAnySimpleType[str],  # type: ignore[assignment]
         fixed: str | None = None,
     ) -> None:
-        self._attr_name = attr_name
+        super().__init__(attr_name)
         self.simple_type = simple_type
         self.fixed = fixed
-
-    @property
-    def qname(self) -> etree.QName:
-        if self._qname is None:
-            self._qname = qname(self.owner._nsmap or {}, self._attr_name)
-        return self._qname
-
-    def compute_qname(self) -> None:
-        self._compute_qname(self._attr_name)
 
     def __get__(
         self, element: BaseOxmlElement | None, owner: type | None = None
     ) -> T:
         if element is None:
             return self  # type: ignore[return-value]
-        return element._attr_required(self.qname, self.simple_type, self.fixed)
+        return element._attr_required(self)  # type: ignore[return-value]
 
     def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
         if element is None:
@@ -405,13 +477,14 @@ class AttrRequired[T](Attr):
         if py_value is None:
             raise ValueError("Required attribute cannot be set as None!")
         try:
-            xml_value = self.simple_type.stringify(py_value)
-            self.simple_type.validate_schema(xml_value)
-        except (XsdValidationError, XsdStringifyError) as e:
+            lexical = self.simple_type.stringify(py_value)
+            if self.schema:
+                self.schema.type.validate(lexical)
+        except (ValueError, XsdStringifyError) as e:
             raise OxmlAttrRequiredError(
                 f"Cannot set required attribute `{self.qname}` to `{element.__class__}`: `{e}`"
             )
-        element.set(self.qname, xml_value)
+        element.set(self.qname, lexical)
 
 
 class AttrOptional[T](Attr):
@@ -421,27 +494,16 @@ class AttrOptional[T](Attr):
         simple_type: type[SimpleType[T]] = XsdAnySimpleType[str],  # type: ignore[assignment]
         default: str | None = None,
     ) -> None:
-        self._attr_name = attr_name
+        super().__init__(attr_name)
         self.simple_type = simple_type
         self.default = default
-
-    @property
-    def qname(self) -> etree.QName:
-        if self._qname is None:
-            self._qname = qname(self.owner._nsmap or {}, self._attr_name)
-        return self._qname
-
-    def compute_qname(self) -> None:
-        self._compute_qname(self._attr_name)
 
     def __get__(
         self, element: BaseOxmlElement | None, owner: type | None = None
     ) -> T | None:
         if element is None:
             return self  # type: ignore[return-value]
-        return element._attr_optional(
-            self.qname, self.simple_type, self.default
-        )
+        return element._attr_optional(self)  # type: ignore[return-value]
 
     def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
         if element is None:
@@ -450,13 +512,14 @@ class AttrOptional[T](Attr):
             element.attrib.pop(self.qname, None)
             return
         try:
-            xml_value = self.simple_type.stringify(py_value)
-            self.simple_type.validate_schema(xml_value)
-        except (XsdValidationError, XsdStringifyError) as e:
+            lexical = self.simple_type.stringify(py_value)
+            if self.schema:
+                self.schema.type.validate(lexical)
+        except (ValueError, XsdStringifyError) as e:
             raise OxmlAttrOptionalError(
                 f"Cannot set optional attribute `{self.qname}` to `{element.__class__}`: `{e}`"
             )
-        element.set(self.qname, xml_value)
+        element.set(self.qname, lexical)
 
 
 class Content[T]:

@@ -4,6 +4,7 @@ from decimal import Decimal
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
+from docxray2.schemas.schemas import SHARED_DPVT_SCHEMAS
 from docxray2.simple_types.shared_cst import ST_Guid
 from docxray2.simple_types.shared_dpvt import (
     ST_ArrayBaseType,
@@ -35,7 +36,9 @@ from .parser import Oxml
 NSMAP: Nsmap = {None: NAMESPACE.VARIANT_TYPES}
 
 
-class OxmlNSDocumentPropertiesVariantTypes(Oxml, nsmap=NSMAP):
+class OxmlNSDocumentPropertiesVariantTypes(
+    Oxml, nsmap=NSMAP, schemas=SHARED_DPVT_SCHEMAS
+):
     pass
 
 

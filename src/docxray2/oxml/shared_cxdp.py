@@ -3,6 +3,7 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.oxml.parser import Oxml
+from docxray2.schemas.schemas import SHARED_CXDP_SCHEMAS
 from docxray2.simple_types.shared_cst import ST_Guid
 from docxray2.xmlchemy import AttrRequired, Nsmap
 from docxray2.xsd.primitives import XsdString
@@ -10,7 +11,9 @@ from docxray2.xsd.primitives import XsdString
 NSMAP: Nsmap = {"ds": NAMESPACE.CUSTOM_XML}
 
 
-class OxmlNSCustomXmlDataProperties(Oxml, ns="ds", nsmap=NSMAP):
+class OxmlNSCustomXmlDataProperties(
+    Oxml, ns="ds", nsmap=NSMAP, schemas=SHARED_CXDP_SCHEMAS
+):
     pass
 
 

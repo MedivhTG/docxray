@@ -3,6 +3,7 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE_URI
 from docxray2.opc.xsd.content_types import ST_ContentType, ST_Extension
+from docxray2.schemas.schemas import CONTENT_TYPES_SCHEMAS
 from docxray2.xmlchemy import AttrRequired, Nsmap
 from docxray2.xsd.primitives import XsdAnyUri
 
@@ -11,7 +12,9 @@ from .parser import OpcOxml
 NSMAP: Nsmap = {None: NAMESPACE_URI.MEDIA_TYPES_STREAM}
 
 
-class OpcOxmlNSMediaTypesStream(OpcOxml, nsmap=NSMAP):
+class OpcOxmlNSMediaTypesStream(
+    OpcOxml, nsmap=NSMAP, schemas=CONTENT_TYPES_SCHEMAS
+):
     pass
 
 
