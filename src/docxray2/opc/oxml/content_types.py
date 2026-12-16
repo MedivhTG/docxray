@@ -20,11 +20,11 @@ class OpcOxmlNSMediaTypesStream(
 class CT_Types(OpcOxmlNSMediaTypesStream):
     @property
     def defaults(self) -> list[E_Default]:
-        return self.all(E_Default)
+        return self.many(E_Default)
 
     @property
     def overrides(self) -> list[E_Override]:
-        return self.all(E_Override)
+        return self.many(E_Override)
 
 
 class CT_Default(OpcOxmlNSMediaTypesStream):

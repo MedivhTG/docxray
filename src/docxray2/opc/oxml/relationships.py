@@ -21,7 +21,7 @@ class OpcOxmlNSRelationships(
 class CT_Relationships(OpcOxmlNSRelationships):
     @property
     def relationships(self) -> list[E_Relationship]:
-        return self.all(E_Relationship)
+        return self.many(E_Relationship)
 
 
 class CT_Relationship(OpcOxmlNSRelationships):

@@ -5,7 +5,7 @@ from __future__ import annotations
 from docxray2.ns import NAMESPACE
 from docxray2.schemas.schemas import CORE_PROPERTIES_SCHEMAS
 from docxray2.serializers import xs_datetime
-from docxray2.xmlchemy import AttrOptional, Content, Nsmap
+from docxray2.xmlchemy import AttrOptional, Nsmap, Text
 
 from .dublin_core import (
     E_Created,
@@ -100,16 +100,16 @@ class CT_CoreProperties(OpcOxmlNSCoreProperties):
 
 # MIXED
 class CT_Keywords(OpcOxmlNSCoreProperties):
-    content = Content()
+    content = Text()
 
     @property
     def keywords(self) -> list[E_Value]:
-        return self.all(E_Value)
+        return self.many(E_Value)
 
 
 class CT_Keyword(OpcOxmlNSCoreProperties):
     lang = AttrOptional("xml:lang")
-    content = Content()
+    content = Text()
 
 
 # -------------------- ELEMENTS --------------------
@@ -120,11 +120,11 @@ class E_CoreProperties(CT_CoreProperties, tag="coreProperties"):
 
 
 class E_Category(OpcOxmlNSCoreProperties, tag="category"):
-    content = Content()
+    content = Text()
 
 
 class E_ContentStatus(OpcOxmlNSCoreProperties, tag="contentStatus"):
-    content = Content()
+    content = Text()
 
 
 class E_Keywords(CT_Keywords, tag="keywords"):
@@ -136,16 +136,16 @@ class E_Value(CT_Keyword, tag="value"):
 
 
 class E_LastModifiedBy(OpcOxmlNSCoreProperties, tag="lastModifiedBy"):
-    content = Content()
+    content = Text()
 
 
 class E_LastPrinted(OpcOxmlNSCoreProperties, tag="lastPrinted"):
-    content = Content(xs_datetime)
+    content = Text(xs_datetime)
 
 
 class E_Revision(OpcOxmlNSCoreProperties, tag="revision"):
-    content = Content()
+    content = Text()
 
 
 class E_Version(OpcOxmlNSCoreProperties, tag="version"):
-    content = Content()
+    content = Text()

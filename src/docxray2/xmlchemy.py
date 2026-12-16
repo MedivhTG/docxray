@@ -13,12 +13,8 @@ from xsdkit.typing import XsdValue
 from .exceptions import (
     OxmlAttrOptionalError,
     OxmlAttrRequiredError,
-    OxmlChoiceManyAtLeastOneError,
-    OxmlChoiceOneError,
     OxmlContentError,
-    OxmlExactlyOneError,
-    OxmlOneOrMoreError,
-    OxmlSequenceError,
+    OxmlSchemaValidationError,
 )
 from .serializers import xs_any
 
@@ -100,118 +96,76 @@ class BaseOxmlElement(etree.ElementBase):
     def full_text(self) -> str:
         return "".join(self.itertext())
 
-    def all(self, *elements: type[ELM_T]) -> list[ELM_T]:
+    def many(
+        self, *elements: type[ELM_T], force_validate: bool = False
+    ) -> list[ELM_T]:
+        self._validate_children(force_validate)
         return list(self.iterchildren(*[e.qname() for e in elements]))  # type: ignore[arg-type]
 
+    def one(
+        self,
+        element: type[ELM_T],
+        get_last: bool = False,
+    ) -> ELM_T:
+        return next(self.iterchildren(element.qname(), reversed=get_last))  # type: ignore[return-value]
+
     def one_or_none(
-        self, element: type[ELM_T], get_last: bool = False
+        self,
+        element: type[ELM_T],
+        get_last: bool = False,
     ) -> ELM_T | None:
         return next(self.iterchildren(element.qname(), reversed=get_last), None)  # type: ignore[return-value]
 
-    def one(self, element: type[ELM_T], get_last: bool = False) -> ELM_T:
-        found_elm = next(
-            self.iterchildren(element.qname(), reversed=get_last), None
-        )
-        if found_elm is None:
-            raise OxmlExactlyOneError(
-                f"Must be at least one element: `{element.qname()}`!"
-            )
-        return found_elm  # type: ignore[return-value]
-
-    def one_or_more(self, element: type[ELM_T]) -> list[ELM_T]:
-        found_elms = self.all(element)
-        if len(found_elms) < 1:
-            raise OxmlOneOrMoreError(
-                f"Must be at least one element: `{element.qname()}`!"
-            )
-        return found_elms
-
-    def sequence(
+    def one_of_elements(
         self,
-        *content: tuple[
-            type[ELM_T],
-            int,
-            int | Literal["unbounded"],
-        ],
-    ) -> list[ELM_T]:
-        hits: dict[type[BaseOxmlElement], dict[str, Any]] = {}
-        selectors: set[etree.QName] = set()
-        sequence_indexes: dict[type[BaseOxmlElement], int] = {}
-        for i, desc in enumerate(content):
-            elm_cls, min_occurs, max_occurs = desc
-            hits[elm_cls] = {
-                "min": min_occurs,
-                "max": max_occurs,
-                "result": [],
-            }
-            selectors.add(elm_cls.qname())
-            sequence_indexes[elm_cls] = i
-        for curr in self.iterchildren(*selectors):
-            prev = curr.getprevious()
-            if prev is not None:
-                # Normally it will never reach this clause, only in
-                # situation if you will forget to add tag description
-                # in method or schema is invalid
-                if prev.__class__ not in sequence_indexes:
-                    raise OxmlSequenceError(
-                        f"Element `{prev.qname()}` followed by `{curr.qname()}` while not passed in method or encountered in schema"
-                    )
-                if (
-                    sequence_indexes[prev.__class__]
-                    > sequence_indexes[curr.__class__]
-                ):
-                    raise OxmlSequenceError(
-                        f"Element `{prev.qname()}` followed by `{curr.qname()}` in wrong sequence"
-                    )
-            curr_hit = hits[curr.__class__]
-            if curr_hit["max"] == len(curr_hit["result"]):
-                raise OxmlSequenceError(
-                    f"Element `{curr.qname()}` reached maximum of occurencies but appeared more than {curr_hit["max"]}"
-                )
-            hits[curr.__class__]["result"].append(curr)
-        for elm_cls, hit in hits.items():  # type: ignore[assignment]
-            if hit["min"] > len(hit["result"]):
-                raise OxmlSequenceError(
-                    f"Element `{elm_cls.qname()}` must appear at least `{hit["min"]}`, got `{len(hit["result"])}`"
-                )
-        return [elm for hit in hits.values() for elm in hit["result"]]
-
-    def choice_one(self, *choices: type[ELM_T]) -> ELM_T:
-        found_elm = next(
-            self.iterchildren(*[ch.qname() for ch in choices], reversed=True),
-            None,
-        )
-        if found_elm is None:
-            raise OxmlChoiceOneError(
-                f"Must be at least one chosen element: `{[e.qname() for e in choices]}`"
+        *elements: type[ELM_T],
+        get_last: bool = False,
+    ) -> ELM_T:
+        return next(
+            self.iterchildren(
+                *[ch.qname() for ch in elements], reversed=get_last
             )
-        return found_elm  # type: ignore[return-value]
-
-    def choice_many_at_least_one(self, *choices: type[ELM_T]) -> list[ELM_T]:
-        found_lst = list(self.iterchildren(*[ch.qname() for ch in choices]))
-        if not found_lst:
-            raise OxmlChoiceManyAtLeastOneError(
-                f"Must be at least one chosen element in choice list: `{[e.qname() for e in choices]}`"
-            )
-        return found_lst  # type: ignore[return-value]
+        )  # type: ignore[return-value]
 
     def to_string(self) -> bytes:
         return etree.tostring(self)
 
-    def append_child(self, element: BaseOxmlElement) -> None:
-        return self.append(element)  # pyright: ignore[reportArgumentType]
+    def append_child(
+        self, element: BaseOxmlElement, force_validate: bool = True
+    ) -> None:
+        self.append(element)  # pyright: ignore[reportArgumentType]
+        try:
+            self._validate_children(force_validate)
+        except OxmlSchemaValidationError:
+            self.remove_child(element, False)
+            raise
 
-    def insert_child(self, index: int, element: BaseOxmlElement) -> None:
-        return self.insert(
-            index, element  # pyright: ignore[reportArgumentType]
-        )
+    def insert_child(
+        self, index: int, element: BaseOxmlElement, force_validate: bool = True
+    ) -> None:
+        self.insert(index, element)  # pyright: ignore[reportArgumentType]
+        try:
+            self._validate_children(force_validate)
+        except OxmlSchemaValidationError:
+            self.remove_child(element, False)
+            raise
 
     def replace_child(
-        self, old_element: BaseOxmlElement, new_element: BaseOxmlElement
+        self,
+        old_element: BaseOxmlElement,
+        new_element: BaseOxmlElement,
+        force_validate: bool = True,
     ) -> None:
-        return self.replace(
+        self.replace(
             old_element, new_element  # pyright: ignore[reportArgumentType]
         )
+        try:
+            self._validate_children(force_validate)
+        except OxmlSchemaValidationError:
+            self.replace(
+                new_element, old_element  # pyright: ignore[reportArgumentType]
+            )
+            raise
 
     def upsert_child(
         self, old_element: BaseOxmlElement | None, new_element: BaseOxmlElement
@@ -221,8 +175,35 @@ class BaseOxmlElement(etree.ElementBase):
         else:
             self.replace_child(old_element, new_element)
 
-    def remove_child(self, element: BaseOxmlElement) -> None:
-        return self.remove(element)  # pyright: ignore[reportArgumentType]
+    def remove_child(
+        self, element: BaseOxmlElement, force_validate: bool = True
+    ) -> None:
+        idx = self.index(element)  # pyright: ignore[reportArgumentType]
+        self.remove(element)  # pyright: ignore[reportArgumentType]
+        try:
+            self._validate_children(force_validate)
+        except OxmlSchemaValidationError:
+            self.insert_child(idx, element, False)
+            raise
+
+    def _validate_children(self, once: bool = True) -> None:
+        if not hasattr(self, "_validated"):
+            self._validated = False
+        if once is True and self._validated is True:
+            return
+        type_schema = _Registry.get_type_schema(self.__class__)
+        if type_schema is None:
+            self._validated = True
+            return
+        names = []
+        for child in self.iterchildren():
+            qn = child.qname()
+            names.append((qn.namespace, qn.localname))
+        try:
+            type_schema.accepts(names)
+        except ValueError as e:
+            raise OxmlSchemaValidationError(f"Schema validation fail: {e}")
+        self._validated = True
 
     def _attr_required(self, attr: AttrRequired) -> XsdValue:
         lexical = self.get(attr.qname)
@@ -258,7 +239,7 @@ class BaseOxmlElement(etree.ElementBase):
                 )
         return lexical
 
-    def _tag_content(self) -> XsdValue | None:
+    def _text(self) -> XsdValue | None:
         content = self.text
         if content is None:
             return None
@@ -520,7 +501,7 @@ class AttrOptional[T](Attr):
         element.set(self.qname, lexical)
 
 
-class Content[T]:
+class Text[T]:
     __slots__ = ("serializer",)
 
     def __init__(self, serializer: Callable[[T], str] = xs_any) -> None:  # type: ignore[assignment]
@@ -531,7 +512,7 @@ class Content[T]:
     ) -> T | None:
         if element is None:
             return self  # type: ignore[return-value]
-        return element._tag_content()  # type: ignore[return-value]
+        return element._text()  # type: ignore[return-value]
 
     def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
         if element is None:

@@ -23,7 +23,7 @@ class CT_DatastoreSchemaRef(OxmlNSCustomXmlDataProperties):
 class CT_DatastoreSchemaRefs(OxmlNSCustomXmlDataProperties):
     @property
     def schema_refs(self) -> list[E_SchemaRef]:
-        return self.all(E_SchemaRef)
+        return self.many(E_SchemaRef)
 
 
 class CT_DatastoreItem(OxmlNSCustomXmlDataProperties):

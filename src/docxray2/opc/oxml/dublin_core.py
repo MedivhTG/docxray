@@ -4,7 +4,7 @@
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.serializers import w3cdtf
-from docxray2.xmlchemy import AttrRequired, Content, Nsmap
+from docxray2.xmlchemy import AttrRequired, Nsmap, Text
 
 from .parser import OpcOxml
 
@@ -24,34 +24,34 @@ class OpcOxmlNSDublinCoreTerms(OpcOxml, ns="dcterms", nsmap=NSMAP):
 
 
 class CT_W3CDTF(OpcOxmlNSDublinCoreTerms):
-    content = Content(w3cdtf)
+    content = Text(w3cdtf)
 
 
 # -------------------- ELEMENTS --------------------
 
 
 class E_Creator(OpcOxmlNSDublinCore, tag="creator"):
-    content = Content()
+    content = Text()
 
 
 class E_Description(OpcOxmlNSDublinCore, tag="description"):
-    content = Content()
+    content = Text()
 
 
 class E_Identifier(OpcOxmlNSDublinCore, tag="identifier"):
-    content = Content()
+    content = Text()
 
 
 class E_Language(OpcOxmlNSDublinCore, tag="language"):
-    content = Content()
+    content = Text()
 
 
 class E_Subject(OpcOxmlNSDublinCore, tag="subject"):
-    content = Content()
+    content = Text()
 
 
 class E_Title(OpcOxmlNSDublinCore, tag="title"):
-    content = Content()
+    content = Text()
 
 
 class E_Created(CT_W3CDTF, tag="created"):
