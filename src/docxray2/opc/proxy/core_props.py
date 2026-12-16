@@ -227,7 +227,7 @@ class CoreProperties(OpcElementProxy[E_CoreProperties]):
             if value is None:
                 return
             elm = elm_cls.new()
-            elm.content = value  # type: ignore[attr-defined]
+            elm.content = value
             self.element.append_child(elm)
             return
         if value is None:

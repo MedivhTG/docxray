@@ -27,7 +27,7 @@ class CT_DatastoreSchemaRefs(OxmlNSCustomXmlDataProperties):
 
 
 class CT_DatastoreItem(OxmlNSCustomXmlDataProperties):
-    item_id = AttrRequired("ds:itemID")
+    itemID = AttrRequired("ds:itemID")
 
     @property
     def schema_refs(self) -> E_SchemaRefs | None:

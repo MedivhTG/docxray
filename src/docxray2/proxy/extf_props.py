@@ -257,7 +257,7 @@ class ExtentedProperties(
         top_vec_elm = None
         if top_size > 0:
             top_vec_elm = E_Vector.new()
-            top_vec_elm.base_type = SE_VECTOR_BASE_TYPE.LPSTR
+            top_vec_elm.baseType = SE_VECTOR_BASE_TYPE.LPSTR
             top_vec_elm.size = top_size
             for hg in value:
                 if not isinstance(hg, HeadingGroup):
@@ -277,7 +277,7 @@ class ExtentedProperties(
         hp_vec_elm = None
         if hp_size > 0:
             hp_vec_elm = E_Vector.new()
-            hp_vec_elm.base_type = SE_VECTOR_BASE_TYPE.VARIANT
+            hp_vec_elm.baseType = SE_VECTOR_BASE_TYPE.VARIANT
             hp_vec_elm.size = hp_size
             for hg in value:
                 name_vec_elm = E_Variant.new()
@@ -351,7 +351,7 @@ class ExtentedProperties(
             return
         vec_elm = E_Vector.new()
         vec_elm.size = len(value)
-        vec_elm.base_type = SE_VECTOR_BASE_TYPE.VARIANT
+        vec_elm.baseType = SE_VECTOR_BASE_TYPE.VARIANT
         for hlink_blob in value:
             blob_elm = E_Blob.new()
             blob_elm.content = hlink_blob
@@ -555,7 +555,7 @@ class ExtentedProperties(
             if value is None:
                 return
             elm = elm_cls.new()
-            elm.content = value  # type: ignore[attr-defined]
+            elm.content = value
             self.element.append_child(elm)
             return
         if value is None:

@@ -127,15 +127,15 @@ class BaseOxmlElement(etree.ElementBase):
         # Now we can watch right cls name in debug
         return super().__repr__().replace("Element", type(self).__name__, 1)
 
-    content = Text()
+    content = Text()  # type: ignore[var-annotated]
 
     def full_text(self) -> str:
         return "".join(self.itertext())
 
     def many(
-        self, *elements: type[ELM_T], force_validate: bool = False
+        self, *elements: type[ELM_T], force_validation: bool = False
     ) -> list[ELM_T]:
-        self._validate_children(force_validate)
+        self._validate_children(force_validation)
         return list(self.iterchildren(*[e.qname() for e in elements]))  # type: ignore[arg-type]
 
     def one(
@@ -167,21 +167,24 @@ class BaseOxmlElement(etree.ElementBase):
         return etree.tostring(self)
 
     def append_child(
-        self, element: BaseOxmlElement, force_validate: bool = True
+        self, element: BaseOxmlElement, force_validation: bool = True
     ) -> None:
         self.append(element)  # pyright: ignore[reportArgumentType]
         try:
-            self._validate_children(force_validate)
+            self._validate_children(force_validation)
         except OxmlSchemaValidationError:
             self.remove_child(element, False)
             raise
 
     def insert_child(
-        self, index: int, element: BaseOxmlElement, force_validate: bool = True
+        self,
+        index: int,
+        element: BaseOxmlElement,
+        force_validation: bool = True,
     ) -> None:
         self.insert(index, element)  # pyright: ignore[reportArgumentType]
         try:
-            self._validate_children(force_validate)
+            self._validate_children(force_validation)
         except OxmlSchemaValidationError:
             self.remove_child(element, False)
             raise
@@ -190,13 +193,13 @@ class BaseOxmlElement(etree.ElementBase):
         self,
         old_element: BaseOxmlElement,
         new_element: BaseOxmlElement,
-        force_validate: bool = True,
+        force_validation: bool = True,
     ) -> None:
         self.replace(
             old_element, new_element  # pyright: ignore[reportArgumentType]
         )
         try:
-            self._validate_children(force_validate)
+            self._validate_children(force_validation)
         except OxmlSchemaValidationError:
             self.replace(
                 new_element, old_element  # pyright: ignore[reportArgumentType]
@@ -212,12 +215,12 @@ class BaseOxmlElement(etree.ElementBase):
             self.replace_child(old_element, new_element)
 
     def remove_child(
-        self, element: BaseOxmlElement, force_validate: bool = True
+        self, element: BaseOxmlElement, force_validation: bool = True
     ) -> None:
         idx = self.index(element)  # pyright: ignore[reportArgumentType]
         self.remove(element)  # pyright: ignore[reportArgumentType]
         try:
-            self._validate_children(force_validate)
+            self._validate_children(force_validation)
         except OxmlSchemaValidationError:
             self.insert_child(idx, element, False)
             raise

@@ -66,7 +66,7 @@ class CT_Property(OxmlNSDocumentPropertiesCustom):
     fmtid = AttrRequired("fmtid")
     pid = AttrRequired("pid", xs_int)
     name = AttrOptional("name")
-    link_target = AttrOptional("linkTarget")
+    linkTarget = AttrOptional("linkTarget")
 
     @property
     def value(self) -> PropertyValue:

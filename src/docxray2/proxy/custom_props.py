@@ -89,7 +89,7 @@ class CustomProperties(
         prop_elm.fmtid = CUSTOM_PROPERTIES_GUID
         prop_elm.pid = next_pid
         prop_elm.name = name
-        prop_elm.link_target = link_target
+        prop_elm.linkTarget = link_target
         value_elm = self._prop_value_elm_by_type(value)
         value_elm.content = value
         prop_elm.append_child(value_elm)
@@ -211,7 +211,7 @@ class Property(
             )
         self._pid = self._validate_pid(element.pid)
         self._name = self._validate_name(element.name)
-        self._link_target = element.link_target
+        self._link_target = element.linkTarget
         self._elm_value, self._value = self._validate_value(
             element.value, self._link_target is not None
         )

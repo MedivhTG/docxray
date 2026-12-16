@@ -42,7 +42,7 @@ class CT_Null(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
-    base_type = AttrRequired("baseType")
+    baseType = AttrRequired("baseType")
     size = AttrRequired("size", xs_unsigned_int)
 
     @property
@@ -72,9 +72,9 @@ class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Array(OxmlNSDocumentPropertiesVariantTypes):
-    l_bounds = AttrRequired("lBounds", xs_int)
-    u_bounds = AttrRequired("uBounds", xs_int)
-    base_type = AttrRequired("baseType")
+    lBounds = AttrRequired("lBounds", xs_int)
+    uBounds = AttrRequired("uBounds", xs_int)
+    baseType = AttrRequired("baseType")
 
     @property
     def arrays(self) -> list[Array]:
