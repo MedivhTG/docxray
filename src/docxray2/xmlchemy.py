@@ -21,9 +21,6 @@ from .exceptions import (
     OxmlSequenceError,
 )
 from .serializers import xs_any
-from .xsd.exceptions import XsdStringifyError
-from .xsd.primitives import XsdAnySimpleType
-from .xsd.simple_type import SimpleType
 
 T = TypeVar("T")
 ELM_T = TypeVar("ELM_T", bound="BaseOxmlElement")
@@ -458,11 +455,11 @@ class AttrRequired[T](Attr):
     def __init__(
         self,
         attr_name: str,
-        simple_type: type[SimpleType[T]] = XsdAnySimpleType[str],  # type: ignore[assignment]
+        serializer: Callable[[T], str] = xs_any,  # type: ignore[assignment]
         fixed: str | None = None,
     ) -> None:
         super().__init__(attr_name)
-        self.simple_type = simple_type
+        self.serializer = serializer
         self.fixed = fixed
 
     def __get__(
@@ -478,10 +475,10 @@ class AttrRequired[T](Attr):
         if py_value is None:
             raise ValueError("Required attribute cannot be set as None!")
         try:
-            lexical = self.simple_type.stringify(py_value)
+            lexical = self.serializer(py_value)
             if self.schema:
                 self.schema.type.validate(lexical)
-        except (ValueError, XsdStringifyError) as e:
+        except ValueError as e:
             raise OxmlAttrRequiredError(
                 f"Cannot set required attribute `{self.qname}` to `{element.__class__}`: `{e}`"
             )
@@ -492,11 +489,11 @@ class AttrOptional[T](Attr):
     def __init__(
         self,
         attr_name: str,
-        simple_type: type[SimpleType[T]] = XsdAnySimpleType[str],  # type: ignore[assignment]
+        serializer: Callable[[T], str] = xs_any,  # type: ignore[assignment]
         default: str | None = None,
     ) -> None:
         super().__init__(attr_name)
-        self.simple_type = simple_type
+        self.serializer = serializer
         self.default = default
 
     def __get__(
@@ -513,10 +510,10 @@ class AttrOptional[T](Attr):
             element.attrib.pop(self.qname, None)
             return
         try:
-            lexical = self.simple_type.stringify(py_value)
+            lexical = self.serializer(py_value)
             if self.schema:
                 self.schema.type.validate(lexical)
-        except (ValueError, XsdStringifyError) as e:
+        except ValueError as e:
             raise OxmlAttrOptionalError(
                 f"Cannot set optional attribute `{self.qname}` to `{element.__class__}`: `{e}`"
             )
@@ -550,7 +547,7 @@ class Content[T]:
                 return
             if type_schema.is_simple:
                 type_schema.validate(lexical)
-        except (ValueError, XsdStringifyError) as e:
+        except ValueError as e:
             raise OxmlContentError(
                 f"Cannot set content (text) to `{element.__class__}`: `{e}`"
             )

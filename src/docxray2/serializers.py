@@ -3,7 +3,7 @@ import struct
 from base64 import b64encode
 from decimal import Decimal
 
-from .xsd.w3cdtf import W3CDTFDateTime
+from .w3cdtf import W3CDTFDateTime
 
 
 def xs_any(value: str) -> str:

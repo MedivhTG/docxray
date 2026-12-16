@@ -3,8 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
+from .enums import SE_TARGET_MODE
 from .oxml.relationships import E_Relationship, E_Relationships
-from .xsd.enums import SE_TARGET_MODE
 
 if TYPE_CHECKING:
     from .part import Part

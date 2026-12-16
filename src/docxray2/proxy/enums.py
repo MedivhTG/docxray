@@ -6,7 +6,7 @@ from functools import lru_cache
 from typing import Any, Self
 
 # docxray stuff
-from docxray2.xsd.w3cdtf import W3CDTFDateTime
+from docxray2.w3cdtf import W3CDTFDateTime
 
 
 class WD_DOCUMENT_SECURITY(IntFlag):

@@ -26,7 +26,7 @@ from docxray2.opc.oxml.dublin_core import (
 )
 from docxray2.opc.oxml.parser import OpcOxml
 from docxray2.opc.proxy.base import OpcElementProxy
-from docxray2.xsd.w3cdtf import W3CDTFDateTime
+from docxray2.w3cdtf import W3CDTFDateTime
 
 LANG_RFC3066_RE = re.compile(r"^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$")
 

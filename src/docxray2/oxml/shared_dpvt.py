@@ -20,16 +20,7 @@ from docxray2.serializers import (
     xs_unsigned_long,
     xs_unsigned_short,
 )
-from docxray2.simple_types.shared_cst import ST_Guid
-from docxray2.simple_types.shared_dpvt import (
-    ST_ArrayBaseType,
-    ST_VectorBaseType,
-)
 from docxray2.xmlchemy import AttrOptional, AttrRequired, Content, Nsmap
-from docxray2.xsd.primitives import (
-    XsdInt,
-    XsdUnsignedInt,
-)
 
 from .parser import Oxml
 
@@ -51,8 +42,8 @@ class CT_Null(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
-    base_type = AttrRequired("baseType", ST_VectorBaseType)
-    size = AttrRequired("size", XsdUnsignedInt)
+    base_type = AttrRequired("baseType")
+    size = AttrRequired("size", xs_unsigned_int)
 
     @property
     def vectors(self) -> list[Vector]:
@@ -81,9 +72,9 @@ class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Array(OxmlNSDocumentPropertiesVariantTypes):
-    l_bounds = AttrRequired("lBounds", XsdInt)
-    u_bounds = AttrRequired("uBounds", XsdInt)
-    base_type = AttrRequired("baseType", ST_ArrayBaseType)
+    l_bounds = AttrRequired("lBounds", xs_int)
+    u_bounds = AttrRequired("uBounds", xs_int)
+    base_type = AttrRequired("baseType")
 
     @property
     def arrays(self) -> list[Array]:
@@ -150,7 +141,7 @@ class CT_Variant(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Vstream(OxmlNSDocumentPropertiesVariantTypes):
-    version = AttrOptional("version", ST_Guid)
+    version = AttrOptional("version")
 
 
 # -------------------- ELEMENTS --------------------

@@ -7,12 +7,13 @@ from typing import TYPE_CHECKING
 from docxray2.oxml.shared_dpc import E_Properties, E_Property, PropertyValue
 from docxray2.oxml.shared_dpvt import E_I4, E_Bool, E_Filetime, E_Lpwstr
 from docxray2.parts.types import ProvidesDocxXmlPart
-from docxray2.xsd.w3cdtf import W3CDTFDateTime
+from docxray2.w3cdtf import W3CDTFDateTime
 
 from .base import DocxElementProxy, DocxParentedElementProxy
 from .enums import WD_CUSTOM_PROPERTY_TYPE
 
 if TYPE_CHECKING:
+
     # docxray stuff
     from docxray2.parts.custom_file_properties import (  # noqa: F401
         CustomFilePropertiesPart,

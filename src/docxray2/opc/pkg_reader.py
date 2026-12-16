@@ -7,12 +7,12 @@ from warnings import warn
 # docxray stuff
 from docxray2.types import PkgFile
 
+from .enums import SE_TARGET_MODE
 from .exceptions import DanglingRelationshipWarning
 from .oxml.content_types import E_Types
 from .oxml.relationships import E_Relationships
 from .phys_pkg import PhysPkgReader, phys_pkg_reader
 from .pkg_uri import PKG_URI, PkgURI
-from .xsd.enums import SE_TARGET_MODE
 
 
 class PkgReader:
