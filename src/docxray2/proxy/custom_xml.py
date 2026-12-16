@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 from .base import DocxElementProxy
 
 
-class CustomXml(
+class CustomXmlProps(
     DocxElementProxy[E_DatastoreItem, "CustomXmlDataPropertiesPart"]
 ):
     pass
