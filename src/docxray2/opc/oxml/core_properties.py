@@ -100,8 +100,6 @@ class CT_CoreProperties(OpcOxmlNSCoreProperties):
 
 # MIXED
 class CT_Keywords(OpcOxmlNSCoreProperties):
-    content = Text()
-
     @property
     def keywords(self) -> list[E_Value]:
         return self.many(E_Value)
@@ -109,7 +107,6 @@ class CT_Keywords(OpcOxmlNSCoreProperties):
 
 class CT_Keyword(OpcOxmlNSCoreProperties):
     lang = AttrOptional("xml:lang")
-    content = Text()
 
 
 # -------------------- ELEMENTS --------------------
@@ -120,11 +117,11 @@ class E_CoreProperties(CT_CoreProperties, tag="coreProperties"):
 
 
 class E_Category(OpcOxmlNSCoreProperties, tag="category"):
-    content = Text()
+    pass
 
 
 class E_ContentStatus(OpcOxmlNSCoreProperties, tag="contentStatus"):
-    content = Text()
+    pass
 
 
 class E_Keywords(CT_Keywords, tag="keywords"):
@@ -136,7 +133,7 @@ class E_Value(CT_Keyword, tag="value"):
 
 
 class E_LastModifiedBy(OpcOxmlNSCoreProperties, tag="lastModifiedBy"):
-    content = Text()
+    pass
 
 
 class E_LastPrinted(OpcOxmlNSCoreProperties, tag="lastPrinted"):
@@ -144,8 +141,8 @@ class E_LastPrinted(OpcOxmlNSCoreProperties, tag="lastPrinted"):
 
 
 class E_Revision(OpcOxmlNSCoreProperties, tag="revision"):
-    content = Text()
+    pass
 
 
 class E_Version(OpcOxmlNSCoreProperties, tag="version"):
-    content = Text()
+    pass

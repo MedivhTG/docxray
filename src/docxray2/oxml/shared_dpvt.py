@@ -228,15 +228,15 @@ class E_Decimal(OxmlNSDocumentPropertiesVariantTypes, tag="decimal"):
 
 
 class E_Lpstr(OxmlNSDocumentPropertiesVariantTypes, tag="lpstr"):
-    content = Text()
+    pass
 
 
 class E_Lpwstr(OxmlNSDocumentPropertiesVariantTypes, tag="lpwstr"):
-    content = Text()
+    pass
 
 
 class E_Bstr(OxmlNSDocumentPropertiesVariantTypes, tag="bstr"):
-    content = Text()
+    pass
 
 
 class E_Date(OxmlNSDocumentPropertiesVariantTypes, tag="date"):
@@ -252,11 +252,11 @@ class E_Bool(OxmlNSDocumentPropertiesVariantTypes, tag="bool"):
 
 
 class E_Cy(OxmlNSDocumentPropertiesVariantTypes, tag="cy"):
-    content = Text()
+    pass
 
 
 class E_Error(OxmlNSDocumentPropertiesVariantTypes, tag="error"):
-    content = Text()
+    pass
 
 
 class E_Stream(OxmlNSDocumentPropertiesVariantTypes, tag="stream"):
@@ -280,7 +280,7 @@ class E_Vstream(CT_Vstream, tag="vstream"):
 
 
 class E_Clsid(OxmlNSDocumentPropertiesVariantTypes, tag="clsid"):
-    content = Text()
+    pass
 
 
 type Variant = (

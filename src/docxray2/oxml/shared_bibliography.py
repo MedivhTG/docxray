@@ -62,15 +62,15 @@ class E_Person(CT_PersonType, tag="Person"):
 
 
 class E_Last(OxmlNSBibliography, tag="Last"):
-    content = Text()
+    pass
 
 
 class E_First(OxmlNSBibliography, tag="First"):
-    content = Text()
+    pass
 
 
 class E_Middle(OxmlNSBibliography, tag="Middle"):
-    content = Text()
+    pass
 
 
 class E_NameList(CT_NameListType, tag="NameList"):

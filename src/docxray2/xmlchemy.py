@@ -67,6 +67,40 @@ class _Registry:
         return schema
 
 
+class Text[T]:
+    __slots__ = ("serializer",)
+
+    def __init__(self, serializer: Callable[[T], str] = xs_any) -> None:  # type: ignore[assignment]
+        self.serializer = serializer
+
+    def __get__(
+        self, element: BaseOxmlElement | None, owner: type | None = None
+    ) -> T | None:
+        if element is None:
+            return self  # type: ignore[return-value]
+        return element._text()  # type: ignore[return-value]
+
+    def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
+        if element is None:
+            return
+        if py_value is None:
+            element.text = py_value
+            return
+        try:
+            lexical = self.serializer(py_value)
+            type_schema = _Registry.get_type_schema(element.__class__)
+            if type_schema is None:
+                element.text = lexical
+                return
+            if type_schema.is_simple:
+                type_schema.validate(lexical)
+        except ValueError as e:
+            raise OxmlContentError(
+                f"Cannot set content (text) to `{element.__class__}`: `{e}`"
+            )
+        element.text = lexical
+
+
 class BaseOxmlElement(etree.ElementBase):
     _nslookup: ClassVar[etree.ElementNamespaceClassLookup | None] = None
     _nsmap: ClassVar[Nsmap | None] = None
@@ -92,6 +126,8 @@ class BaseOxmlElement(etree.ElementBase):
     def __repr__(self) -> str:
         # Now we can watch right cls name in debug
         return super().__repr__().replace("Element", type(self).__name__, 1)
+
+    content = Text()
 
     def full_text(self) -> str:
         return "".join(self.itertext())
@@ -499,40 +535,6 @@ class AttrOptional[T](Attr):
                 f"Cannot set optional attribute `{self.qname}` to `{element.__class__}`: `{e}`"
             )
         element.set(self.qname, lexical)
-
-
-class Text[T]:
-    __slots__ = ("serializer",)
-
-    def __init__(self, serializer: Callable[[T], str] = xs_any) -> None:  # type: ignore[assignment]
-        self.serializer = serializer
-
-    def __get__(
-        self, element: BaseOxmlElement | None, owner: type | None = None
-    ) -> T | None:
-        if element is None:
-            return self  # type: ignore[return-value]
-        return element._text()  # type: ignore[return-value]
-
-    def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
-        if element is None:
-            return
-        if py_value is None:
-            element.text = py_value
-            return
-        try:
-            lexical = self.serializer(py_value)
-            type_schema = _Registry.get_type_schema(element.__class__)
-            if type_schema is None:
-                element.text = lexical
-                return
-            if type_schema.is_simple:
-                type_schema.validate(lexical)
-        except ValueError as e:
-            raise OxmlContentError(
-                f"Cannot set content (text) to `{element.__class__}`: `{e}`"
-            )
-        element.text = lexical
 
 
 def elm_ns_cls_lookup(

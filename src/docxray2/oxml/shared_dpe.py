@@ -158,15 +158,15 @@ class E_Properties(CT_Properties, tag="Properties"):
 
 
 class E_Template(OxmlNSDocumentPropertiesExtended, tag="Template"):
-    content = Text()
+    pass
 
 
 class E_Manager(OxmlNSDocumentPropertiesExtended, tag="Manager"):
-    content = Text()
+    pass
 
 
 class E_Company(OxmlNSDocumentPropertiesExtended, tag="Company"):
-    content = Text()
+    pass
 
 
 class E_Pages(OxmlNSDocumentPropertiesExtended, tag="Pages"):
@@ -184,7 +184,7 @@ class E_Characters(OxmlNSDocumentPropertiesExtended, tag="Characters"):
 class E_PresentationFormat(
     OxmlNSDocumentPropertiesExtended, tag="PresentationFormat"
 ):
-    content = Text()
+    pass
 
 
 class E_Lines(OxmlNSDocumentPropertiesExtended, tag="Lines"):
@@ -242,7 +242,7 @@ class E_SharedDoc(OxmlNSDocumentPropertiesExtended, tag="SharedDoc"):
 
 
 class E_HyperlinkBase(OxmlNSDocumentPropertiesExtended, tag="HyperlinkBase"):
-    content = Text()
+    pass
 
 
 class E_HLinks(CT_VectorVariant, tag="HLinks"):
@@ -260,11 +260,11 @@ class E_DigSig(CT_DigSigBlob, tag="DigSig"):
 
 
 class E_Application(OxmlNSDocumentPropertiesExtended, tag="Application"):
-    content = Text()
+    pass
 
 
 class E_AppVersion(OxmlNSDocumentPropertiesExtended, tag="AppVersion"):
-    content = Text()
+    pass
 
 
 class E_DocSecurity(OxmlNSDocumentPropertiesExtended, tag="DocSecurity"):

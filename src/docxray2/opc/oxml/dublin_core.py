@@ -31,27 +31,27 @@ class CT_W3CDTF(OpcOxmlNSDublinCoreTerms):
 
 
 class E_Creator(OpcOxmlNSDublinCore, tag="creator"):
-    content = Text()
+    pass
 
 
 class E_Description(OpcOxmlNSDublinCore, tag="description"):
-    content = Text()
+    pass
 
 
 class E_Identifier(OpcOxmlNSDublinCore, tag="identifier"):
-    content = Text()
+    pass
 
 
 class E_Language(OpcOxmlNSDublinCore, tag="language"):
-    content = Text()
+    pass
 
 
 class E_Subject(OpcOxmlNSDublinCore, tag="subject"):
-    content = Text()
+    pass
 
 
 class E_Title(OpcOxmlNSDublinCore, tag="title"):
-    content = Text()
+    pass
 
 
 class E_Created(CT_W3CDTF, tag="created"):
