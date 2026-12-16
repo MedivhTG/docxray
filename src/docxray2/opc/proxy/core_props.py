@@ -111,7 +111,7 @@ class CoreProperties(OpcElementProxy[E_CoreProperties]):
         keywords_elm = self.element.keywords
         if keywords_elm is None:
             return None
-        return keywords_elm.tag_full_content()
+        return keywords_elm.full_text()
 
     @keywords.setter
     def keywords(self, value: str | None) -> None:

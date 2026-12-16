@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from abc import abstractmethod
+from collections.abc import Callable
 from typing import Any, ClassVar, Literal, Self, TypeVar
 
 from lxml import etree
@@ -19,7 +20,8 @@ from .exceptions import (
     OxmlOneOrMoreError,
     OxmlSequenceError,
 )
-from .xsd.exceptions import XsdStringifyError, XsdValidationError
+from .serializers import xs_any
+from .xsd.exceptions import XsdStringifyError
 from .xsd.primitives import XsdAnySimpleType
 from .xsd.simple_type import SimpleType
 
@@ -64,6 +66,13 @@ class _Registry:
     ) -> Type | Element | Child | None:
         return cls._elm_schemas.get(elm_cls)
 
+    @classmethod
+    def get_type_schema(cls, elm_cls: type[BaseOxmlElement]) -> Type | None:
+        schema = cls.get_schema(elm_cls)
+        if isinstance(schema, (Element, Child)):
+            return schema.type
+        return schema
+
 
 class BaseOxmlElement(etree.ElementBase):
     _nslookup: ClassVar[etree.ElementNamespaceClassLookup | None] = None
@@ -91,17 +100,8 @@ class BaseOxmlElement(etree.ElementBase):
         # Now we can watch right cls name in debug
         return super().__repr__().replace("Element", type(self).__name__, 1)
 
-    def tag_content(
-        self, simple_type: type[SimpleType[T]] = XsdAnySimpleType[str]  # type: ignore[assignment]
-    ) -> T | None:
-        content = self.text
-        if content is None:
-            return None
-        return simple_type.validate_schema(content)
-
-    def tag_full_content(self, simple_type: type[SimpleType[T]] = XsdAnySimpleType[str]) -> T:  # type: ignore[assignment]
-        full_content = "".join(self.itertext())
-        return simple_type.validate_schema(full_content)
+    def full_text(self) -> str:
+        return "".join(self.itertext())
 
     def all(self, *elements: type[ELM_T]) -> list[ELM_T]:
         return list(self.iterchildren(*[e.qname() for e in elements]))  # type: ignore[arg-type]
@@ -261,6 +261,17 @@ class BaseOxmlElement(etree.ElementBase):
                 )
         return lexical
 
+    def _tag_content(self) -> XsdValue | None:
+        content = self.text
+        if content is None:
+            return None
+        type_schema = _Registry.get_type_schema(self.__class__)
+        if type_schema is None:
+            return content
+        if type_schema.is_simple:
+            return type_schema.validate(content)
+        return content
+
     @classmethod
     def qname(cls) -> etree.QName:
         if not cls._qname:
@@ -379,29 +390,19 @@ class BaseOxmlElement(etree.ElementBase):
             return
         schemas = cls._schemas
         current_schema: Type | Element | Child | None = None
-        if cls._tagname is None:
-            name = cls.__name__
-            if not name.startswith("CT_"):
-                return
-            nsmap = cls._nsmap or {}
-            ns = nsmap.get(cls._namespace)
-            tuple_name = (ns, name)
-            for type_schema in schemas.types:
-                if type_schema.name == tuple_name:
-                    current_schema = type_schema
+        qn = cls._qname
+        if qn is None:
+            return
+        tuple_name = (qn.namespace, qn.localname)
+        for element_schema in schemas.elements:
+            if element_schema.name == tuple_name:
+                current_schema = element_schema
+                break
+        for type_schema in schemas.types:
+            for child_schema in type_schema.children:
+                if child_schema.name == tuple_name:
+                    current_schema = child_schema
                     break
-        else:
-            qn = cls.qname()
-            tuple_name = (qn.namespace, qn.localname)
-            for element_schema in schemas.elements:
-                if element_schema.name == tuple_name:
-                    current_schema = element_schema
-                    break
-            for type_schema in schemas.types:
-                for child_schema in type_schema.children:
-                    if child_schema.name == tuple_name:
-                        current_schema = child_schema
-                        break
         if current_schema is None:
             return
         _Registry.set_schema(cls, current_schema)
@@ -523,20 +524,17 @@ class AttrOptional[T](Attr):
 
 
 class Content[T]:
-    __slots__ = ("simple_type",)
+    __slots__ = ("serializer",)
 
-    def __init__(
-        self,
-        simple_type: type[SimpleType[T]] = XsdAnySimpleType[str],  # type: ignore[assignment]
-    ) -> None:
-        self.simple_type = simple_type
+    def __init__(self, serializer: Callable[[T], str] = xs_any) -> None:  # type: ignore[assignment]
+        self.serializer = serializer
 
     def __get__(
         self, element: BaseOxmlElement | None, owner: type | None = None
     ) -> T | None:
         if element is None:
             return self  # type: ignore[return-value]
-        return element.tag_content(self.simple_type)
+        return element._tag_content()  # type: ignore[return-value]
 
     def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
         if element is None:
@@ -545,13 +543,18 @@ class Content[T]:
             element.text = py_value
             return
         try:
-            xml_value = self.simple_type.stringify(py_value)
-            self.simple_type.validate_schema(xml_value)
-        except (XsdValidationError, XsdStringifyError) as e:
+            lexical = self.serializer(py_value)
+            type_schema = _Registry.get_type_schema(element.__class__)
+            if type_schema is None:
+                element.text = lexical
+                return
+            if type_schema.is_simple:
+                type_schema.validate(lexical)
+        except (ValueError, XsdStringifyError) as e:
             raise OxmlContentError(
                 f"Cannot set content (text) to `{element.__class__}`: `{e}`"
             )
-        element.text = xml_value
+        element.text = lexical
 
 
 def elm_ns_cls_lookup(

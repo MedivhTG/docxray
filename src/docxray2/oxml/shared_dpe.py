@@ -1,10 +1,11 @@
+# mypy: disable-error-code="var-annotated"
 from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.schemas.schemas import SHARED_DPE_SCHEMAS
+from docxray2.serializers import xs_boolean, xs_int
 from docxray2.xmlchemy import Content
-from docxray2.xsd.primitives import XsdBoolean, XsdInt, XsdString
 
 from .parser import Oxml
 from .shared_dpvt import E_Blob, E_Vector
@@ -157,65 +158,65 @@ class E_Properties(CT_Properties, tag="Properties"):
 
 
 class E_Template(OxmlNSDocumentPropertiesExtended, tag="Template"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_Manager(OxmlNSDocumentPropertiesExtended, tag="Manager"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_Company(OxmlNSDocumentPropertiesExtended, tag="Company"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_Pages(OxmlNSDocumentPropertiesExtended, tag="Pages"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_Words(OxmlNSDocumentPropertiesExtended, tag="Words"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_Characters(OxmlNSDocumentPropertiesExtended, tag="Characters"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_PresentationFormat(
     OxmlNSDocumentPropertiesExtended, tag="PresentationFormat"
 ):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_Lines(OxmlNSDocumentPropertiesExtended, tag="Lines"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_Paragraphs(OxmlNSDocumentPropertiesExtended, tag="Paragraphs"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_Slides(OxmlNSDocumentPropertiesExtended, tag="Slides"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_Notes(OxmlNSDocumentPropertiesExtended, tag="Notes"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_TotalTime(OxmlNSDocumentPropertiesExtended, tag="TotalTime"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_HiddenSlides(OxmlNSDocumentPropertiesExtended, tag="HiddenSlides"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_MMClips(OxmlNSDocumentPropertiesExtended, tag="MMClips"):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_ScaleCrop(OxmlNSDocumentPropertiesExtended, tag="ScaleCrop"):
-    content = Content(XsdBoolean)
+    content = Content(xs_boolean)
 
 
 class E_HeadingPairs(CT_VectorVariant, tag="HeadingPairs"):
@@ -227,21 +228,21 @@ class E_TitlesOfParts(CT_VectorLpstr, tag="TitlesOfParts"):
 
 
 class E_LinksUpToDate(OxmlNSDocumentPropertiesExtended, tag="LinksUpToDate"):
-    content = Content(XsdBoolean)
+    content = Content(xs_boolean)
 
 
 class E_CharactersWithSpaces(
     OxmlNSDocumentPropertiesExtended, tag="CharactersWithSpaces"
 ):
-    content = Content(XsdInt)
+    content = Content(xs_int)
 
 
 class E_SharedDoc(OxmlNSDocumentPropertiesExtended, tag="SharedDoc"):
-    content = Content(XsdBoolean)
+    content = Content(xs_boolean)
 
 
 class E_HyperlinkBase(OxmlNSDocumentPropertiesExtended, tag="HyperlinkBase"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_HLinks(CT_VectorVariant, tag="HLinks"):
@@ -251,7 +252,7 @@ class E_HLinks(CT_VectorVariant, tag="HLinks"):
 class E_HyperlinksChanged(
     OxmlNSDocumentPropertiesExtended, tag="HyperlinksChanged"
 ):
-    content = Content(XsdBoolean)
+    content = Content(xs_boolean)
 
 
 class E_DigSig(CT_DigSigBlob, tag="DigSig"):
@@ -259,12 +260,12 @@ class E_DigSig(CT_DigSigBlob, tag="DigSig"):
 
 
 class E_Application(OxmlNSDocumentPropertiesExtended, tag="Application"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_AppVersion(OxmlNSDocumentPropertiesExtended, tag="AppVersion"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_DocSecurity(OxmlNSDocumentPropertiesExtended, tag="DocSecurity"):
-    content = Content(XsdInt)
+    content = Content(xs_int)

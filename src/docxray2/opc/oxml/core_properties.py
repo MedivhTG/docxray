@@ -4,8 +4,8 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.schemas.schemas import CORE_PROPERTIES_SCHEMAS
+from docxray2.serializers import xs_datetime
 from docxray2.xmlchemy import AttrOptional, Content, Nsmap
-from docxray2.xsd.primitives import XsdDateTime, XsdString
 
 from .dublin_core import (
     E_Created,
@@ -120,11 +120,11 @@ class E_CoreProperties(CT_CoreProperties, tag="coreProperties"):
 
 
 class E_Category(OpcOxmlNSCoreProperties, tag="category"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_ContentStatus(OpcOxmlNSCoreProperties, tag="contentStatus"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_Keywords(CT_Keywords, tag="keywords"):
@@ -136,16 +136,16 @@ class E_Value(CT_Keyword, tag="value"):
 
 
 class E_LastModifiedBy(OpcOxmlNSCoreProperties, tag="lastModifiedBy"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_LastPrinted(OpcOxmlNSCoreProperties, tag="lastPrinted"):
-    content = Content(XsdDateTime)
+    content = Content(xs_datetime)
 
 
 class E_Revision(OpcOxmlNSCoreProperties, tag="revision"):
-    content = Content(XsdString[str])
+    content = Content()
 
 
 class E_Version(OpcOxmlNSCoreProperties, tag="version"):
-    content = Content(XsdString[str])
+    content = Content()
