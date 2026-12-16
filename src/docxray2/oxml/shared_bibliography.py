@@ -1,32 +1,31 @@
+# mypy: disable-error-code="var-annotated"
 from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.oxml.parser import Oxml
-from docxray2.simple_types.shared_cst import ST_String
-from docxray2.xmlchemy import Content, Nsmap
+from docxray2.schemas.schemas import SHARED_BIBLIOGRAPHY_SCHEMAS
+from docxray2.xmlchemy import Nsmap, Text
 
 NSMAP: Nsmap = {"b": NAMESPACE.BIBLIOGRAPHY}
 
 
-class OxmlNSBibliography(Oxml, ns="b", nsmap=NSMAP):
+class OxmlNSBibliography(
+    Oxml, ns="b", nsmap=NSMAP, schemas=SHARED_BIBLIOGRAPHY_SCHEMAS
+):
     pass
 
 
 class CT_NameListType(OxmlNSBibliography):
     @property
     def person(self) -> list[E_Person]:
-        return self.one_or_more(E_Person)
+        return self.many(E_Person)
 
 
 class CT_PersonType(OxmlNSBibliography):
     @property
     def person_types(self) -> list[E_Last | E_First | E_Middle]:
-        return self.sequence(
-            (E_Last, 0, "unbounded"),
-            (E_First, 0, "unbounded"),
-            (E_Middle, 0, "unbounded"),
-        )
+        return self.many(E_Last, E_First, E_Middle)
 
 
 class CT_NameType(OxmlNSBibliography):
@@ -63,15 +62,15 @@ class E_Person(CT_PersonType, tag="Person"):
 
 
 class E_Last(OxmlNSBibliography, tag="Last"):
-    content = Content(ST_String)
+    content = Text()
 
 
 class E_First(OxmlNSBibliography, tag="First"):
-    content = Content(ST_String)
+    content = Text()
 
 
 class E_Middle(OxmlNSBibliography, tag="Middle"):
-    content = Content(ST_String)
+    content = Text()
 
 
 class E_NameList(CT_NameListType, tag="NameList"):

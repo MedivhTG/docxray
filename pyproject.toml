@@ -17,6 +17,7 @@ dependencies = [
     "python-dateutil>=2.9.0.post0",
     "unicode-rbnf>=2.4.0",
     "webcolors>=25.10.0",
+    "xsdkit>=0.3.0",
 ]
 
 [dependency-groups]

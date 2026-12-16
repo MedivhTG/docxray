@@ -6,6 +6,7 @@ from warnings import deprecated
 from pydantic import BaseModel
 
 # docxray stuff
+from docxray2.enums import SE_VECTOR_BASE_TYPE
 from docxray2.oxml.parser import Oxml
 from docxray2.oxml.shared_dpe import (
     E_Application,
@@ -55,7 +56,6 @@ from docxray2.oxml.shared_dpvt import (
     E_Variant,
     E_Vector,
 )
-from docxray2.simple_types.enums import SE_VECTOR_BASE_TYPE
 
 from .base import DocxElementProxy
 from .enums import WD_DOCUMENT_SECURITY

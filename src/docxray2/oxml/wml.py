@@ -1,5 +1,6 @@
 # docxray stuff
 from docxray2.ns import NAMESPACE
+from docxray2.schemas.schemas import WML_SCHEMAS
 from docxray2.xmlchemy import Nsmap
 
 from .parser import Oxml
@@ -7,7 +8,7 @@ from .parser import Oxml
 NSMAP: Nsmap = {"w": NAMESPACE.MAIN_DOCUMENT}
 
 
-class OxmlNSWml(Oxml, ns="w", nsmap=NSMAP):
+class OxmlNSWml(Oxml, ns="w", nsmap=NSMAP, schemas=WML_SCHEMAS):
     pass
 
 

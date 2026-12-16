@@ -1,41 +1,35 @@
+# mypy: disable-error-code="var-annotated"
 from __future__ import annotations
-
-from decimal import Decimal
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
-from docxray2.simple_types.shared_cst import ST_Guid
-from docxray2.simple_types.shared_dpvt import (
-    ST_ArrayBaseType,
-    ST_Cy,
-    ST_Error,
-    ST_VectorBaseType,
+from docxray2.schemas.schemas import SHARED_DPVT_SCHEMAS
+from docxray2.serializers import (
+    xs_base64binary,
+    xs_boolean,
+    xs_byte,
+    xs_datetime,
+    xs_decimal,
+    xs_double,
+    xs_float,
+    xs_int,
+    xs_long,
+    xs_short,
+    xs_unsigned_byte,
+    xs_unsigned_int,
+    xs_unsigned_long,
+    xs_unsigned_short,
 )
-from docxray2.xmlchemy import AttrOptional, AttrRequired, Content, Nsmap
-from docxray2.xsd.primitives import (
-    XsdBase64Binary,
-    XsdBoolean,
-    XsdByte,
-    XsdDateTime,
-    XsdDecimal,
-    XsdDouble,
-    XsdFloat,
-    XsdInt,
-    XsdLong,
-    XsdShort,
-    XsdString,
-    XsdUnsignedByte,
-    XsdUnsignedInt,
-    XsdUnsignedLong,
-    XsdUnsignedShort,
-)
+from docxray2.xmlchemy import AttrOptional, AttrRequired, Nsmap, Text
 
 from .parser import Oxml
 
 NSMAP: Nsmap = {None: NAMESPACE.VARIANT_TYPES}
 
 
-class OxmlNSDocumentPropertiesVariantTypes(Oxml, nsmap=NSMAP):
+class OxmlNSDocumentPropertiesVariantTypes(
+    Oxml, nsmap=NSMAP, schemas=SHARED_DPVT_SCHEMAS
+):
     pass
 
 
@@ -48,12 +42,12 @@ class CT_Null(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
-    base_type = AttrRequired("baseType", ST_VectorBaseType)
-    size = AttrRequired("size", XsdUnsignedInt)
+    base_type = AttrRequired("baseType")
+    size = AttrRequired("size", xs_unsigned_int)
 
     @property
     def vectors(self) -> list[Vector]:
-        return self.choice_many_at_least_one(
+        return self.many(
             E_Variant,
             E_I1,
             E_I2,
@@ -78,13 +72,13 @@ class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Array(OxmlNSDocumentPropertiesVariantTypes):
-    l_bounds = AttrRequired("lBounds", XsdInt)
-    u_bounds = AttrRequired("uBounds", XsdInt)
-    base_type = AttrRequired("baseType", ST_ArrayBaseType)
+    l_bounds = AttrRequired("lBounds", xs_int)
+    u_bounds = AttrRequired("uBounds", xs_int)
+    base_type = AttrRequired("baseType")
 
     @property
     def arrays(self) -> list[Array]:
-        return self.choice_many_at_least_one(
+        return self.many(
             E_Variant,
             E_I1,
             E_I2,
@@ -108,7 +102,7 @@ class CT_Array(OxmlNSDocumentPropertiesVariantTypes):
 class CT_Variant(OxmlNSDocumentPropertiesVariantTypes):
     @property
     def variant(self) -> Variant:
-        return self.choice_one(
+        return self.one_of_elements(
             E_Variant,
             E_Vector,
             E_Array,
@@ -147,7 +141,7 @@ class CT_Variant(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Vstream(OxmlNSDocumentPropertiesVariantTypes):
-    version = AttrOptional("version", ST_Guid)
+    version = AttrOptional("version")
 
 
 # -------------------- ELEMENTS --------------------
@@ -166,11 +160,11 @@ class E_Array(CT_Array, tag="array"):
 
 
 class E_Blob(OxmlNSDocumentPropertiesVariantTypes, tag="blob"):
-    content = Content(XsdBase64Binary)
+    content = Text(xs_base64binary)
 
 
 class E_Oblob(OxmlNSDocumentPropertiesVariantTypes, tag="oblob"):
-    content = Content(XsdBase64Binary)
+    content = Text(xs_base64binary)
 
 
 class E_Empty(CT_Empty, tag="empty"):
@@ -182,103 +176,103 @@ class E_Null(CT_Null, tag="null"):
 
 
 class E_I1(OxmlNSDocumentPropertiesVariantTypes, tag="i1"):
-    content = Content(XsdByte)
+    content = Text(xs_byte)
 
 
 class E_I2(OxmlNSDocumentPropertiesVariantTypes, tag="i2"):
-    content = Content(XsdShort)
+    content = Text(xs_short)
 
 
 class E_I4(OxmlNSDocumentPropertiesVariantTypes, tag="i4"):
-    content = Content(XsdInt)
+    content = Text(xs_int)
 
 
 class E_I8(OxmlNSDocumentPropertiesVariantTypes, tag="i8"):
-    content = Content(XsdLong)
+    content = Text(xs_long)
 
 
 class E_Int(OxmlNSDocumentPropertiesVariantTypes, tag="int"):
-    content = Content(XsdInt)
+    content = Text(xs_int)
 
 
 class E_Ui1(OxmlNSDocumentPropertiesVariantTypes, tag="ui1"):
-    content = Content(XsdUnsignedByte)
+    content = Text(xs_unsigned_byte)
 
 
 class E_Ui2(OxmlNSDocumentPropertiesVariantTypes, tag="ui2"):
-    content = Content(XsdUnsignedShort)
+    content = Text(xs_unsigned_short)
 
 
 class E_Ui4(OxmlNSDocumentPropertiesVariantTypes, tag="ui4"):
-    content = Content(XsdUnsignedInt)
+    content = Text(xs_unsigned_int)
 
 
 class E_Ui8(OxmlNSDocumentPropertiesVariantTypes, tag="ui8"):
-    content = Content(XsdUnsignedLong)
+    content = Text(xs_unsigned_long)
 
 
 class E_Uint(OxmlNSDocumentPropertiesVariantTypes, tag="uint"):
-    content = Content(XsdUnsignedInt)
+    content = Text(xs_unsigned_int)
 
 
 class E_R4(OxmlNSDocumentPropertiesVariantTypes, tag="r4"):
-    content = Content(XsdFloat)
+    content = Text(xs_float)
 
 
 class E_R8(OxmlNSDocumentPropertiesVariantTypes, tag="r8"):
-    content = Content(XsdDouble)
+    content = Text(xs_double)
 
 
 class E_Decimal(OxmlNSDocumentPropertiesVariantTypes, tag="decimal"):
-    content = Content(XsdDecimal[Decimal])
+    content = Text(xs_decimal)
 
 
 class E_Lpstr(OxmlNSDocumentPropertiesVariantTypes, tag="lpstr"):
-    content = Content(XsdString[str])
+    content = Text()
 
 
 class E_Lpwstr(OxmlNSDocumentPropertiesVariantTypes, tag="lpwstr"):
-    content = Content(XsdString[str])
+    content = Text()
 
 
 class E_Bstr(OxmlNSDocumentPropertiesVariantTypes, tag="bstr"):
-    content = Content(XsdString[str])
+    content = Text()
 
 
 class E_Date(OxmlNSDocumentPropertiesVariantTypes, tag="date"):
-    content = Content(XsdDateTime)
+    content = Text(xs_datetime)
 
 
 class E_Filetime(OxmlNSDocumentPropertiesVariantTypes, tag="filetime"):
-    content = Content(XsdDateTime)
+    content = Text(xs_datetime)
 
 
 class E_Bool(OxmlNSDocumentPropertiesVariantTypes, tag="bool"):
-    content = Content(XsdBoolean)
+    content = Text(xs_boolean)
 
 
 class E_Cy(OxmlNSDocumentPropertiesVariantTypes, tag="cy"):
-    content = Content(ST_Cy)
+    content = Text()
 
 
 class E_Error(OxmlNSDocumentPropertiesVariantTypes, tag="error"):
-    content = Content(ST_Error)
+    content = Text()
 
 
 class E_Stream(OxmlNSDocumentPropertiesVariantTypes, tag="stream"):
-    content = Content(XsdBase64Binary)
+    content = Text(xs_base64binary)
 
 
 class E_Ostream(OxmlNSDocumentPropertiesVariantTypes, tag="ostream"):
-    content = Content(XsdBase64Binary)
+    content = Text(xs_base64binary)
 
 
 class E_Storage(OxmlNSDocumentPropertiesVariantTypes, tag="storage"):
-    content = Content(XsdBase64Binary)
+    content = Text(xs_base64binary)
 
 
 class E_Ostorage(OxmlNSDocumentPropertiesVariantTypes, tag="ostorage"):
-    content = Content(XsdBase64Binary)
+    content = Text(xs_base64binary)
 
 
 class E_Vstream(CT_Vstream, tag="vstream"):
@@ -286,7 +280,7 @@ class E_Vstream(CT_Vstream, tag="vstream"):
 
 
 class E_Clsid(OxmlNSDocumentPropertiesVariantTypes, tag="clsid"):
-    content = Content(ST_Guid)
+    content = Text()
 
 
 type Variant = (

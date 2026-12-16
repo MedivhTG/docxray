@@ -13,26 +13,6 @@ class OxmlAttrOptionalError(OxmlBaseError):
     pass
 
 
-class OxmlExactlyOneError(OxmlBaseError):
-    pass
-
-
-class OxmlOneOrMoreError(OxmlBaseError):
-    pass
-
-
-class OxmlSequenceError(OxmlBaseError):
-    pass
-
-
-class OxmlChoiceOneError(OxmlBaseError):
-    pass
-
-
-class OxmlChoiceManyAtLeastOneError(OxmlBaseError):
-    pass
-
-
 class OxmlContentError(OxmlBaseError):
     pass
 
@@ -42,4 +22,8 @@ class DocxBaseError(Exception):
 
 
 class DocxMissingPart(DocxBaseError):
+    pass
+
+
+class OxmlSchemaValidationError(OxmlBaseError):
     pass

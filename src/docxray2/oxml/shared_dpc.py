@@ -1,10 +1,11 @@
+# mypy: disable-error-code="var-annotated"
 from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
-from docxray2.simple_types.shared_cst import ST_Guid
+from docxray2.schemas.schemas import SHARED_DPC_SCHEMAS
+from docxray2.serializers import xs_int
 from docxray2.xmlchemy import AttrOptional, AttrRequired
-from docxray2.xsd.primitives import XsdInt, XsdString
 
 from .parser import Oxml
 from .shared_dpvt import (
@@ -49,25 +50,27 @@ NSMAP = {
 }
 
 
-class OxmlNSDocumentPropertiesCustom(Oxml, nsmap=NSMAP):
+class OxmlNSDocumentPropertiesCustom(
+    Oxml, nsmap=NSMAP, schemas=SHARED_DPC_SCHEMAS
+):
     pass
 
 
 class CT_Properties(OxmlNSDocumentPropertiesCustom):
     @property
     def properties(self) -> list[E_Property]:
-        return self.all(E_Property)
+        return self.many(E_Property)
 
 
 class CT_Property(OxmlNSDocumentPropertiesCustom):
-    fmtid = AttrRequired("fmtid", ST_Guid)
-    pid = AttrRequired("pid", XsdInt)
-    name = AttrOptional("name", XsdString[str])
-    link_target = AttrOptional("linkTarget", XsdString[str])
+    fmtid = AttrRequired("fmtid")
+    pid = AttrRequired("pid", xs_int)
+    name = AttrOptional("name")
+    link_target = AttrOptional("linkTarget")
 
     @property
     def value(self) -> PropertyValue:
-        return self.choice_one(
+        return self.one_of_elements(
             E_Vector,
             E_Array,
             E_Blob,
