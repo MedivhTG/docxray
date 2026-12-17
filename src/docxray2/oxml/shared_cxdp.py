@@ -4,7 +4,7 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.oxml.parser import Oxml
-from docxray2.schemas.schemas import SHARED_CXDP_SCHEMAS
+from docxray2.resources.schemas.schemas import SHARED_CXDP_SCHEMAS
 from docxray2.xmlchemy import AttrRequired, Nsmap
 
 NSMAP: Nsmap = {"ds": NAMESPACE.CUSTOM_XML}

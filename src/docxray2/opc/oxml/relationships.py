@@ -4,7 +4,7 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE_URI
 from docxray2.opc.enums import SE_TARGET_MODE
-from docxray2.schemas.schemas import RELATIONSHIPS_SCHEMAS
+from docxray2.resources.schemas.schemas import RELATIONSHIPS_SCHEMAS
 from docxray2.xmlchemy import AttrOptional, AttrRequired, Nsmap
 
 from .parser import OpcOxml

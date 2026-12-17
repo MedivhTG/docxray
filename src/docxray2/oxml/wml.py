@@ -1,6 +1,6 @@
 # docxray stuff
 from docxray2.ns import NAMESPACE
-from docxray2.schemas.schemas import WML_SCHEMAS
+from docxray2.resources.schemas.schemas import WML_SCHEMAS
 from docxray2.xmlchemy import Nsmap
 
 from .parser import Oxml

@@ -4,7 +4,7 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.oxml.parser import Oxml
-from docxray2.schemas.schemas import SHARED_BIBLIOGRAPHY_SCHEMAS
+from docxray2.resources.schemas.schemas import SHARED_BIBLIOGRAPHY_SCHEMAS
 from docxray2.xmlchemy import AttrOptional, Nsmap
 
 NSMAP: Nsmap = {"b": NAMESPACE.BIBLIOGRAPHY}
@@ -128,7 +128,7 @@ class CT_Sources(OxmlNSBibliography):
     URI = AttrOptional("URI")
 
     @property
-    def source(self) -> list[E_Source]:
+    def sources(self) -> list[E_Source]:
         return self.many(E_Source)
 
 

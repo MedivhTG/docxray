@@ -26,47 +26,6 @@ type NsmapMode = Literal["single_ns_no_prefix", "single_ns", "full_nsmap"]
 type Attrib = dict[str | etree.QName, Any]
 
 
-class _Registry:
-    _attrs_map: dict[type[BaseOxmlElement], dict[str, Attr]] = {}
-    _elm_schemas: dict[type[BaseOxmlElement], Type | Element | Child] = {}
-
-    @classmethod
-    def attrs(cls, elm_cls: type[BaseOxmlElement]) -> dict[str, Attr]:
-        merged: dict[str, Attr] = {}
-        for base in reversed(elm_cls.__mro__):
-            merged.update(cls._attrs_map.get(base, {}))
-        return merged
-
-    @classmethod
-    def register_attr(
-        cls, elm_cls: type[BaseOxmlElement], name: str, attr: Attr
-    ) -> None:
-        attr_map = cls._attrs_map.get(elm_cls)
-        if attr_map:
-            attr_map[name] = attr
-        else:
-            cls._attrs_map[elm_cls] = {name: attr}
-
-    @classmethod
-    def set_schema(
-        cls, elm_cls: type[BaseOxmlElement], schema: Element | Child | Type
-    ) -> None:
-        cls._elm_schemas[elm_cls] = schema
-
-    @classmethod
-    def get_schema(
-        cls, elm_cls: type[BaseOxmlElement]
-    ) -> Type | Element | Child | None:
-        return cls._elm_schemas.get(elm_cls)
-
-    @classmethod
-    def get_type_schema(cls, elm_cls: type[BaseOxmlElement]) -> Type | None:
-        schema = cls.get_schema(elm_cls)
-        if isinstance(schema, (Element, Child)):
-            return schema.type
-        return schema
-
-
 class Text[T]:
     __slots__ = ("serializer",)
 
@@ -132,10 +91,7 @@ class BaseOxmlElement(etree.ElementBase):
     def full_text(self) -> str:
         return "".join(self.itertext())
 
-    def many(
-        self, *elements: type[ELM_T], force_validation: bool = False
-    ) -> list[ELM_T]:
-        self._validate_children(force_validation)
+    def many(self, *elements: type[ELM_T]) -> list[ELM_T]:
         return list(self.iterchildren(*[e.qname() for e in elements]))  # type: ignore[arg-type]
 
     def one(
@@ -538,6 +494,47 @@ class AttrOptional[T](Attr):
                 f"Cannot set optional attribute `{self.qname}` to `{element.__class__}`: `{e}`"
             )
         element.set(self.qname, lexical)
+
+
+class _Registry:
+    _attrs_map: dict[type[BaseOxmlElement], dict[str, Attr]] = {}
+    _elm_schemas: dict[type[BaseOxmlElement], Type | Element | Child] = {}
+
+    @classmethod
+    def attrs(cls, elm_cls: type[BaseOxmlElement]) -> dict[str, Attr]:
+        merged: dict[str, Attr] = {}
+        for base in reversed(elm_cls.__mro__):
+            merged.update(cls._attrs_map.get(base, {}))
+        return merged
+
+    @classmethod
+    def register_attr(
+        cls, elm_cls: type[BaseOxmlElement], name: str, attr: Attr
+    ) -> None:
+        attr_map = cls._attrs_map.get(elm_cls)
+        if attr_map:
+            attr_map[name] = attr
+        else:
+            cls._attrs_map[elm_cls] = {name: attr}
+
+    @classmethod
+    def set_schema(
+        cls, elm_cls: type[BaseOxmlElement], schema: Element | Child | Type
+    ) -> None:
+        cls._elm_schemas[elm_cls] = schema
+
+    @classmethod
+    def get_schema(
+        cls, elm_cls: type[BaseOxmlElement]
+    ) -> Type | Element | Child | None:
+        return cls._elm_schemas.get(elm_cls)
+
+    @classmethod
+    def get_type_schema(cls, elm_cls: type[BaseOxmlElement]) -> Type | None:
+        schema = cls.get_schema(elm_cls)
+        if isinstance(schema, (Element, Child)):
+            return schema.type
+        return schema
 
 
 def elm_ns_cls_lookup(

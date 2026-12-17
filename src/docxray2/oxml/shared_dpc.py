@@ -3,7 +3,7 @@ from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
-from docxray2.schemas.schemas import SHARED_DPC_SCHEMAS
+from docxray2.resources.schemas.schemas import SHARED_DPC_SCHEMAS
 from docxray2.serializers import xs_int
 from docxray2.xmlchemy import AttrOptional, AttrRequired
 
