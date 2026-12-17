@@ -6,13 +6,22 @@ from docxray2.oxml.shared_cxdp import E_DatastoreItem
 if TYPE_CHECKING:
 
     from docxray2.parts.custom_xml_data_properties import (  # noqa: F401
-        CustomXmlDataPropertiesPart,
+        CustomXmlDataStoragePropertiesPart,
     )
 
 from .base import DocxElementProxy
 
 
 class CustomXmlProps(
-    DocxElementProxy[E_DatastoreItem, "CustomXmlDataPropertiesPart"]
+    DocxElementProxy[E_DatastoreItem, "CustomXmlDataStoragePropertiesPart"]
 ):
-    pass
+    @property
+    def item_id(self) -> str:
+        return self.element.itemID
+
+    @property
+    def namespaces(self) -> list[str]:
+        schema_refs_elm = self.element.schema_refs
+        if schema_refs_elm is None:
+            return []
+        return [sr.uri for sr in schema_refs_elm.schema_refs]

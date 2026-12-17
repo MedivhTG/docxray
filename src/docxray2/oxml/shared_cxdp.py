@@ -17,7 +17,7 @@ class OxmlNSCustomXmlDataProperties(
 
 
 class CT_DatastoreSchemaRef(OxmlNSCustomXmlDataProperties):
-    uri = AttrRequired("uri")
+    uri = AttrRequired("ds:uri")
 
 
 class CT_DatastoreSchemaRefs(OxmlNSCustomXmlDataProperties):

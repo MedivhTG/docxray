@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from functools import cached_property
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Self, TypeVar
 
 from .pkg_uri import PkgURI
 from .rel import Relationship, Relationships
 
 if TYPE_CHECKING:
     from .package import Package
+
+PART_T = TypeVar("PART_T", bound="Part")
 
 
 class Part[PACK_T: Package]:
@@ -46,6 +48,23 @@ class Part[PACK_T: Package]:
     @cached_property
     def rels(self) -> Relationships:
         return Relationships(self._part_name.baseURI)
+
+    def part_related_by(
+        self, rel_type: str, part_type: type[PART_T] = Self  # type: ignore[assignment]
+    ) -> PART_T | None:
+        part = self.rels.part_with_rel_type(rel_type)
+        if part is None:
+            return None
+        assert isinstance(part, part_type)
+        return part
+
+    def parts_related_by(
+        self, rel_type: str, part_type: type[PART_T] = Self  # type: ignore[assignment]
+    ) -> list[PART_T]:
+        parts = self.rels.parts_with_rel_type(rel_type)
+        for part in parts:
+            assert isinstance(part, part_type)
+        return parts  # type: ignore[return-value]
 
     def load_rel(
         self,

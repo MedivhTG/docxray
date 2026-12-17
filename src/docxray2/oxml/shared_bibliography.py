@@ -5,7 +5,7 @@ from __future__ import annotations
 from docxray2.ns import NAMESPACE
 from docxray2.oxml.parser import Oxml
 from docxray2.schemas.schemas import SHARED_BIBLIOGRAPHY_SCHEMAS
-from docxray2.xmlchemy import AttrRequired, Nsmap
+from docxray2.xmlchemy import AttrOptional, Nsmap
 
 NSMAP: Nsmap = {"b": NAMESPACE.BIBLIOGRAPHY}
 
@@ -64,13 +64,68 @@ class CT_AuthorType(OxmlNSBibliography):
 
 
 class CT_SourceType(OxmlNSBibliography):
-    pass
+    @property
+    def source_type(self) -> list[SourceType]:
+        return self.many(
+            E_AbbreviatedCaseNumber,
+            E_AlbumTitle,
+            E_Author,
+            E_BookTitle,
+            E_Broadcaster,
+            E_BroadcastTitle,
+            E_CaseNumber,
+            E_ChapterNumber,
+            E_City,
+            E_Comments,
+            E_ConferenceName,
+            E_CountryRegion,
+            E_Court,
+            E_Day,
+            E_DayAccessed,
+            E_Department,
+            E_Distributor,
+            E_Edition,
+            E_Guid,
+            E_Institution,
+            E_InternetSiteTitle,
+            E_Issue,
+            E_JournalName,
+            E_LCID,
+            E_Medium,
+            E_Month,
+            E_MonthAccessed,
+            E_NumberVolumes,
+            E_Pages,
+            E_PatentNumber,
+            E_PeriodicalTitle,
+            E_ProductionCompany,
+            E_PublicationTitle,
+            E_Publisher,
+            E_RecordingNumber,
+            E_RefOrder,
+            E_Reporter,
+            E_SourceType,
+            E_ShortTitle,
+            E_StandardNumber,
+            E_StateProvince,
+            E_Station,
+            E_Tag,
+            E_Theater,
+            E_ThesisType,
+            E_Title,
+            E_Type,
+            E_URL,
+            E_Version,
+            E_Volume,
+            E_Year,
+            E_YearAccessed,
+        )
 
 
 class CT_Sources(OxmlNSBibliography):
-    SelectedStyle = AttrRequired("SelectedStyle")
-    StyleName = AttrRequired("StyleName")
-    URI = AttrRequired("URI")
+    SelectedStyle = AttrOptional("SelectedStyle")
+    StyleName = AttrOptional("StyleName")
+    URI = AttrOptional("URI")
 
     @property
     def source(self) -> list[E_Source]:
@@ -385,3 +440,59 @@ class E_YearAccessed(OxmlNSBibliography, tag="YearAccessed"):
 
 class E_Source(CT_SourceType, tag="Source"):
     pass
+
+
+type SourceType = (
+    E_AbbreviatedCaseNumber
+    | E_AlbumTitle
+    | E_Author
+    | E_BookTitle
+    | E_Broadcaster
+    | E_BroadcastTitle
+    | E_CaseNumber
+    | E_ChapterNumber
+    | E_City
+    | E_Comments
+    | E_ConferenceName
+    | E_CountryRegion
+    | E_Court
+    | E_Day
+    | E_DayAccessed
+    | E_Department
+    | E_Distributor
+    | E_Edition
+    | E_Guid
+    | E_Institution
+    | E_InternetSiteTitle
+    | E_Issue
+    | E_JournalName
+    | E_LCID
+    | E_Medium
+    | E_Month
+    | E_MonthAccessed
+    | E_NumberVolumes
+    | E_Pages
+    | E_PatentNumber
+    | E_PeriodicalTitle
+    | E_ProductionCompany
+    | E_PublicationTitle
+    | E_Publisher
+    | E_RecordingNumber
+    | E_RefOrder
+    | E_Reporter
+    | E_SourceType
+    | E_ShortTitle
+    | E_StandardNumber
+    | E_StateProvince
+    | E_Station
+    | E_Tag
+    | E_Theater
+    | E_ThesisType
+    | E_Title
+    | E_Type
+    | E_URL
+    | E_Version
+    | E_Volume
+    | E_Year
+    | E_YearAccessed
+)

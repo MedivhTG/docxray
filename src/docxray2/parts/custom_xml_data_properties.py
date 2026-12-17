@@ -10,11 +10,11 @@ from .base import DocxXmlPart
 
 
 # TODO: it's itemProps{n}.xml part, next we should interpret schemas such as item{n}.xml
-class CustomXmlDataPropertiesPart(DocxXmlPart[E_DatastoreItem]):
+class CustomXmlDataStoragePropertiesPart(DocxXmlPart[E_DatastoreItem]):
     ELEMENT = E_DatastoreItem
     PART_NAME_DEFAULT = PkgURI("/customXml/itemProps{n}.xml")
     CONTENT_TYPE_DEFAULT = MEDIA_TYPE.CUSTOM_XML
-    RELATIONSHIP_TYPE_DEFAULT = RELATIONSHIP_TYPE.CUSTOM_XML
+    RELATIONSHIP_TYPE_DEFAULT = RELATIONSHIP_TYPE.CUSTOM_XML_DATA_STORAGE
 
     @cached_property
     def custom_xml_props(self) -> CustomXmlProps:
