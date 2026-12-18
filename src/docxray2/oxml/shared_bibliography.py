@@ -65,7 +65,7 @@ class CT_AuthorType(OxmlNSBibliography):
 
 class CT_SourceType(OxmlNSBibliography):
     @property
-    def source_type(self) -> list[SourceType]:
+    def source_types(self) -> list[SourceType]:
         return self.many(
             E_AbbreviatedCaseNumber,
             E_AlbumTitle,
