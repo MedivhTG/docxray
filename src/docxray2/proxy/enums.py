@@ -62,3 +62,16 @@ class WD_CUSTOM_PROPERTY_TYPE(StrEnum):
         if value is None:
             return cls.NULL
         raise TypeError(f"None of type is valid for {value}")
+
+
+class WD_CITATION_OPTION(StrEnum):
+    FIRST_AUTHOR = "FirstAuthor"
+    LAST_AUTHOR = "LastAuthor"
+    NON_UNIQUE_LAST_NAME = "NonUniqueLastName"
+    REPATED_AUTHOR = "RepeatedAuthor"
+    NO_AUTHOR = "NoAuthor"
+    NO_TITLE = "NoTitle"
+    NO_YEAR = "NoTitle"
+    PAGE_PREFFIX = "PagePrefix"
+    PAGE_SUFFIX = "PageSuffix"
+    VOLUME = "Volume"

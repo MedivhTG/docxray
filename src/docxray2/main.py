@@ -103,7 +103,7 @@ question_prop = custom_props.get_property_by_name("Вопрос")
 assert question_prop is not None
 assert question_prop.bookmark_link_target == "_Таблица"
 assert (
-    question_prop.value is None
+    not question_prop.value
 )  # связанное свойство с пустым <vt:lpwstr/> — валидно
 
 # 6. Unicode-значение "Ссылка" прочиталось без искажений

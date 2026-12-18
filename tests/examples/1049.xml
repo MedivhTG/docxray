@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Locals xmlns="http://schemas.openxmlformats.org/officeDocument/2006/bibliography">
+  <DefaultLCID>1049</DefaultLCID>
+  <Local LCID="1049" Culture="ru-RU">
+    <Properties>
+      <Direction>ltr</Direction>
+    </Properties>
+    <General>
+      <NoItalics>no</NoItalics>
+      <EndChars>.!?</EndChars>
+      <NormalizeSpace>yes</NormalizeSpace>
+      <Space> </Space>
+      <NonBreakingSpace> </NonBreakingSpace>
+      <ListSeparator>, </ListSeparator>
+      <Dot>.</Dot>
+      <DotInitial>.</DotInitial>
+      <GroupSeparator>; </GroupSeparator>
+      <EnumSeparator>: </EnumSeparator>
+      <Equal>=</Equal>
+      <Enum>:</Enum>
+      <OpenQuote>«</OpenQuote>
+      <CloseQuote>»</CloseQuote>
+      <OpenBracket>(</OpenBracket>
+      <CloseBracket>)</CloseBracket>
+      <FromToDash>-</FromToDash>
+      <OpenLink>&lt;</OpenLink>
+      <CloseLink>&gt;</CloseLink>
+      <AuthorsSeparator>, </AuthorsSeparator>
+      <NoAndBeforeLastAuthor>no</NoAndBeforeLastAuthor>
+      <Hyphens>‐-¬ ‒–—―</Hyphens>
+      <NoCommaBeforeAnd>no</NoCommaBeforeAnd>
+      <SimpleAuthor>
+        <F>%F</F>
+        <M>%M</M>
+        <L>%L</L>
+      </SimpleAuthor>
+      <SimpleDate>
+        <D>%D</D>
+        <M>%M</M>
+        <Y>%Y г.</Y>
+      </SimpleDate>
+    </General>
+    <APA>
+      <CitationShort>
+        <FML>%L</FML>
+        <FM>%F</FM>
+        <ML>%L</ML>
+        <FL>%L</FL>
+      </CitationShort>
+      <CitationLong>
+        <FML>%L %f %m</FML>
+        <FM>%f %m</FM>
+        <ML>%L %m</ML>
+        <FL>%L %f %m</FL>
+      </CitationLong>
+      <MainAuthors>
+        <FML>%L, %f %m</FML>
+        <FM>%f %m</FM>
+        <ML>%L, %m</ML>
+        <FL>%L, %f</FL>
+      </MainAuthors>
+      <SecondaryAuthors>
+        <FML>%f %m %L</FML>
+        <FM>%f %m</FM>
+        <ML>%m %L</ML>
+        <FL>%f %L</FL>
+      </SecondaryAuthors>
+      <BeforeLastAuthor>&amp;</BeforeLastAuthor>
+      <GeneralOpen>(</GeneralOpen>
+      <GeneralClose>)</GeneralClose>
+      <SecondaryOpen>[</SecondaryOpen>
+      <SecondaryClose>]</SecondaryClose>
+      <Date>
+        <DMY>%D %M %Y г.</DMY>
+        <DM>%D %M</DM>
+        <MY>%M %Y г.</MY>
+        <DY>%D %Y г.</DY>
+      </Date>
+      <DateAccessed>
+        <DMY>%D %M %Y г.</DMY>
+        <DM>%D %M</DM>
+        <MY>%M %Y г.</MY>
+        <DY>%D %Y г.</DY>
+      </DateAccessed>
+      <DateCourt>
+        <DMY>%D %M %Y г.</DMY>
+        <DM>%D %M</DM>
+        <MY>%M %Y г.</MY>
+        <DY>%D %Y г.</DY>
+      </DateCourt>
+    </APA>
+    <Strings>
+      <AndUnCap>и</AndUnCap>
+      <AndOthersUnCap>и др.</AndOthersUnCap>
+      <InCap>В</InCap>
+      <InNameCap>В %1</InNameCap>
+      <AccessedCap>Дата обращения: %1</AccessedCap>
+      <AccessedUnCap>дата обращения: %1</AccessedUnCap>
+      <RetrievedFromCap>Получено %1, из %2</RetrievedFromCap>
+      <RetrievedCap>Получено %1</RetrievedCap>
+      <FromCap>Получено из %1</FromCap>
+      <FromUnCap>получено из %1</FromUnCap>
+      <NoDateShortUnCap>б.д.</NoDateShortUnCap>
+      <PageShort>стр.</PageShort>
+      <PagesCountinousShort>стр.</PagesCountinousShort>
+      <VolumeShortCap>Т. %1</VolumeShortCap>
+      <VolumeShortUnCap>т. %1</VolumeShortUnCap>
+      <VolumesShortCap>Т. %1</VolumesShortCap>
+      <VolumesShortUnCap>т. %1</VolumesShortUnCap>
+      <EditorShortCap>Ред.</EditorShortCap>
+      <EditorShortUnCap>ред.</EditorShortUnCap>
+      <TranslatorShortCap>Перев.</TranslatorShortCap>
+      <TranslatorShortUnCap>перев.</TranslatorShortUnCap>
+      <OnlineCap>В Интернете</OnlineCap>
+      <OnlineUnCap>в Интернете</OnlineUnCap>
+      <VersionShortCap>Верс.</VersionShortCap>
+      <StandardNumberShortCap>Стандартный номер %1</StandardNumberShortCap>
+      <PatentNumberShortCap>Патент № %1</PatentNumberShortCap>
+      <SineNomineShort>б.н.</SineNomineShort>
+      <SineLocoShort>б.м.</SineLocoShort>
+      <SineLocoSineNomineShort>б.н. : б.м.</SineLocoSineNomineShort>
+      <EditionShortUnCap>изд. %1</EditionShortUnCap>
+      <EditionUnCap>издание %1</EditionUnCap>
+      <NumberShortCap>№ %1</NumberShortCap>
+      <NumberShortUnCap>№ %1</NumberShortUnCap>
+      <VolumeCap>Том %1</VolumeCap>
+      <VolumeOfShortCap>Т. %1 из %2</VolumeOfShortCap>
+      <VolumesOfShortCap>Т. %1 из %2</VolumesOfShortCap>
+      <ByCap>Создатель %1</ByCap>
+      <ByUnCap>создатель %1</ByUnCap>
+      <InterviewCap>Интервью</InterviewCap>
+      <InterviewWithCap>Интервью с %1</InterviewWithCap>
+      <InterviewByCap>Интервьюер %1</InterviewByCap>
+      <InterviewByUnCap>интервьюер %1</InterviewByUnCap>
+      <MotionPictureCap>Кино</MotionPictureCap>
+      <PatentCap>Патент %1</PatentCap>
+      <PatentFiledCap>Патент %1, зарегистрирован %2</PatentFiledCap>
+      <FiledCap>Зарегистрирован %1</FiledCap>
+      <WithUnCap>%1 с %2</WithUnCap>
+      <OnAlbumTitleCap>На %1</OnAlbumTitleCap>
+      <ChapterInCap>Гл. %1 в %2</ChapterInCap>
+      <ChapterInUnCap>гл. %1 в %2</ChapterInUnCap>
+      <ChapterCap>Гл. %1</ChapterCap>
+      <ChapterUnCap>гл. %1</ChapterUnCap>
+      <AuthorShortUnCap>авт.</AuthorShortUnCap>
+      <BookAuthorShortUnCap>авт. книги</BookAuthorShortUnCap>
+      <ArtistShortUnCap>худ.</ArtistShortUnCap>
+      <WriterCap>Писатель</WriterCap>
+      <WritersCap>Писатели</WritersCap>
+      <WriterShortUnCap>пис.</WriterShortUnCap>
+      <ConductedByCap>Дирижер %1</ConductedByCap>
+      <ConductedByUnCap>дирижер %1</ConductedByUnCap>
+      <ConductorCap>Дирижер</ConductorCap>
+      <ConductorsCap>Дирижеры</ConductorsCap>
+      <ConductorShortCap>Дир.</ConductorShortCap>
+      <ConductorShortUnCap>дир.</ConductorShortUnCap>
+      <ConductorsShortCap>Дир.</ConductorsShortCap>
+      <UnCapConductorsShort>дир.</UnCapConductorsShort>
+      <CounselShortUnCapIso>адв.</CounselShortUnCapIso>
+      <CounselShortUnCap>адв.</CounselShortUnCap>
+      <DirectedByCap>Режиссер %1</DirectedByCap>
+      <DirectedByUnCap>режиссер %1</DirectedByUnCap>
+      <DirectorCap>Режиссер</DirectorCap>
+      <DirectorsCap>Режиссеры</DirectorsCap>
+      <DirectorShortCap>Реж.</DirectorShortCap>
+      <DirectorShortUnCap>реж.</DirectorShortUnCap>
+      <DirectorsShortCap>Реж.</DirectorsShortCap>
+      <UnCapDirectorsShort>реж.</UnCapDirectorsShort>
+      <EditedByCap>Редактор %1</EditedByCap>
+      <EditedByUnCap>редактор %1</EditedByUnCap>
+      <EditorCap>Редактор</EditorCap>
+      <EditorsCap>Редакторы</EditorsCap>
+      <EditorsShortCap>Ред.</EditorsShortCap>
+      <UnCapEditorsShort>ред.</UnCapEditorsShort>
+      <IntervieweeShortUnCap>инт. с</IntervieweeShortUnCap>
+      <InterviewerShortUnCap>интерв.</InterviewerShortUnCap>
+      <InterviewerCap>Интервьюер</InterviewerCap>
+      <InterviewersCap>Интервьюеры</InterviewersCap>
+      <InventorShortUnCap>изобр.</InventorShortUnCap>
+      <PerformedByCap>Исполнитель %1</PerformedByCap>
+      <PerformedByUnCap>исполнитель %1</PerformedByUnCap>
+      <PerformerCap>Исполнитель</PerformerCap>
+      <PerformersCap>Исполнители</PerformersCap>
+      <PerformerShortCap>Исп.</PerformerShortCap>
+      <PerformerShortUnCap>исп.</PerformerShortUnCap>
+      <PerformersShortCap>Исп.</PerformersShortCap>
+      <UnCapPerformersShort>исп.</UnCapPerformersShort>
+      <ProducedByCap>Продюсер %1</ProducedByCap>
+      <ProducedByUnCap>продюсер %1</ProducedByUnCap>
+      <ProducerCap>Продюсер</ProducerCap>
+      <ProducersCap>Продюсеры</ProducersCap>
+      <ProductionCompanyShortCap>Прод.</ProductionCompanyShortCap>
+      <ProducerShortCap>Прод.</ProducerShortCap>
+      <ProducersShortCap>Прод.</ProducersShortCap>
+      <ProducerShortUnCap>прод.</ProducerShortUnCap>
+      <RecordedByCap>Автор: %1</RecordedByCap>
+      <TranslatedByCap>Переводчик %1</TranslatedByCap>
+      <TranslatedByUnCap>переводчик %1</TranslatedByUnCap>
+      <TranslatorCap>Переводчик</TranslatorCap>
+      <TranslatorsCap>Переводчики</TranslatorsCap>
+      <TranslatorsShortCap>Перев.</TranslatorsShortCap>
+      <UnCapTranslatorsShort>перев.</UnCapTranslatorsShort>
+      <ComposerCap>Композитор</ComposerCap>
+      <ComposersCap>Композиторы</ComposersCap>
+      <ComposerShortCap>Комп.</ComposerShortCap>
+      <ComposersShortCap>Комп.</ComposersShortCap>
+      <ComposerShortUnCapIso>комп.</ComposerShortUnCapIso>
+      <CompiledByCap>Составитель %1</CompiledByCap>
+      <CompiledByUnCap>составитель %1</CompiledByUnCap>
+      <CompilerCap>Составитель</CompilerCap>
+      <CompilersCap>Составители</CompilersCap>
+      <CompilerShortCap>Сост.</CompilerShortCap>
+      <CompilerShortUnCap>сост.</CompilerShortUnCap>
+      <CompilersShortCap>Сост.</CompilersShortCap>
+      <UnCapCompilersShort>сост.</UnCapCompilersShort>
+      <CompilerShortUnCapIso>сост.</CompilerShortUnCapIso>
+      <CitedCap>Цитировано: %1</CitedCap>
+    </Strings>
+    <SourceNames>
+      <Book>Книга</Book>
+      <BookSection>Раздел книги</BookSection>
+      <JournalArticle>Журнал</JournalArticle>
+      <ArticleInAPeriodical>Статья</ArticleInAPeriodical>
+      <ConferenceProceedings>Конференция</ConferenceProceedings>
+      <Report>Отчет</Report>
+      <SoundRecording>Аудиозапись</SoundRecording>
+      <Performance>Спектакль</Performance>
+      <Art>Искусство</Art>
+      <DocumentFromInternetSite>Документ с веб-узла</DocumentFromInternetSite>
+      <InternetSite>веб-узел</InternetSite>
+      <Film>Фильм</Film>
+      <Interview>Интервью</Interview>
+      <Patent>Патент</Patent>
+      <ElectronicSource>Электронный источник</ElectronicSource>
+      <Case>Дело</Case>
+      <Misc>Неизвестно</Misc>
+    </SourceNames>
+  </Local>
+</Locals>

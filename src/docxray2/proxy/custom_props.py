@@ -345,6 +345,6 @@ class Property(
                 "Value of property must contain string, datetime, integer or boolean!"
             )
         val = elm_value.content
-        if not is_link_target and val is None:
+        if not is_link_target and val == "":
             raise ValueError("Value cannot be empty for common property!")
         return elm_value, val

@@ -34,7 +34,7 @@ class Text[T]:
 
     def __get__(
         self, element: BaseOxmlElement | None, owner: type | None = None
-    ) -> T | None:
+    ) -> T:
         if element is None:
             return self  # type: ignore[return-value]
         return element._text()  # type: ignore[return-value]
@@ -43,7 +43,7 @@ class Text[T]:
         if element is None:
             return
         if py_value is None:
-            element.text = py_value
+            element.text = ""
             return
         try:
             lexical = self.serializer(py_value)
@@ -234,10 +234,10 @@ class BaseOxmlElement(etree.ElementBase):
                 )
         return lexical
 
-    def _text(self) -> XsdValue | None:
+    def _text(self) -> XsdValue:
         content = self.text
         if content is None:
-            return None
+            return ""
         type_schema = _Registry.get_type_schema(self.__class__)
         if type_schema is None:
             return content
