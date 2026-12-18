@@ -310,6 +310,8 @@ class Bibliography(DocxElementProxy[E_Sources, "BibliographyPart"]):
         source = None
         if isinstance(tag_or_source, str):
             source = self.source_by_tag(tag_or_source)
+        else:
+            source = tag_or_source
         if source is None:
             return
         self.element.remove_child(source.element)

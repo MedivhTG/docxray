@@ -64,7 +64,7 @@ custom_props = doc.get_or_add_custom_props()
 
 bibliography = doc.get_or_add_bibliography()
 
-bibliography.del_source("ME00")
+bibliography.del_source("ММММ")
 source_container = BookModel(
     Medium="!",
     Author=BookRolesModel(
@@ -80,7 +80,8 @@ source_container.City = "Tyumen"
 source_container.CountryRegion = "Russia"
 source.container = source_container
 
-f = source.render_html(citation=False)
+with open("out.html", "w", encoding="utf-8") as f:
+    f.write(source.render_html(citation=False))
 
 doc.save(out)
 
