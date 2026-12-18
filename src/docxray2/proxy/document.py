@@ -3,6 +3,7 @@ from typing import TYPE_CHECKING
 # docxray stuff
 from docxray2.opc.proxy.core_props import CoreProperties
 from docxray2.oxml.wml import E_Document
+from docxray2.proxy.bibliography import Bibliography
 from docxray2.types import PkgFile
 
 from .base import DocxElementProxy
@@ -27,6 +28,10 @@ class Document(DocxElementProxy[E_Document, "MainDocumentPart"]):
     @property
     def custom_props(self) -> CustomProperties | None:
         return self.part.custom_props
+
+    @property
+    def bibliography(self) -> Bibliography | None:
+        return self.part.bibliography
 
     def get_or_add_core_props(self) -> CoreProperties:
         core_props = self.core_props

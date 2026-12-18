@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Locals xmlns="http://schemas.openxmlformats.org/officeDocument/2006/bibliography">
+  <DefaultLCID>1033</DefaultLCID>
+  <Local LCID="1033" Culture="en-US">
+    <Properties>
+      <Direction>ltr</Direction>
+    </Properties>
+    <General>
+      <NoItalics>no</NoItalics>
+      <EndChars>.!?</EndChars>
+      <NormalizeSpace>yes</NormalizeSpace>
+      <Space> </Space>
+      <NonBreakingSpace> </NonBreakingSpace>
+      <ListSeparator>, </ListSeparator>
+      <Dot>.</Dot>
+      <DotInitial>.</DotInitial>
+      <GroupSeparator>; </GroupSeparator>
+      <EnumSeparator>: </EnumSeparator>
+      <Equal>=</Equal>
+      <Enum>:</Enum>
+      <OpenQuote>“</OpenQuote>
+      <CloseQuote>”</CloseQuote>
+      <OpenBracket>(</OpenBracket>
+      <CloseBracket>)</CloseBracket>
+      <FromToDash>-</FromToDash>
+      <OpenLink>&lt;</OpenLink>
+      <CloseLink>&gt;</CloseLink>
+      <AuthorsSeparator>, </AuthorsSeparator>
+      <NoAndBeforeLastAuthor>no</NoAndBeforeLastAuthor>
+      <Hyphens>‐-¬ ‒–—―</Hyphens>
+      <NoCommaBeforeAnd>no</NoCommaBeforeAnd>
+      <SimpleAuthor>
+        <F>%F</F>
+        <M>%M</M>
+        <L>%L</L>
+      </SimpleAuthor>
+      <SimpleDate>
+        <D>%D</D>
+        <M>%M</M>
+        <Y>%Y</Y>
+      </SimpleDate>
+    </General>
+    <APA>
+      <CitationShort>
+        <FML>%L</FML>
+        <FM>%F</FM>
+        <ML>%L</ML>
+        <FL>%L</FL>
+      </CitationShort>
+      <CitationLong>
+        <FML>%L %f %m</FML>
+        <FM>%f %m</FM>
+        <ML>%L %m</ML>
+        <FL>%L %f %m</FL>
+      </CitationLong>
+      <MainAuthors>
+        <FML>%L, %f %m</FML>
+        <FM>%f %m</FM>
+        <ML>%L, %m</ML>
+        <FL>%L, %f</FL>
+      </MainAuthors>
+      <SecondaryAuthors>
+        <FML>%f %m %L</FML>
+        <FM>%f %m</FM>
+        <ML>%m %L</ML>
+        <FL>%f %L</FL>
+      </SecondaryAuthors>
+      <BeforeLastAuthor>&amp;</BeforeLastAuthor>
+      <GeneralOpen>(</GeneralOpen>
+      <GeneralClose>)</GeneralClose>
+      <SecondaryOpen>[</SecondaryOpen>
+      <SecondaryClose>]</SecondaryClose>
+      <Date>
+        <DMY>%Y, %M %D</DMY>
+        <DM>%M %D</DM>
+        <MY>%Y, %M</MY>
+        <DY>%Y, %D</DY>
+      </Date>
+      <DateAccessed>
+        <DMY>%M %D, %Y</DMY>
+        <DM>%M %D</DM>
+        <MY>%M %Y</MY>
+        <DY>%D, %Y</DY>
+      </DateAccessed>
+      <DateCourt>
+        <DMY>%M %D, %Y</DMY>
+        <DM>%M %D</DM>
+        <MY>%M %Y</MY>
+        <DY>%D, %Y</DY>
+      </DateCourt>
+    </APA>
+    <Strings>
+      <AndUnCap>and</AndUnCap>
+      <AndOthersUnCap>et al.</AndOthersUnCap>
+      <InCap>In</InCap>
+      <InNameCap>In %1</InNameCap>
+      <AccessedCap>Accessed %1</AccessedCap>
+      <AccessedUnCap>accessed %1</AccessedUnCap>
+      <RetrievedFromCap>Retrieved %1, from %2</RetrievedFromCap>
+      <RetrievedCap>Retrieved %1</RetrievedCap>
+      <FromCap>Retrieved from %1</FromCap>
+      <FromUnCap>retrieved from %1</FromUnCap>
+      <NoDateShortUnCap>n.d.</NoDateShortUnCap>
+      <PageShort>p.</PageShort>
+      <PagesCountinousShort>pp.</PagesCountinousShort>
+      <VolumeShortCap>Vol. %1</VolumeShortCap>
+      <VolumeShortUnCap>vol. %1</VolumeShortUnCap>
+      <VolumesShortCap>Vols. %1</VolumesShortCap>
+      <VolumesShortUnCap>vols. %1</VolumesShortUnCap>
+      <EditorShortCap>Ed.</EditorShortCap>
+      <EditorShortUnCap>ed.</EditorShortUnCap>
+      <TranslatorShortCap>Trans.</TranslatorShortCap>
+      <TranslatorShortUnCap>trans.</TranslatorShortUnCap>
+      <OnlineCap>Online</OnlineCap>
+      <OnlineUnCap>online</OnlineUnCap>
+      <VersionShortCap>Version %1</VersionShortCap>
+      <StandardNumberShortCap>Standard number %1</StandardNumberShortCap>
+      <PatentNumberShortCap>Patent No. %1</PatentNumberShortCap>
+      <SineNomineShort>s.n.</SineNomineShort>
+      <SineLocoShort>s.l.</SineLocoShort>
+      <SineLocoSineNomineShort>s.l. : s.n.</SineLocoSineNomineShort>
+      <EditionShortUnCap>%1 ed.</EditionShortUnCap>
+      <EditionUnCap>%1 edition</EditionUnCap>
+      <NumberShortCap>No. %1</NumberShortCap>
+      <NumberShortUnCap>no. %1</NumberShortUnCap>
+      <VolumeCap>Volume %1</VolumeCap>
+      <VolumeOfShortCap>Vol. %1 of %2</VolumeOfShortCap>
+      <VolumesOfShortCap>Vols. %1 of %2</VolumesOfShortCap>
+      <ByCap>By %1</ByCap>
+      <ByUnCap>by %1</ByUnCap>
+      <InterviewCap>Interview</InterviewCap>
+      <InterviewWithCap>Interview with %1</InterviewWithCap>
+      <InterviewByCap>Interview by %1</InterviewByCap>
+      <InterviewByUnCap>interview by %1</InterviewByUnCap>
+      <MotionPictureCap>Motion Picture</MotionPictureCap>
+      <PatentCap>Patent %1</PatentCap>
+      <PatentFiledCap>Patent %1, filed %2</PatentFiledCap>
+      <FiledCap>Filed %1</FiledCap>
+      <WithUnCap>%1 with %2</WithUnCap>
+      <OnAlbumTitleCap>On %1</OnAlbumTitleCap>
+      <ChapterInCap>Chap. %1 in %2</ChapterInCap>
+      <ChapterInUnCap>chap. %1 in %2</ChapterInUnCap>
+      <ChapterCap>Chap. %1</ChapterCap>
+      <ChapterUnCap>chap. %1</ChapterUnCap>
+      <AuthorShortUnCap>auth.</AuthorShortUnCap>
+      <BookAuthorShortUnCap>book auth.</BookAuthorShortUnCap>
+      <ArtistShortUnCap>art.</ArtistShortUnCap>
+      <WriterCap>Writer</WriterCap>
+      <WritersCap>Writers</WritersCap>
+      <WriterShortUnCap>writ.</WriterShortUnCap>
+      <ConductedByCap>Conducted by %1</ConductedByCap>
+      <ConductedByUnCap>conducted by %1</ConductedByUnCap>
+      <ConductorCap>Conductor</ConductorCap>
+      <ConductorsCap>Conductors</ConductorsCap>
+      <ConductorShortCap>Cond.</ConductorShortCap>
+      <ConductorShortUnCap>cond.</ConductorShortUnCap>
+      <ConductorsShortCap>Cond.</ConductorsShortCap>
+      <UnCapConductorsShort>cond.</UnCapConductorsShort>
+      <CounselShortUnCapIso>counsel</CounselShortUnCapIso>
+      <CounselShortUnCap>counsel</CounselShortUnCap>
+      <DirectedByCap>Directed by %1</DirectedByCap>
+      <DirectedByUnCap>directed by %1</DirectedByUnCap>
+      <DirectorCap>Director</DirectorCap>
+      <DirectorsCap>Directors</DirectorsCap>
+      <DirectorShortCap>Dir.</DirectorShortCap>
+      <DirectorShortUnCap>dir.</DirectorShortUnCap>
+      <DirectorsShortCap>Dir.</DirectorsShortCap>
+      <UnCapDirectorsShort>dir.</UnCapDirectorsShort>
+      <EditedByCap>Edited by %1</EditedByCap>
+      <EditedByUnCap>edited by %1</EditedByUnCap>
+      <EditorCap>Editor</EditorCap>
+      <EditorsCap>Editors</EditorsCap>
+      <EditorsShortCap>Eds.</EditorsShortCap>
+      <UnCapEditorsShort>ed.</UnCapEditorsShort>
+      <IntervieweeShortUnCap>interv. with</IntervieweeShortUnCap>
+      <InterviewerShortUnCap>interv.</InterviewerShortUnCap>
+      <InterviewerCap>Interviewer</InterviewerCap>
+      <InterviewersCap>Interviewers</InterviewersCap>
+      <InventorShortUnCap>invent.</InventorShortUnCap>
+      <PerformedByCap>Performed by %1</PerformedByCap>
+      <PerformedByUnCap>performed by %1</PerformedByUnCap>
+      <PerformerCap>Performer</PerformerCap>
+      <PerformersCap>Performers</PerformersCap>
+      <PerformerShortCap>Perf.</PerformerShortCap>
+      <PerformerShortUnCap>perf.</PerformerShortUnCap>
+      <PerformersShortCap>Perf.</PerformersShortCap>
+      <UnCapPerformersShort>perf.</UnCapPerformersShort>
+      <ProducedByCap>Produced by %1</ProducedByCap>
+      <ProducedByUnCap>produced by %1</ProducedByUnCap>
+      <ProducerCap>Producer</ProducerCap>
+      <ProducersCap>Producers</ProducersCap>
+      <ProductionCompanyShortCap>Prod.</ProductionCompanyShortCap>
+      <ProducerShortCap>Prod.</ProducerShortCap>
+      <ProducersShortCap>Prod.</ProducersShortCap>
+      <ProducerShortUnCap>prod.</ProducerShortUnCap>
+      <RecordedByCap>Recorded by %1</RecordedByCap>
+      <TranslatedByCap>Translated by %1</TranslatedByCap>
+      <TranslatedByUnCap>translated by %1</TranslatedByUnCap>
+      <TranslatorCap>Translator</TranslatorCap>
+      <TranslatorsCap>Translators</TranslatorsCap>
+      <TranslatorsShortCap>Trans.</TranslatorsShortCap>
+      <UnCapTranslatorsShort>trans.</UnCapTranslatorsShort>
+      <ComposerCap>Composer</ComposerCap>
+      <ComposersCap>Composers</ComposersCap>
+      <ComposerShortCap>Comp.</ComposerShortCap>
+      <ComposersShortCap>Comp.</ComposersShortCap>
+      <ComposerShortUnCapIso>comp.</ComposerShortUnCapIso>
+      <CompiledByCap>Compiled by %1</CompiledByCap>
+      <CompiledByUnCap>compiled by %1</CompiledByUnCap>
+      <CompilerCap>Compiler</CompilerCap>
+      <CompilersCap>Compilers</CompilersCap>
+      <CompilerShortCap>Comp.</CompilerShortCap>
+      <CompilerShortUnCap>comp.</CompilerShortUnCap>
+      <CompilersShortCap>Comp.</CompilersShortCap>
+      <UnCapCompilersShort>comp.</UnCapCompilersShort>
+      <CompilerShortUnCapIso>comp.</CompilerShortUnCapIso>
+      <CitedCap>Cited in %1</CitedCap>
+    </Strings>
+    <SourceNames>
+      <Book>Book</Book>
+      <BookSection>Book Section</BookSection>
+      <JournalArticle>Journal</JournalArticle>
+      <ArticleInAPeriodical>Article</ArticleInAPeriodical>
+      <ConferenceProceedings>Conference Proceedings</ConferenceProceedings>
+      <Report>Report</Report>
+      <SoundRecording>Sound Recording</SoundRecording>
+      <Performance>Performance</Performance>
+      <Art>Art</Art>
+      <DocumentFromInternetSite>Document from Website</DocumentFromInternetSite>
+      <InternetSite>Website</InternetSite>
+      <Film>Film</Film>
+      <Interview>Interview</Interview>
+      <Patent>Patent</Patent>
+      <ElectronicSource>Electronic Source</ElectronicSource>
+      <Case>Case</Case>
+      <Misc>Unknown</Misc>
+    </SourceNames>
+  </Local>
+</Locals>

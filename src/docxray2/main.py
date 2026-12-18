@@ -226,4 +226,12 @@ assert remaining == {
 
 doc.save(out)
 
+
+bibliography = doc.bibliography
+if bibliography:
+    source = bibliography.sources[0]
+    html = source.render_html("FirstAuthor", "LastAuthor")
+    with open("out.html", "wt", encoding="utf-8") as f:
+        f.write(html)
+
 wait = 1

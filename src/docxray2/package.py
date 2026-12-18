@@ -62,6 +62,13 @@ class DocxPackage(Package):
             RELATIONSHIP_TYPE.CUSTOM_PROPERTIES, CustomFilePropertiesPart
         )
 
+    @property
+    def bibliography_part(self) -> BibliographyPart | None:
+        for part in self._custom_xml_map.values():
+            if isinstance(part, BibliographyPart):
+                return part
+        return None
+
     def after_unmarshal(self) -> None:
         self._resolve_custom_xml_parts()
 

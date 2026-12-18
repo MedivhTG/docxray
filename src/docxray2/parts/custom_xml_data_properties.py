@@ -9,7 +9,6 @@ from docxray2.proxy.custom_xml import CustomXmlProps
 from .base import DocxXmlPart
 
 
-# TODO: it's itemProps{n}.xml part, next we should interpret schemas such as item{n}.xml
 class CustomXmlDataStoragePropertiesPart(DocxXmlPart[E_DatastoreItem]):
     ELEMENT = E_DatastoreItem
     PART_NAME_DEFAULT = PkgURI("/customXml/itemProps{n}.xml")
