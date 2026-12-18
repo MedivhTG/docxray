@@ -1,4 +1,4 @@
-from typing import Self
+from typing import Any, Self
 
 from lxml import etree
 
@@ -21,12 +21,14 @@ class OpcOxml(BaseOxmlElement, nslookup=opc_nslookup):
     def new(
         cls,
         *children: BaseOxmlElement,
+        content: Any = None,
         nsmap_override: Nsmap | None = None,
         nsmap_mode: NsmapMode = "single_ns",
         attrib_update: Attrib | None = None,
     ) -> Self:
         return cls.new_element(  # type: ignore[type-var]
             *children,
+            content=content,
             parser=opc_parser,  # pyright: ignore[reportArgumentType]
             nsmap_override=nsmap_override,
             nsmap_mode=nsmap_mode,

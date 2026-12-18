@@ -26,7 +26,7 @@ type NsmapMode = Literal["single_ns_no_prefix", "single_ns", "full_nsmap"]
 type Attrib = dict[str | etree.QName, Any]
 
 
-class Text[T]:
+class Content[T]:
     __slots__ = ("serializer",)
 
     def __init__(self, serializer: Callable[[T], str] = xs_any) -> None:  # type: ignore[assignment]
@@ -86,7 +86,7 @@ class BaseOxmlElement(etree.ElementBase):
         # Now we can watch right cls name in debug
         return super().__repr__().replace("Element", type(self).__name__, 1)
 
-    content = Text()  # type: ignore[var-annotated]
+    content = Content()  # type: ignore[var-annotated]
 
     def full_text(self) -> str:
         return "".join(self.itertext())
@@ -259,6 +259,7 @@ class BaseOxmlElement(etree.ElementBase):
     def new_element(
         cls,
         *children: BaseOxmlElement,
+        content: Any = None,
         parser: etree.XMLParser[ELM_T],
         nsmap_override: Nsmap | None = None,
         nsmap_mode: NsmapMode = "single_ns",
@@ -292,6 +293,7 @@ class BaseOxmlElement(etree.ElementBase):
         # Append children
         for child in children:
             elm.append_child(child)
+        elm.content = content
         # Return
         return elm  # type: ignore[return-value]
 

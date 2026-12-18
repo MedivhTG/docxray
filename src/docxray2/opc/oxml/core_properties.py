@@ -5,7 +5,7 @@ from __future__ import annotations
 from docxray2.ns import NAMESPACE
 from docxray2.resources.schemas.schemas import CORE_PROPERTIES_SCHEMAS
 from docxray2.serializers import xs_datetime
-from docxray2.xmlchemy import AttrOptional, Nsmap, Text
+from docxray2.xmlchemy import AttrOptional, Content, Nsmap
 
 from .dublin_core import (
     E_Created,
@@ -137,7 +137,7 @@ class E_LastModifiedBy(OpcOxmlNSCoreProperties, tag="lastModifiedBy"):
 
 
 class E_LastPrinted(OpcOxmlNSCoreProperties, tag="lastPrinted"):
-    content = Text(xs_datetime)
+    content = Content(xs_datetime)
 
 
 class E_Revision(OpcOxmlNSCoreProperties, tag="revision"):

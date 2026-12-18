@@ -75,3 +75,23 @@ class WD_CITATION_OPTION(StrEnum):
     PAGE_PREFFIX = "PagePrefix"
     PAGE_SUFFIX = "PageSuffix"
     VOLUME = "Volume"
+
+
+class WD_SOURCE_TYPE(StrEnum):
+    BOOK = "Book"
+    BOOK_SECTION = "BookSection"
+    JOURNAL_ARTICLE = "JournalArticle"
+    ARTICLE_IN_A_PERIODICAL = "ArticleInAPeriodical"
+    CONFERENCE_PROCEEDINGS = "ConferenceProceedings"
+    REPORT = "Report"
+    INTERNET_SITE = "InternetSite"
+    DOCUMENT_FROM_INTERNET_SITE = "DocumentFromInternetSite"
+    ELECTRONIC_SOURCE = "ElectronicSource"
+    ART = "Art"
+    SOUND_RECORDING = "SoundRecording"
+    PERFORMANCE = "Performance"
+    FILM = "Film"
+    INTERVIEW = "Interview"
+    PATENT = "Patent"
+    CASE = "Case"
+    MISC = "Misc"

@@ -2,7 +2,7 @@ from functools import cached_property
 
 # docxray stuff
 from docxray2.oxml.shared_bibliography import E_Sources
-from docxray2.proxy.bibliography import Bibliography
+from docxray2.proxy.bibliography.bibliography import Bibliography
 
 from .custom_xml_data import CustomXmlDataStoragePart
 

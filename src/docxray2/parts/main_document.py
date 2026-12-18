@@ -10,7 +10,7 @@ from docxray2.oxml.wml import E_Document
 from docxray2.parts.bibliography import BibliographyPart
 from docxray2.parts.custom_file_properties import CustomFilePropertiesPart
 from docxray2.parts.extended_file_properties import ExtendedFilePropertiesPart
-from docxray2.proxy.bibliography import Bibliography
+from docxray2.proxy.bibliography.bibliography import Bibliography
 from docxray2.proxy.custom_props import CustomProperties
 from docxray2.proxy.document import Document
 from docxray2.proxy.extf_props import ExtentedProperties

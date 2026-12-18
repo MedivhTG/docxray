@@ -2,9 +2,16 @@ from datetime import UTC, datetime, timedelta
 
 # docxray stuff
 from docxray2 import Document
+from docxray2.proxy.bibliography.source_containers import (
+    AuthorModel,
+    BookModel,
+    BookRolesModel,
+    NameListModel,
+    PersonModel,
+)
 from docxray2.proxy.extf_props import HeadingGroup
 
-origin = "tests/examples/abc.docx"
+origin = "tests/examples/content_check.docx"
 out = "here.docx"
 
 doc = Document(origin)
@@ -56,6 +63,22 @@ extf_props.word_count = 0
 custom_props = doc.get_or_add_custom_props()
 
 bibliography = doc.get_or_add_bibliography()
+
+bibliography.del_source("ME00")
+source_container = BookModel(
+    Medium="!",
+    Author=BookRolesModel(
+        Author=[
+            AuthorModel(
+                NameList=NameListModel(Person=[PersonModel(Last="Goodbye")])
+            )
+        ]
+    ),
+)
+source = bibliography.add_source("Mine", source_container)
+source_container.City = "Tyumen"
+source_container.CountryRegion = "Russia"
+source.container = source_container
 
 doc.save(out)
 
