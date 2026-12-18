@@ -17,6 +17,8 @@ from docxray2.ns import NAMESPACE
 from docxray2.oxml.shared_bibliography import (
     E_LCID,
     NSMAP,
+    E_Author,
+    E_Author2,
     E_Guid,
     E_RefOrder,
     E_Source,
@@ -36,11 +38,11 @@ from docxray2.xmlchemy import BaseOxmlElement
 from .source_containers import (
     MODEL_BY_SOURCE_TYPE,
     SOURCE_MODELS,
+    AuthorModel,
     SourceTypeModel,
 )
 
 if TYPE_CHECKING:
-
     # docxray stuff
     from docxray2.parts.bibliography import (  # noqa: F401
         BibliographyPart,
@@ -54,6 +56,154 @@ _SOURCE_SERVICE_ELMS: tuple[type[BaseOxmlElement], ...] = (
     E_Guid,
     E_RefOrder,
 )
+
+
+def _collect_elm_by_name() -> dict[str, type[BaseOxmlElement]]:
+    registry: dict[str, type[BaseOxmlElement]] = {}
+    stack = list(BaseOxmlElement.__subclasses__())
+    while stack:
+        cls = stack.pop()
+        stack.extend(cls.__subclasses__())
+        if (
+            cls._qname is not None
+            and cls._qname.namespace == NAMESPACE.BIBLIOGRAPHY
+        ):
+            registry[cls._tagname or ""] = cls
+    return registry
+
+
+_ELM_BY_NAME: dict[str, type[BaseOxmlElement]] = _collect_elm_by_name()
+
+
+def _build_elm(name: str, val: Any) -> etree._Element:
+    if isinstance(val, BaseModel):
+        children = _create_source_type_elms(val)
+        if name == "Author":
+            elm_cls = E_Author if isinstance(val, AuthorModel) else E_Author2
+        else:
+            elm_cls = _ELM_BY_NAME.get(name)  # type: ignore[assignment]
+        if elm_cls is None:
+            raise ValueError(
+                f"No element class for field `{name}` "
+                f"and model {type(val).__name__}"
+            )
+        return elm_cls.new(*children)  # type: ignore
+    elm_cls = _ELM_BY_NAME.get(name)  # type: ignore[assignment]
+    if elm_cls is not None:
+        return elm_cls.new(content=val)  # type: ignore[unused-ignore]
+    elm = etree.Element(f"{{{NAMESPACE.BIBLIOGRAPHY}}}{name}", nsmap=NSMAP)
+    elm.text = val
+    return elm
+
+
+def _create_source_type_elms(
+    source_container: BaseModel,
+) -> list[etree._Element]:
+    elms: list[etree._Element] = []
+    for name in source_container.__class__.model_fields:
+        val = getattr(source_container, name)
+        if not val:
+            continue
+        if isinstance(val, list):
+            for item in val:
+                elms.append(_build_elm(name, item))
+        else:
+            elms.append(_build_elm(name, val))
+    return elms
+
+
+def _children_by_name(
+    parent: etree._Element, name: str
+) -> list[etree._Element]:
+    return [c for c in parent if etree.QName(c).localname == name]
+
+
+def _elm_to_value(elm: etree._Element) -> Any:
+    children = list(elm)
+    if not children:
+        return elm.text if elm.text is not None else ""
+    data: dict[str, Any] = {}
+    for child in children:
+        name = etree.QName(child).localname
+        value = _elm_to_value(child)
+        if name in data:
+            if not isinstance(data[name], list):
+                data[name] = [data[name]]
+            data[name].append(value)
+        else:
+            data[name] = value
+    return data
+
+
+def _sync_field(parent: etree._Element, name: str, value: Any) -> None:
+    existing = _children_by_name(parent, name)
+    if value is None:
+        for elm in existing:
+            parent.remove(elm)
+        return
+    if isinstance(value, list):
+        for elm in existing:
+            parent.remove(elm)
+        for item in value:
+            parent.append(_build_elm(name, item))
+    elif isinstance(value, BaseModel):
+        for elm in existing[:-1]:
+            parent.remove(elm)
+        if existing:
+            elm = existing[-1]
+        else:
+            if not value.model_fields_set:
+                return
+            elm = etree.Element(
+                f"{{{NAMESPACE.BIBLIOGRAPHY}}}{name}", nsmap=NSMAP
+            )
+            parent.append(elm)
+        for field_name in value.model_fields_set:
+            _sync_field(elm, field_name, getattr(value, field_name))
+    else:
+        if existing:
+            for extra in existing[:-1]:
+                parent.remove(extra)
+            existing[-1].content = value  # type: ignore
+        else:
+            parent.append(_build_elm(name, value))
+
+
+def _unwrap_optional(ann: Any) -> Any:
+    origin = get_origin(ann)
+    if origin in (Union, types.UnionType):
+        args = [a for a in get_args(ann) if a is not type(None)]
+        if len(args) == 1:
+            return args[0]
+    return ann
+
+
+def _coerce(
+    data: dict[str, Any], model_cls: type[BaseModel]
+) -> dict[str, Any]:
+    fields = model_cls.model_fields
+    out: dict[str, Any] = {}
+    for key, value in data.items():
+        info = fields.get(key)
+        if info is None:
+            continue
+        ann = _unwrap_optional(info.annotation)
+        if get_origin(ann) is list:
+            item_cls = get_args(ann)[0]
+            values = value if isinstance(value, list) else [value]
+            out[key] = [
+                _coerce(v, item_cls) if isinstance(v, dict) else v
+                for v in values
+            ]
+        elif (
+            isinstance(value, dict)
+            and isinstance(ann, type)
+            and issubclass(ann, BaseModel)
+        ):
+            out[key] = _coerce(value, ann)
+        else:
+            out[key] = value
+    return out
 
 
 class Bibliography(DocxElementProxy[E_Sources, "BibliographyPart"]):
@@ -221,20 +371,20 @@ class Source(
             name = etree.QName(elm).localname
             if isinstance(elm, _SOURCE_SERVICE_ELMS):
                 continue
-            value = self._elm_to_value(elm)
+            value = _elm_to_value(elm)
             if name in data:
                 if not isinstance(data[name], list):
                     data[name] = [data[name]]
                 data[name].append(value)
             else:
                 data[name] = value
-        return model_cls.model_validate(self._coerce(data, model_cls))
+        return model_cls.model_validate(_coerce(data, model_cls))
 
     @container.setter
     def container(self, value: SourceTypeModel) -> None:
         self._sync_source_type(value)
         for name in value.model_fields_set:
-            self._sync_field(self.element, name, getattr(value, name))
+            _sync_field(self.element, name, getattr(value, name))
 
     def _sync_source_type(self, value: SourceTypeModel) -> None:
         source_type = SOURCE_MODELS[type(value)]
@@ -242,97 +392,6 @@ class Source(
             self.element.append_child(E_SourceType.new(content=source_type))
         else:
             self._set_source_type_content(E_SourceType, source_type)
-
-    def _sync_field(
-        self, parent: etree._Element, name: str, value: Any
-    ) -> None:
-        existing = self._children_by_name(parent, name)
-        if value is None:
-            for elm in existing:
-                parent.remove(elm)
-            return
-        if isinstance(value, list):
-            for elm in existing:
-                parent.remove(elm)
-            for item in value:
-                parent.append(_build_elm(name, item))
-        elif isinstance(value, BaseModel):
-            for elm in existing[:-1]:
-                parent.remove(elm)
-            if existing:
-                elm = existing[-1]
-            else:
-                elm = etree.Element(
-                    f"{{{NAMESPACE.BIBLIOGRAPHY}}}{name}", nsmap=NSMAP
-                )
-                parent.append(elm)
-            for field_name in value.model_fields_set:
-                self._sync_field(elm, field_name, getattr(value, field_name))
-        else:
-            if existing:
-                for extra in existing[:-1]:
-                    parent.remove(extra)
-                existing[-1].text = value
-            else:
-                parent.append(_build_elm(name, value))
-
-    @staticmethod
-    def _children_by_name(
-        parent: etree._Element, name: str
-    ) -> list[etree._Element]:
-        return [c for c in parent if etree.QName(c).localname == name]
-
-    @staticmethod
-    def _unwrap_optional(ann: Any) -> Any:
-        if get_origin(ann) in (Union, types.UnionType):
-            args = [a for a in get_args(ann) if a is not type(None)]
-            if len(args) == 1:
-                return args[0]
-        return ann
-
-    @classmethod
-    def _coerce(
-        cls, data: dict[str, Any], model_cls: type[BaseModel]
-    ) -> dict[str, Any]:
-        fields = model_cls.model_fields
-        out: dict[str, Any] = {}
-        for key, value in data.items():
-            info = fields.get(key)
-            if info is None:
-                continue
-            ann = cls._unwrap_optional(info.annotation)
-            if get_origin(ann) is list:
-                item_cls = get_args(ann)[0]
-                values = value if isinstance(value, list) else [value]
-                out[key] = [
-                    cls._coerce(v, item_cls) if isinstance(v, dict) else v
-                    for v in values
-                ]
-            elif (
-                isinstance(value, dict)
-                and isinstance(ann, type)
-                and issubclass(ann, BaseModel)
-            ):
-                out[key] = cls._coerce(value, ann)
-            else:
-                out[key] = value
-        return out
-
-    def _elm_to_value(self, elm: Any) -> Any:
-        children = list(elm)
-        if not children:
-            return elm.content
-        data: dict[str, Any] = {}
-        for child in children:
-            name = etree.QName(child).localname
-            value = self._elm_to_value(child)
-            if name in data:
-                if not isinstance(data[name], list):
-                    data[name] = [data[name]]
-                data[name].append(value)
-            else:
-                data[name] = value
-        return data
 
     def _model_cls_for_current_type(self) -> type[SourceTypeModel]:
         raw = ""
@@ -390,29 +449,3 @@ class Source(
         if found is None:
             return
         found.content = value
-
-
-def _build_elm(name: str, val: Any) -> etree._Element:
-    elm = etree.Element(f"{{{NAMESPACE.BIBLIOGRAPHY}}}{name}", nsmap=NSMAP)
-    if isinstance(val, BaseModel):
-        for child in _create_source_type_elms(val):
-            elm.append(child)
-    else:
-        elm.text = val
-    return elm
-
-
-def _create_source_type_elms(
-    source_container: BaseModel,
-) -> list[etree._Element]:
-    elms: list[etree._Element] = []
-    for name in source_container.__class__.model_fields:
-        val = getattr(source_container, name)
-        if not val:
-            continue
-        if isinstance(val, list):
-            for item in val:
-                elms.append(_build_elm(name, item))
-        else:
-            elms.append(_build_elm(name, val))
-    return elms

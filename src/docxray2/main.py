@@ -80,6 +80,8 @@ source_container.City = "Tyumen"
 source_container.CountryRegion = "Russia"
 source.container = source_container
 
+f = source.render_html(citation=False)
+
 doc.save(out)
 
 
