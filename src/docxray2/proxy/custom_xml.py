@@ -1,7 +1,11 @@
 from typing import TYPE_CHECKING
 
 # docxray stuff
-from docxray2.oxml.shared_cxdp import E_DatastoreItem
+from docxray2.oxml.shared_cxdp import (
+    E_DatastoreItem,
+    E_SchemaRef,
+    E_SchemaRefs,
+)
 
 if TYPE_CHECKING:
 
@@ -25,3 +29,12 @@ class CustomXmlProps(
         if schema_refs_elm is None:
             return []
         return [sr.uri for sr in schema_refs_elm.schema_refs]
+
+    def _add_schema_ref(self, uri: str) -> None:
+        schema_refs_elm = self.element.schema_refs
+        if schema_refs_elm is None:
+            schema_refs_elm = E_SchemaRefs.new()
+        schema_ref_elm = E_SchemaRef.new()
+        schema_ref_elm.uri = uri
+        schema_refs_elm.append_child(schema_ref_elm)
+        self.element.append_child(schema_refs_elm)

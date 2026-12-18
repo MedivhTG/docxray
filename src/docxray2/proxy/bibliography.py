@@ -83,6 +83,9 @@ class Bibliography(DocxElementProxy[E_Sources, "BibliographyPart"]):
             for lcid, posix in locale.windows_locale.items()
         }
 
+    def source_by_tag(self, tag: str) -> Source | None:
+        return self._src_map.get(tag)
+
     def render_source_html(
         self,
         *citation_options: WD_CITATION_OPTION | str,

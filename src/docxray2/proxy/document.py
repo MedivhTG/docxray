@@ -55,5 +55,11 @@ class Document(DocxElementProxy[E_Document, "MainDocumentPart"]):
             self.part._docx_package.create_custom_file_properties_part().custom_props
         )
 
+    def get_or_add_bibliography(self) -> Bibliography:
+        bibliography = self.bibliography
+        if bibliography:
+            return bibliography
+        return self.part._docx_package.create_bibliography_part().bibliography
+
     def save(self, file: PkgFile) -> None:
         self.part.save(file)

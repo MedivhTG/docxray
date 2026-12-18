@@ -1,5 +1,6 @@
 from functools import cached_property
 from typing import TypeVar, cast
+from uuid import uuid4
 
 from .exceptions import DocxMissingPart
 from .ns import NAMESPACE, RELATIONSHIP_TYPE
@@ -82,6 +83,49 @@ class DocxPackage(Package):
 
     def create_custom_file_properties_part(self) -> CustomFilePropertiesPart:
         return self._create_xml_part(CustomFilePropertiesPart)
+
+    def create_bibliography_part(self) -> BibliographyPart:
+        part_num = self._next_custom_xml_part_num()
+        bibliography_part = BibliographyPart(
+            part_name=BibliographyPart.PART_NAME_DEFAULT.format_numbered(
+                part_num
+            ),
+            content_type=BibliographyPart.CONTENT_TYPE_DEFAULT,
+            element=BibliographyPart.ELEMENT.new(nsmap_mode="full_nsmap"),
+        )
+        self.main_document_part.rels.get_or_add(
+            bibliography_part.RELATIONSHIP_TYPE_DEFAULT, bibliography_part
+        )
+
+        custom_xml_props_part = CustomXmlDataStoragePropertiesPart(
+            part_name=CustomXmlDataStoragePropertiesPart.PART_NAME_DEFAULT.format_numbered(
+                part_num
+            ),
+            content_type=CustomXmlDataStoragePropertiesPart.CONTENT_TYPE_DEFAULT,
+            element=CustomXmlDataStoragePropertiesPart.ELEMENT.new(
+                nsmap_mode="full_nsmap"
+            ),
+        )
+        custom_xml_props_part.custom_xml_props.element.itemID = (
+            self._next_custom_xml_item_id()
+        )
+        custom_xml_props_part.custom_xml_props._add_schema_ref(
+            NAMESPACE.BIBLIOGRAPHY
+        )
+        bibliography_part.rels.get_or_add(
+            custom_xml_props_part.RELATIONSHIP_TYPE_DEFAULT,
+            custom_xml_props_part,
+        )
+        return bibliography_part
+
+    def _next_custom_xml_part_num(self) -> int:
+        return len(self._custom_xml_map) + 1
+
+    def _next_custom_xml_item_id(self) -> str:
+        while True:
+            uuid = f"{{{str(uuid4()).upper()}}}"
+            if uuid not in self._custom_xml_map:
+                return uuid
 
     def _create_xml_part(self, part_xml_cls: type[PART_T]) -> PART_T:
         elm_cls = cast(
