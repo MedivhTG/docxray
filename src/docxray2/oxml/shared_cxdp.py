@@ -5,7 +5,7 @@ from __future__ import annotations
 from docxray2.ns import NAMESPACE
 from docxray2.oxml.parser import Oxml
 from docxray2.resources.schemas.schemas import SHARED_CXDP_SCHEMAS
-from docxray2.xmlchemy import AttrRequired, Nsmap
+from docxray2.xmlchemy import AttrReq, Nsmap
 
 NSMAP: Nsmap = {"ds": NAMESPACE.CUSTOM_XML}
 
@@ -17,7 +17,7 @@ class OxmlNSCustomXmlDataProperties(
 
 
 class CT_DatastoreSchemaRef(OxmlNSCustomXmlDataProperties):
-    uri = AttrRequired("ds:uri")
+    uri = AttrReq("ds:uri")
 
 
 class CT_DatastoreSchemaRefs(OxmlNSCustomXmlDataProperties):
@@ -27,7 +27,7 @@ class CT_DatastoreSchemaRefs(OxmlNSCustomXmlDataProperties):
 
 
 class CT_DatastoreItem(OxmlNSCustomXmlDataProperties):
-    itemID = AttrRequired("ds:itemID")
+    itemID = AttrReq("ds:itemID")
 
     @property
     def schema_refs(self) -> E_SchemaRefs | None:

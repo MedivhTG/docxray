@@ -5,7 +5,7 @@ from __future__ import annotations
 from docxray2.ns import NAMESPACE_URI
 from docxray2.opc.enums import SE_TARGET_MODE
 from docxray2.resources.schemas.schemas import RELATIONSHIPS_SCHEMAS
-from docxray2.xmlchemy import AttrOptional, AttrRequired, Nsmap
+from docxray2.xmlchemy import AttrOpt, AttrReq, Nsmap
 
 from .parser import OpcOxml
 
@@ -25,10 +25,10 @@ class CT_Relationships(OpcOxmlNSRelationships):
 
 
 class CT_Relationship(OpcOxmlNSRelationships):
-    TargetMode = AttrOptional[SE_TARGET_MODE]("TargetMode")
-    Target = AttrRequired("Target")
-    Type = AttrRequired("Type")
-    Id = AttrRequired("Id")
+    TargetMode = AttrOpt[SE_TARGET_MODE]()
+    Target = AttrReq()
+    Type = AttrReq()
+    Id = AttrReq()
 
 
 # -------------------- ELEMENTS --------------------

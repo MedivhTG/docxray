@@ -203,7 +203,7 @@ class BaseOxmlElement(etree.ElementBase):
             raise OxmlSchemaValidationError(f"Schema validation fail: {e}")
         self._validated = True
 
-    def _attr_required(self, attr: AttrRequired) -> XsdValue:
+    def _attr_required(self, attr: AttrReq) -> XsdValue:
         lexical = self.get(attr.qname)
         if lexical is None:
             raise OxmlAttrRequiredError(
@@ -222,7 +222,7 @@ class BaseOxmlElement(etree.ElementBase):
                 )
         return lexical
 
-    def _attr_optional(self, attr: AttrOptional) -> XsdValue | None:
+    def _attr_optional(self, attr: AttrOpt) -> XsdValue | None:
         lexical = self.get(attr.qname)
         if lexical is None:
             if attr.default is None:
@@ -271,7 +271,7 @@ class BaseOxmlElement(etree.ElementBase):
         # Create attributes
         attrib: Attrib = {}
         for attr in cls.attributes().values():
-            if isinstance(attr, AttrRequired):
+            if isinstance(attr, AttrReq):
                 attrib[attr.qname] = (
                     attr.fixed if attr.fixed is not None else ""
                 )
@@ -397,7 +397,7 @@ class BaseOxmlElement(etree.ElementBase):
 
 
 class Attr:
-    def __init__(self, attr_name: str) -> None:
+    def __init__(self, attr_name: str | None = None) -> None:
         self._attr_name = attr_name
 
     def __set_name__(self, owner: type[BaseOxmlElement], name: str) -> None:
@@ -407,9 +407,17 @@ class Attr:
             )
         self.owner = owner
         self.name = name
+        if self._attr_name is None:
+            self._attr_name = name
         self._qname: etree.QName | None = None
         self._schema: AttributeUse | None = None
         _Registry.register_attr(owner, name, self)
+
+    @property
+    def attr_name(self) -> str:
+        if self._attr_name is None:
+            raise ValueError("Attribute name vas None")
+        return self._attr_name
 
     @property
     def schema(self) -> AttributeUse | None:
@@ -418,24 +426,24 @@ class Attr:
     @property
     def qname(self) -> etree.QName:
         if self._qname is None:
-            self._qname = qname(self.owner._nsmap or {}, self._attr_name)
+            self._qname = qname(self.owner._nsmap or {}, self.attr_name)
         return self._qname
 
     def set_schema(self, schema: AttributeUse) -> None:
         self._schema = schema
 
     def compute_qname(self) -> None:
-        self._compute_qname(self._attr_name)
+        self._compute_qname(self.attr_name)
 
     def _compute_qname(self, attr_name: str) -> None:
         if self._qname is None and self.owner._nsmap is not None:
             self._qname = qname(self.owner._nsmap, attr_name)
 
 
-class AttrRequired[T = str](Attr):
+class AttrReq[T = str](Attr):
     def __init__(
         self,
-        attr_name: str,
+        attr_name: str | None = None,
         serializer: Callable[[Any], str] = xs_any,
         fixed: str | None = None,
     ) -> None:
@@ -466,10 +474,10 @@ class AttrRequired[T = str](Attr):
         element.set(self.qname, lexical)
 
 
-class AttrOptional[T = str](Attr):
+class AttrOpt[T = str](Attr):
     def __init__(
         self,
-        attr_name: str,
+        attr_name: str | None = None,
         serializer: Callable[[Any], str] = xs_any,
         default: str | None = None,
     ) -> None:

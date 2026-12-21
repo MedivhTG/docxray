@@ -15,7 +15,7 @@ from docxray2.serializers import (
     xs_float,
 )
 from docxray2.w3cdtf import W3CDTFDateTime
-from docxray2.xmlchemy import AttrOptional, AttrRequired, Content, Nsmap
+from docxray2.xmlchemy import AttrOpt, AttrReq, Content, Nsmap
 
 from .parser import Oxml
 
@@ -37,8 +37,8 @@ class CT_Null(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
-    baseType = AttrRequired("baseType")
-    size = AttrRequired[int]("size")
+    baseType = AttrReq()
+    size = AttrReq[int]()
 
     @property
     def vectors(self) -> list[Vector]:
@@ -67,9 +67,9 @@ class CT_Vector(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Array(OxmlNSDocumentPropertiesVariantTypes):
-    lBounds = AttrRequired[int]("lBounds")
-    uBounds = AttrRequired[int]("uBounds")
-    baseType = AttrRequired("baseType")
+    lBounds = AttrReq[int]()
+    uBounds = AttrReq[int]()
+    baseType = AttrReq()
 
     @property
     def arrays(self) -> list[Array]:
@@ -136,7 +136,7 @@ class CT_Variant(OxmlNSDocumentPropertiesVariantTypes):
 
 
 class CT_Vstream(OxmlNSDocumentPropertiesVariantTypes):
-    version = AttrOptional("version")
+    version = AttrOpt()
 
 
 # -------------------- ELEMENTS --------------------

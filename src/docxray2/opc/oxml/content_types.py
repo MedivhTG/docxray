@@ -4,7 +4,7 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE_URI
 from docxray2.resources.schemas.schemas import CONTENT_TYPES_SCHEMAS
-from docxray2.xmlchemy import AttrRequired, Nsmap
+from docxray2.xmlchemy import AttrReq, Nsmap
 
 from .parser import OpcOxml
 
@@ -28,13 +28,13 @@ class CT_Types(OpcOxmlNSMediaTypesStream):
 
 
 class CT_Default(OpcOxmlNSMediaTypesStream):
-    Extension = AttrRequired("Extension")
-    ContentType = AttrRequired("ContentType")
+    Extension = AttrReq()
+    ContentType = AttrReq()
 
 
 class CT_Override(OpcOxmlNSMediaTypesStream):
-    ContentType = AttrRequired("ContentType")
-    PartName = AttrRequired("PartName")
+    ContentType = AttrReq()
+    PartName = AttrReq()
 
 
 # -------------------- ELEMENTS --------------------

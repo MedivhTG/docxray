@@ -6,7 +6,7 @@ from docxray2.ns import NAMESPACE
 from docxray2.resources.schemas.schemas import CORE_PROPERTIES_SCHEMAS
 from docxray2.serializers import xs_datetime
 from docxray2.w3cdtf import W3CDTFDateTime
-from docxray2.xmlchemy import AttrOptional, Content, Nsmap
+from docxray2.xmlchemy import AttrOpt, Content, Nsmap
 
 from .dublin_core import (
     E_Created,
@@ -107,7 +107,7 @@ class CT_Keywords(OpcOxmlNSCoreProperties):
 
 
 class CT_Keyword(OpcOxmlNSCoreProperties):
-    lang = AttrOptional("xml:lang")
+    lang = AttrOpt("xml:lang")
 
 
 # -------------------- ELEMENTS --------------------

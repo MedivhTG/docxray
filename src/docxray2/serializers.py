@@ -2,30 +2,9 @@ import math
 import struct
 from base64 import b16encode, b64encode
 from decimal import Decimal
-from enum import StrEnum
 from typing import Any
 
-from .enums import SE_ON_OFF_1
 from .w3cdtf import W3CDTFDateTime
-
-# ST
-
-
-def on_off(value: bool | SE_ON_OFF_1) -> str:
-    if isinstance(value, bool):
-        return xs_boolean(value)
-    if isinstance(value, str) and _is_str_member(value, SE_ON_OFF_1):
-        return value
-    raise ValueError(f"Serialization error: {value}")
-
-
-def _is_str_member(value: str | StrEnum, enum_cls: type[StrEnum]) -> bool:
-    try:
-        enum_cls(value)
-        return True
-    except ValueError:
-        return False
-
 
 # Other
 

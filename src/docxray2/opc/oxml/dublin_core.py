@@ -5,7 +5,7 @@
 from docxray2.ns import NAMESPACE
 from docxray2.serializers import w3cdtf
 from docxray2.w3cdtf import W3CDTFDateTime
-from docxray2.xmlchemy import AttrRequired, Content, Nsmap
+from docxray2.xmlchemy import AttrReq, Content, Nsmap
 
 from .parser import OpcOxml
 
@@ -56,8 +56,8 @@ class E_Title(OpcOxmlNSDublinCore, tag="title"):
 
 
 class E_Created(CT_W3CDTF, tag="created"):
-    schemaType = AttrRequired("xsi:type", fixed="dcterms:W3CDTF")
+    schemaType = AttrReq("xsi:type", fixed="dcterms:W3CDTF")
 
 
 class E_Modified(CT_W3CDTF, tag="modified"):
-    schemaType = AttrRequired("xsi:type", fixed="dcterms:W3CDTF")
+    schemaType = AttrReq("xsi:type", fixed="dcterms:W3CDTF")

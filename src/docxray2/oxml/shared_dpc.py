@@ -4,7 +4,7 @@ from __future__ import annotations
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.resources.schemas.schemas import SHARED_DPC_SCHEMAS
-from docxray2.xmlchemy import AttrOptional, AttrRequired
+from docxray2.xmlchemy import AttrOpt, AttrReq
 
 from .parser import Oxml
 from .shared_dpvt import (
@@ -62,10 +62,10 @@ class CT_Properties(OxmlNSDocumentPropertiesCustom):
 
 
 class CT_Property(OxmlNSDocumentPropertiesCustom):
-    fmtid = AttrRequired("fmtid")
-    pid = AttrRequired[int]("pid")
-    name = AttrOptional("name")
-    linkTarget = AttrOptional("linkTarget")
+    fmtid = AttrReq()
+    pid = AttrReq[int]()
+    name = AttrOpt()
+    linkTarget = AttrOpt()
 
     @property
     def value(self) -> PropertyValue:
