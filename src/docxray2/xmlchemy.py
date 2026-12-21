@@ -31,7 +31,7 @@ class Content[T = str]:
 
     def __init__(
         self,
-        serializer: Callable[[T], str] = xs_any,
+        serializer: Callable[[Any], str] = xs_any,
     ) -> None:
         self.serializer = serializer
 

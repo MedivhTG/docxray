@@ -1,16 +1,15 @@
+from datetime import datetime
+
 # docxray stuff
-from docxray2.enums import (
-    SE_BORDER,
-    SE_HEX_COLOR_AUTO,
-    SE_HIGHLIGHT_COLOR,
-    SE_ON_OFF_1,
-    SE_TEXT_EFFECT,
-    SE_THEME_COLOR,
-    SE_UNDERLINE,
-)
+import docxray2.enums as E
 from docxray2.ns import NAMESPACE
 from docxray2.resources.schemas.schemas import WML_SCHEMAS
-from docxray2.serializers import UnionSerializer, xs_hex_binary
+from docxray2.serializers import (
+    UnionSerializer,
+    xs_base64_binary,
+    xs_datetime,
+    xs_hex_binary,
+)
 from docxray2.xmlchemy import AttrOpt, AttrReq, Nsmap
 
 from .parser import Oxml
@@ -28,12 +27,19 @@ class OxmlNSWml(Oxml, ns="w", nsmap=NSMAP, schemas=WML_SCHEMAS):
     pass
 
 
+# -------------------- CACHED --------------------
+
+ST_HexColor_SER = UnionSerializer(E.SE_HEX_COLOR_AUTO, xs_hex_binary)
+
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_Empty(OxmlNSWml):
     pass
 
 
 class CT_OnOff(OxmlNSWml):
-    val = AttrOpt[bool | SE_ON_OFF_1]()
+    val = AttrOpt[bool | E.SE_ON_OFF_1]()
 
 
 class CT_LongHexNumber(OxmlNSWml):
@@ -98,14 +104,12 @@ class CT_TextScale(OxmlNSWml):
 
 
 class CT_Highlight(OxmlNSWml):
-    val = AttrReq[SE_HIGHLIGHT_COLOR]()
+    val = AttrReq[E.SE_HIGHLIGHT_COLOR]()
 
 
 class CT_Color(OxmlNSWml):
-    val = AttrReq[SE_HEX_COLOR_AUTO | bytes](
-        serializer=UnionSerializer(SE_HEX_COLOR_AUTO, xs_hex_binary)
-    )
-    themeColor = AttrOpt[SE_THEME_COLOR]()
+    val = AttrReq[E.SE_HEX_COLOR_AUTO | bytes](serializer=ST_HexColor_SER)
+    themeColor = AttrOpt[E.SE_THEME_COLOR]()
     themeTint = AttrOpt[bytes](serializer=xs_hex_binary)
     themeShade = AttrOpt[bytes](serializer=xs_hex_binary)
 
@@ -119,33 +123,252 @@ class CT_Guid(OxmlNSWml):
 
 
 class CT_Underline(OxmlNSWml):
-    val = AttrOpt[SE_UNDERLINE]()
-    color = AttrOpt[SE_HEX_COLOR_AUTO | bytes](
-        serializer=UnionSerializer(SE_HEX_COLOR_AUTO, xs_hex_binary),
-        default="auto",
+    val = AttrOpt[E.SE_UNDERLINE]()
+    color = AttrOpt[E.SE_HEX_COLOR_AUTO | bytes](
+        serializer=ST_HexColor_SER, default="auto"
     )
-    themeColor = AttrOpt[SE_THEME_COLOR]()
+    themeColor = AttrOpt[E.SE_THEME_COLOR]()
     themeTint = AttrOpt[bytes](serializer=xs_hex_binary)
     themeShade = AttrOpt[bytes](serializer=xs_hex_binary)
 
 
 class CT_TextEffect(OxmlNSWml):
-    val = AttrReq[SE_TEXT_EFFECT]()
+    val = AttrReq[E.SE_TEXT_EFFECT]()
 
 
 class CT_Border(OxmlNSWml):
-    val = AttrReq[SE_BORDER]()
-    color = AttrOpt[SE_HEX_COLOR_AUTO | bytes](
-        serializer=UnionSerializer(SE_HEX_COLOR_AUTO, xs_hex_binary),
-        default="auto",
+    val = AttrReq[E.SE_BORDER]()
+    color = AttrOpt[E.SE_HEX_COLOR_AUTO | bytes](
+        serializer=ST_HexColor_SER, default="auto"
     )
-    themeColor = AttrOpt[SE_THEME_COLOR]()
+    themeColor = AttrOpt[E.SE_THEME_COLOR]()
     themeTint = AttrOpt[bytes](serializer=xs_hex_binary)
     themeShade = AttrOpt[bytes](serializer=xs_hex_binary)
     sz = AttrOpt[int]()
     space = AttrOpt[int]()
-    shadow = AttrOpt[bool | SE_ON_OFF_1]()
-    frame = AttrOpt[bool | SE_ON_OFF_1]()
+    shadow = AttrOpt[bool | E.SE_ON_OFF_1]()
+    frame = AttrOpt[bool | E.SE_ON_OFF_1]()
+
+
+class CT_Shd(OxmlNSWml):
+    val = AttrReq[E.SE_SHD]()
+    color = AttrOpt[E.SE_HEX_COLOR_AUTO | bytes](serializer=ST_HexColor_SER)
+    themeColor = AttrOpt[E.SE_THEME_COLOR]()
+    themeTint = AttrOpt[bytes](serializer=xs_hex_binary)
+    themeShade = AttrOpt[bytes](serializer=xs_hex_binary)
+    fill = AttrOpt[E.SE_HEX_COLOR_AUTO | bytes](serializer=ST_HexColor_SER)
+    themeFill = AttrOpt[E.SE_THEME_COLOR]()
+    themeFillTint = AttrOpt[bytes](serializer=xs_hex_binary)
+    themeFillShade = AttrOpt[bytes](serializer=xs_hex_binary)
+
+
+class CT_VerticalAlignRun(OxmlNSWml):
+    val = AttrReq[E.SE_VERTICAL_ALIGN_RUN]()
+
+
+class CT_FitText(OxmlNSWml):
+    val = AttrReq[int | str]()
+    id = AttrOpt[int]()
+
+
+class CT_Em(OxmlNSWml):
+    val = AttrReq[E.SE_EM]()
+
+
+class CT_Language(OxmlNSWml):
+    val = AttrOpt()
+    eastAsia = AttrOpt()
+    bidi = AttrOpt()
+
+
+class CT_EastAsianLayout(OxmlNSWml):
+    id = AttrOpt[int]()
+    combine = AttrOpt[bool | E.SE_ON_OFF_1]()
+    combineBrackets = AttrOpt[E.SE_COMBINE_BRACKETS]()
+    vert = AttrOpt[bool | E.SE_ON_OFF_1]()
+    vertCompress = AttrOpt[bool | E.SE_ON_OFF_1]()
+
+
+class CT_FramePr(OxmlNSWml):
+    dropCap = AttrOpt[E.SE_DROP_CAP]()
+    lines = AttrOpt[int]()
+    w = AttrOpt[int | str]()
+    h = AttrOpt[int | str]()
+    vSpace = AttrOpt[int | str]()
+    hSpace = AttrOpt[int | str]()
+    wrap = AttrOpt[E.SE_WRAP]()
+    hAnchor = AttrOpt[E.SE_H_ANCHOR]()
+    vAnchor = AttrOpt[E.SE_V_ANCHOR]()
+    x = AttrOpt[int | str]()
+    xAlign = AttrOpt[E.SE_X_ALIGN]()
+    y = AttrOpt[int | str]()
+    yAlign = AttrOpt[E.SE_Y_ALIGN]()
+    hRule = AttrOpt[E.SE_HEIGHT_RULE]()
+    anchorLock = AttrOpt[bool | E.SE_ON_OFF_1]()
+
+
+class CT_TabStop(OxmlNSWml):
+    val = AttrReq[E.SE_TAB_JC]()
+    leader = AttrOpt[E.SE_TAB_TLC]()
+    pos = AttrOpt[int | str]()
+
+
+class CT_Spacing(OxmlNSWml):
+    before = AttrOpt[int | str](default="0")
+    beforeLines = AttrOpt[int](default="0")
+    beforeAutospacing = AttrOpt[bool | E.SE_ON_OFF_1](default="off")
+    after = AttrOpt[int | str](default="0")
+    afterLines = AttrOpt[int](default="0")
+    afterAutospacing = AttrOpt[bool | E.SE_ON_OFF_1](default="off")
+    lines = AttrOpt[int | str](default="0")
+    lineRule = AttrOpt[E.SE_LINE_SPACING_RULE](default="auto")
+
+
+class CT_Ind(OxmlNSWml):
+    start = AttrOpt[int | str]()
+    startChars = AttrOpt[int]()
+    end = AttrOpt[int | str]()
+    endChars = AttrOpt[int]()
+    left = AttrOpt[int | str]()
+    leftChars = AttrOpt[int]()
+    right = AttrOpt[int | str]()
+    rightChars = AttrOpt[int]()
+    hanging = AttrOpt[int | str]()
+    hangingChars = AttrOpt[int]()
+    firstLine = AttrOpt[int | str]()
+    firstLineChars = AttrOpt[int]()
+
+
+class CT_Jc(OxmlNSWml):
+    val = AttrReq[E.SE_JC]()
+
+
+class CT_JcTable(OxmlNSWml):
+    val = AttrReq[E.SE_JC_TABLE]()
+
+
+class CT_View(OxmlNSWml):
+    val = AttrReq[E.SE_VIEW]()
+
+
+class CT_Zoom(OxmlNSWml):
+    val = AttrOpt[E.SE_ZOOM]()
+    percent = AttrReq[int | str]()
+
+
+class CT_WritingStyle(OxmlNSWml):
+    lang = AttrReq()
+    vendorID = AttrReq()
+    dllVersion = AttrReq()
+    nlCheck = AttrOpt[bool | E.SE_ON_OFF_1](default="off")
+    checkStyle = AttrReq[bool | E.SE_ON_OFF_1]()
+    appName = AttrReq()
+
+
+class CT_Proof(OxmlNSWml):
+    spelling = AttrOpt[E.SE_PROOF]()
+    grammar = AttrOpt[E.SE_PROOF]()
+
+
+class CT_DocType(OxmlNSWml):
+    val = AttrReq()
+
+
+class CT_DocProtect(OxmlNSWml):
+    edit = AttrOpt[E.SE_DOC_PROTECT]()
+    formatting = AttrOpt[bool | E.SE_ON_OFF_1]()
+    enforcement = AttrOpt[bool | E.SE_ON_OFF_1]()
+    # AG_Password
+    algorithmName = AttrOpt()
+    hashValue = AttrOpt[bytes](serializer=xs_base64_binary)
+    saltValue = AttrOpt[bytes](serializer=xs_base64_binary)
+    spinCount = AttrOpt[int]()
+    # AG_TransitionalPassword
+    cryptProviderType = AttrOpt[E.SE_CRYPT_PROV]()
+    cryptAlgorithmClass = AttrOpt[E.SE_ALG_CLASS]()
+    cryptAlgorithmType = AttrOpt[E.SE_ALG_TYPE]()
+    cryptAlgorithmSid = AttrOpt[int]()
+    cryptSpinCount = AttrOpt[int]()
+    cryptProvider = AttrOpt()
+    algIdExt = AttrOpt[bytes](serializer=xs_hex_binary)
+    algIdExtSource = AttrOpt()
+    cryptProviderTypeExt = AttrOpt[bytes](serializer=xs_hex_binary)
+    cryptProviderTypeExtSource = AttrOpt()
+    hash = AttrOpt[bytes](serializer=xs_base64_binary)
+    salt = AttrOpt[bytes](serializer=xs_base64_binary)
+
+
+class CT_MailMergeDocType(OxmlNSWml):
+    val = AttrReq[E.SE_MAIL_MERGE_DOC_TYPE]()
+
+
+class CT_MailMergeDataType(OxmlNSWml):
+    val = AttrReq()
+
+
+class CT_MailMergeDest(OxmlNSWml):
+    val = AttrReq[E.SE_MAIL_MERGE_DEST]()
+
+
+class CT_MailMergeOdsoFMDFieldType(OxmlNSWml):
+    val = AttrReq[E.SE_MAIL_MERGE_ODSO_FMD_FIELD_TYPE]()
+
+
+class CT_TrackChangesView(OxmlNSWml):
+    markup = AttrOpt[bool | E.SE_ON_OFF_1]()
+    comments = AttrOpt[bool | E.SE_ON_OFF_1]()
+    insDel = AttrOpt[bool | E.SE_ON_OFF_1]()
+    formatting = AttrOpt[bool | E.SE_ON_OFF_1]()
+    inkAnnotations = AttrOpt[bool | E.SE_ON_OFF_1]()
+
+
+class CT_Kinsoku(OxmlNSWml):
+    lang = AttrReq()
+    val = AttrReq()
+
+
+class CT_TextDirection(OxmlNSWml):
+    val = AttrReq[E.SE_TEXT_DIRECTION]()
+
+
+class CT_TextAlignment(OxmlNSWml):
+    val = AttrReq[E.SE_TEXT_ALIGNMENT]()
+
+
+class CT_Markup(OxmlNSWml):
+    id = AttrReq[int]()
+
+
+class CT_TrackChange(CT_Markup):
+    author = AttrReq()
+    date = AttrOpt[datetime](serializer=xs_datetime)
+
+
+class CT_CellMergeTrackChange(CT_TrackChange):
+    vMerge = AttrOpt[E.SE_ANNOTATION_V_MERGE]()
+    vMergeOrig = AttrOpt[E.SE_ANNOTATION_V_MERGE]()
+
+
+class CT_TrackChangeRange(CT_TrackChange):
+    displacedByCustomXml = AttrOpt[E.SE_DISPLACED_BY_CUSTOM_XML]()
+
+
+class CT_MarkupRange(CT_Markup):
+    displacedByCustomXml = AttrOpt[E.SE_DISPLACED_BY_CUSTOM_XML]()
+
+
+class CT_BookmarkRange(CT_MarkupRange):
+    colFirst = AttrOpt[int]()
+    colLast = AttrOpt[int]()
+
+
+class CT_Bookmark(CT_BookmarkRange):
+    name = AttrReq()
+
+
+class CT_MoveBookmark(CT_Bookmark):
+    author = AttrReq()
+    date = AttrReq[datetime](serializer=xs_datetime)
 
 
 # -------------------- ELEMENTS --------------------

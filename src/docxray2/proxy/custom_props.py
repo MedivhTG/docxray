@@ -272,14 +272,14 @@ class Property(
         return self._link_target
 
     @property
-    def value(self) -> int | str | W3CDTFDateTime | bool | None:
+    def value(self) -> int | str | datetime | bool | None:
         """Cached value in Python form.
 
         ``None`` for linked properties, and (by construction) never ``None``
         for unlinked ones.
 
         Returns:
-            int | str | W3CDTFDateTime | bool | None: The value.
+            int | str | datetime | bool | None: The value.
         """
         return self._value
 
@@ -338,7 +338,7 @@ class Property(
         self, elm_value: PropertyValue, is_link_target: bool
     ) -> tuple[
         E_Lpwstr | E_Filetime | E_I4 | E_Bool,
-        int | str | W3CDTFDateTime | bool | None,
+        int | str | datetime | bool | None,
     ]:
         if not isinstance(elm_value, (E_Lpwstr, E_Filetime, E_I4, E_Bool)):
             raise TypeError(

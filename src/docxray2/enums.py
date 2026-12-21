@@ -64,7 +64,7 @@ class SE_SOURCE_TYPE(StrEnum):
     MISC = "Misc"
 
 
-class SE_ST_CALENDAR_TYPE(StrEnum):
+class SE_CALENDAR_TYPE(StrEnum):
     GREGORIAN = "gregorian"
     GREGORIAN_US = "gregorianUs"
     GREGORIAN_ME_FRENCH = "gregorianMeFrench"
@@ -81,35 +81,35 @@ class SE_ST_CALENDAR_TYPE(StrEnum):
     NONE = "none"
 
 
-class SE_ST_ALG_CLASS(StrEnum):
+class SE_ALG_CLASS(StrEnum):
     HASH = "hash"
     CUSTOM = "custom"
 
 
-class SE_ST_CRYPT_PROV(StrEnum):
+class SE_CRYPT_PROV(StrEnum):
     RSA_AES = "rsaAES"
     RSA_FULL = "rsaFull"
     CUSTOM = "custom"
 
 
-class SE_ST_ALG_TYPE(StrEnum):
+class SE_ALG_TYPE(StrEnum):
     TYPE_ANY = "typeAny"
     CUSTOM = "custom"
 
 
-class SE_ST_ON_OFF1(StrEnum):
+class SE_ON_OFF_1(StrEnum):
     ON = "on"
     OFF = "off"
 
 
-class SE_ST_TRUE_FALSE(StrEnum):
+class SE_TRUE_FALSE(StrEnum):
     T = "t"
     F = "f"
     TRUE = "true"
     FALSE = "false"
 
 
-class SE_ST_TRUE_FALSE_BLANK(StrEnum):
+class SE_TRUE_FALSE_BLANK(StrEnum):
     T = "t"
     F = "f"
     TRUE = "true"
@@ -119,13 +119,7 @@ class SE_ST_TRUE_FALSE_BLANK(StrEnum):
     FALSE_CAP = "False"
 
 
-class SE_ST_VERTICAL_ALIGN_RUN(StrEnum):
-    BASELINE = "baseline"
-    SUPERSCRIPT = "superscript"
-    SUBSCRIPT = "subscript"
-
-
-class SE_ST_X_ALIGN(StrEnum):
+class SE_X_ALIGN(StrEnum):
     LEFT = "left"
     CENTER = "center"
     RIGHT = "right"
@@ -133,7 +127,7 @@ class SE_ST_X_ALIGN(StrEnum):
     OUTSIDE = "outside"
 
 
-class SE_ST_Y_ALIGN(StrEnum):
+class SE_Y_ALIGN(StrEnum):
     INLINE = "inline"
     TOP = "top"
     CENTER = "center"
@@ -142,14 +136,9 @@ class SE_ST_Y_ALIGN(StrEnum):
     OUTSIDE = "outside"
 
 
-class SE_ST_CONFORMANCE_CLASS(StrEnum):
+class SE_CONFORMANCE_CLASS(StrEnum):
     STRICT = "strict"
     TRANSITIONAL = "transitional"
-
-
-class SE_ON_OFF_1(StrEnum):
-    ON = "on"
-    OFF = "off"
 
 
 class SE_HIGHLIGHT_COLOR(StrEnum):
@@ -421,3 +410,232 @@ class SE_BORDER(StrEnum):
     ZIG_ZAG = "zigZag"
     ZIG_ZAG_STITCH = "zigZagStitch"
     CUSTOM = "custom"
+
+
+class SE_SHD(StrEnum):
+    NIL = "nil"
+    CLEAR = "clear"
+    SOLID = "solid"
+    HORZ_STRIPE = "horzStripe"
+    VERT_STRIPE = "vertStripe"
+    REVERSE_DIAG_STRIPE = "reverseDiagStripe"
+    DIAG_STRIPE = "diagStripe"
+    HORZ_CROSS = "horzCross"
+    DIAG_CROSS = "diagCross"
+    THIN_HORZ_STRIPE = "thinHorzStripe"
+    THIN_VERT_STRIPE = "thinVertStripe"
+    THIN_REVERSE_DIAG_STRIPE = "thinReverseDiagStripe"
+    THIN_DIAG_STRIPE = "thinDiagStripe"
+    THIN_HORZ_CROSS = "thinHorzCross"
+    THIN_DIAG_CROSS = "thinDiagCross"
+    PCT_5 = "pct5"
+    PCT_10 = "pct10"
+    PCT_12 = "pct12"
+    PCT_15 = "pct15"
+    PCT_20 = "pct20"
+    PCT_25 = "pct25"
+    PCT_30 = "pct30"
+    PCT_35 = "pct35"
+    PCT_37 = "pct37"
+    PCT_40 = "pct40"
+    PCT_45 = "pct45"
+    PCT_50 = "pct50"
+    PCT_55 = "pct55"
+    PCT_60 = "pct60"
+    PCT_62 = "pct62"
+    PCT_65 = "pct65"
+    PCT_70 = "pct70"
+    PCT_75 = "pct75"
+    PCT_80 = "pct80"
+    PCT_85 = "pct85"
+    PCT_87 = "pct87"
+    PCT_90 = "pct90"
+    PCT_95 = "pct95"
+
+
+class SE_VERTICAL_ALIGN_RUN(StrEnum):
+    BASELINE = "baseline"
+    SUPERSCRIPT = "superscript"
+    SUBSCRIPT = "subscript"
+
+
+class SE_EM(StrEnum):
+    NONE = "none"
+    DOT = "dot"
+    COMMA = "comma"
+    CIRCLE = "circle"
+    UNDER_DOT = "underDot"
+
+
+class SE_COMBINE_BRACKETS(StrEnum):
+    NONE = "none"
+    ROUND = "round"
+    SQUARE = "square"
+    ANGLE = "angle"
+    CURLY = "curly"
+
+
+class SE_HEIGHT_RULE(StrEnum):
+    AUTO = "auto"
+    EXACT = "exact"
+    AT_LEAST = "atLeast"
+
+
+class SE_WRAP(StrEnum):
+    AUTO = "auto"
+    NOT_BESIDE = "notBeside"
+    AROUND = "around"
+    TIGHT = "tight"
+    THROUGH = "through"
+    NONE = "none"
+
+
+class SE_V_ANCHOR(StrEnum):
+    TEXT = "text"
+    MARGIN = "margin"
+    PAGE = "page"
+
+
+class SE_H_ANCHOR(StrEnum):
+    TEXT = "text"
+    MARGIN = "margin"
+    PAGE = "page"
+
+
+class SE_DROP_CAP(StrEnum):
+    NONE = "none"
+    DROP = "drop"
+    MARGIN = "margin"
+
+
+class SE_TAB_JC(StrEnum):
+    CLEAR = "clear"
+    START = "start"
+    CENTER = "center"
+    END = "end"
+    DECIMAL = "decimal"
+    BAR = "bar"
+    NUM = "num"
+    LEFT = "left"
+    RIGHT = "right"
+
+
+class SE_TAB_TLC(StrEnum):
+    NONE = "none"
+    DOT = "dot"
+    HYPHEN = "hyphen"
+    UNDERSCORE = "underscore"
+    HEAVY = "heavy"
+    MIDDLE_DOT = "middleDot"
+
+
+class SE_LINE_SPACING_RULE(StrEnum):
+    AUTO = "auto"
+    EXACT = "exact"
+    AT_LEAST = "atLeast"
+
+
+class SE_JC(StrEnum):
+    START = "start"
+    CENTER = "center"
+    END = "end"
+    BOTH = "both"
+    MEDIUM_KASHIDA = "mediumKashida"
+    DISTRIBUTE = "distribute"
+    NUM_TAB = "numTab"
+    HIGH_KASHIDA = "highKashida"
+    LOW_KASHIDA = "lowKashida"
+    THAI_DISTRIBUTE = "thaiDistribute"
+    LEFT = "left"
+    RIGHT = "right"
+
+
+class SE_JC_TABLE(StrEnum):
+    CENTER = "center"
+    END = "end"
+    LEFT = "left"
+    RIGHT = "right"
+    START = "start"
+
+
+class SE_VIEW(StrEnum):
+    NONE = "none"
+    PRINT = "print"
+    OUTLINE = "outline"
+    MASTER_PAGES = "masterPages"
+    NORMAL = "normal"
+    WEB = "web"
+
+
+class SE_ZOOM(StrEnum):
+    NONE = "none"
+    FULL_PAGE = "fullPage"
+    BEST_FIT = "bestFit"
+    TEXT_FIT = "textFit"
+
+
+class SE_PROOF(StrEnum):
+    CLEAN = "clean"
+    DIRTY = "dirty"
+
+
+class SE_DOC_PROTECT(StrEnum):
+    NONE = "none"
+    READ_ONLY = "readOnly"
+    COMMENTS = "comments"
+    TRACKED_CHANGES = "trackedChanges"
+    FORMS = "forms"
+
+
+class SE_MAIL_MERGE_DOC_TYPE(StrEnum):
+    CATALOG = "catalog"
+    ENVELOPES = "envelopes"
+    MAILING_LABELS = "mailingLabels"
+    FORM_LETTERS = "formLetters"
+    EMAIL = "email"
+    FAX = "fax"
+
+
+class SE_MAIL_MERGE_DEST(StrEnum):
+    NEW_DOCUMENT = "newDocument"
+    PRINTER = "printer"
+    EMAIL = "email"
+    FAX = "fax"
+
+
+class SE_MAIL_MERGE_ODSO_FMD_FIELD_TYPE(StrEnum):
+    NULL = "null"
+    DB_COLUMN = "dbColumn"
+
+
+class SE_TEXT_DIRECTION(StrEnum):
+    TB = "tb"
+    RL = "rl"
+    LR = "lr"
+    TB_V = "tbV"
+    RL_V = "rlV"
+    LR_V = "lrV"
+    BT_LR = "btLr"
+    LR_TB = "lrTb"
+    LR_TB_V = "lrTbV"
+    TB_LR_V = "tbLrV"
+    TB_RL = "tbRl"
+    TB_RL_V = "tbRlV"
+
+
+class SE_TEXT_ALIGNMENT(StrEnum):
+    TOP = "top"
+    CENTER = "center"
+    BASELINE = "baseline"
+    BOTTOM = "bottom"
+    AUTO = "auto"
+
+
+class SE_DISPLACED_BY_CUSTOM_XML(StrEnum):
+    NEXT = "next"
+    PREV = "prev"
+
+
+class SE_ANNOTATION_V_MERGE(StrEnum):
+    CONT = "cont"
+    REST = "rest"

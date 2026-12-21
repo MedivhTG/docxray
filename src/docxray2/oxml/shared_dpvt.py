@@ -1,6 +1,7 @@
 # mypy: disable-error-code="assignment"
 from __future__ import annotations
 
+from datetime import datetime
 from decimal import Decimal
 
 # docxray stuff
@@ -14,7 +15,6 @@ from docxray2.serializers import (
     xs_double,
     xs_float,
 )
-from docxray2.w3cdtf import W3CDTFDateTime
 from docxray2.xmlchemy import AttrOpt, AttrReq, Content, Nsmap
 
 from .parser import Oxml
@@ -235,11 +235,11 @@ class E_Bstr(OxmlNSDocumentPropertiesVariantTypes, tag="bstr"):
 
 
 class E_Date(OxmlNSDocumentPropertiesVariantTypes, tag="date"):
-    content = Content[W3CDTFDateTime](xs_datetime)
+    content = Content[datetime](xs_datetime)
 
 
 class E_Filetime(OxmlNSDocumentPropertiesVariantTypes, tag="filetime"):
-    content = Content[W3CDTFDateTime](xs_datetime)
+    content = Content[datetime](xs_datetime)
 
 
 class E_Bool(OxmlNSDocumentPropertiesVariantTypes, tag="bool"):
