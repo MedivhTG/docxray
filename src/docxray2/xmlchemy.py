@@ -26,10 +26,13 @@ type NsmapMode = Literal["single_ns_no_prefix", "single_ns", "full_nsmap"]
 type Attrib = dict[str | etree.QName, Any]
 
 
-class Content[T]:
+class Content[T = str]:
     __slots__ = ("serializer",)
 
-    def __init__(self, serializer: Callable[[T], str] = xs_any) -> None:  # type: ignore[assignment]
+    def __init__(
+        self,
+        serializer: Callable[[T], str] = xs_any,
+    ) -> None:
         self.serializer = serializer
 
     def __get__(
@@ -86,7 +89,7 @@ class BaseOxmlElement(etree.ElementBase):
         # Now we can watch right cls name in debug
         return super().__repr__().replace("Element", type(self).__name__, 1)
 
-    content = Content()  # type: ignore[var-annotated]
+    content = Content()
 
     def full_text(self) -> str:
         return "".join(self.itertext())
@@ -429,11 +432,11 @@ class Attr:
             self._qname = qname(self.owner._nsmap, attr_name)
 
 
-class AttrRequired[T](Attr):
+class AttrRequired[T = str](Attr):
     def __init__(
         self,
         attr_name: str,
-        serializer: Callable[[T], str] = xs_any,  # type: ignore[assignment]
+        serializer: Callable[[Any], str] = xs_any,
         fixed: str | None = None,
     ) -> None:
         super().__init__(attr_name)
@@ -445,7 +448,7 @@ class AttrRequired[T](Attr):
     ) -> T:
         if element is None:
             return self  # type: ignore[return-value]
-        return element._attr_required(self)  # type: ignore[return-value]
+        return element._attr_required(self)  # type: ignore[return-value, arg-type]
 
     def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
         if element is None:
@@ -463,11 +466,11 @@ class AttrRequired[T](Attr):
         element.set(self.qname, lexical)
 
 
-class AttrOptional[T](Attr):
+class AttrOptional[T = str](Attr):
     def __init__(
         self,
         attr_name: str,
-        serializer: Callable[[T], str] = xs_any,  # type: ignore[assignment]
+        serializer: Callable[[Any], str] = xs_any,
         default: str | None = None,
     ) -> None:
         super().__init__(attr_name)
@@ -479,7 +482,7 @@ class AttrOptional[T](Attr):
     ) -> T | None:
         if element is None:
             return self  # type: ignore[return-value]
-        return element._attr_optional(self)  # type: ignore[return-value]
+        return element._attr_optional(self)  # type: ignore[return-value, arg-type]
 
     def __set__(self, element: BaseOxmlElement | None, py_value: Any) -> None:
         if element is None:

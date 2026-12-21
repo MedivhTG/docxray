@@ -1,10 +1,11 @@
-# mypy: disable-error-code="var-annotated"
+# mypy: disable-error-code="assignment"
 from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.resources.schemas.schemas import CORE_PROPERTIES_SCHEMAS
 from docxray2.serializers import xs_datetime
+from docxray2.w3cdtf import W3CDTFDateTime
 from docxray2.xmlchemy import AttrOptional, Content, Nsmap
 
 from .dublin_core import (
@@ -137,7 +138,7 @@ class E_LastModifiedBy(OpcOxmlNSCoreProperties, tag="lastModifiedBy"):
 
 
 class E_LastPrinted(OpcOxmlNSCoreProperties, tag="lastPrinted"):
-    content = Content(xs_datetime)
+    content = Content[W3CDTFDateTime](xs_datetime)
 
 
 class E_Revision(OpcOxmlNSCoreProperties, tag="revision"):

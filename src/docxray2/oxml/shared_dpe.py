@@ -1,10 +1,10 @@
-# mypy: disable-error-code="var-annotated"
+# mypy: disable-error-code="assignment"
 from __future__ import annotations
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.resources.schemas.schemas import SHARED_DPE_SCHEMAS
-from docxray2.serializers import xs_boolean, xs_int
+from docxray2.serializers import xs_boolean
 from docxray2.xmlchemy import Content
 
 from .parser import Oxml
@@ -170,15 +170,15 @@ class E_Company(OxmlNSDocumentPropertiesExtended, tag="Company"):
 
 
 class E_Pages(OxmlNSDocumentPropertiesExtended, tag="Pages"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_Words(OxmlNSDocumentPropertiesExtended, tag="Words"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_Characters(OxmlNSDocumentPropertiesExtended, tag="Characters"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_PresentationFormat(
@@ -188,35 +188,35 @@ class E_PresentationFormat(
 
 
 class E_Lines(OxmlNSDocumentPropertiesExtended, tag="Lines"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_Paragraphs(OxmlNSDocumentPropertiesExtended, tag="Paragraphs"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_Slides(OxmlNSDocumentPropertiesExtended, tag="Slides"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_Notes(OxmlNSDocumentPropertiesExtended, tag="Notes"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_TotalTime(OxmlNSDocumentPropertiesExtended, tag="TotalTime"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_HiddenSlides(OxmlNSDocumentPropertiesExtended, tag="HiddenSlides"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_MMClips(OxmlNSDocumentPropertiesExtended, tag="MMClips"):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_ScaleCrop(OxmlNSDocumentPropertiesExtended, tag="ScaleCrop"):
-    content = Content(xs_boolean)
+    content = Content[bool](xs_boolean)
 
 
 class E_HeadingPairs(CT_VectorVariant, tag="HeadingPairs"):
@@ -228,17 +228,17 @@ class E_TitlesOfParts(CT_VectorLpstr, tag="TitlesOfParts"):
 
 
 class E_LinksUpToDate(OxmlNSDocumentPropertiesExtended, tag="LinksUpToDate"):
-    content = Content(xs_boolean)
+    content = Content[bool](xs_boolean)
 
 
 class E_CharactersWithSpaces(
     OxmlNSDocumentPropertiesExtended, tag="CharactersWithSpaces"
 ):
-    content = Content(xs_int)
+    content = Content[int]()
 
 
 class E_SharedDoc(OxmlNSDocumentPropertiesExtended, tag="SharedDoc"):
-    content = Content(xs_boolean)
+    content = Content[bool](xs_boolean)
 
 
 class E_HyperlinkBase(OxmlNSDocumentPropertiesExtended, tag="HyperlinkBase"):
@@ -252,7 +252,7 @@ class E_HLinks(CT_VectorVariant, tag="HLinks"):
 class E_HyperlinksChanged(
     OxmlNSDocumentPropertiesExtended, tag="HyperlinksChanged"
 ):
-    content = Content(xs_boolean)
+    content = Content[bool](xs_boolean)
 
 
 class E_DigSig(CT_DigSigBlob, tag="DigSig"):
@@ -268,4 +268,4 @@ class E_AppVersion(OxmlNSDocumentPropertiesExtended, tag="AppVersion"):
 
 
 class E_DocSecurity(OxmlNSDocumentPropertiesExtended, tag="DocSecurity"):
-    content = Content(xs_int)
+    content = Content[int]()

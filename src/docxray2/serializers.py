@@ -1,13 +1,33 @@
 import math
 import struct
-from base64 import b64encode
+from base64 import b16encode, b64encode
 from decimal import Decimal
+from enum import StrEnum
+from typing import Any
 
+from .enums import SE_ON_OFF_1
 from .w3cdtf import W3CDTFDateTime
 
+# ST
 
-def xs_any(value: str) -> str:
-    return str(value)
+
+def on_off(value: bool | SE_ON_OFF_1) -> str:
+    if isinstance(value, bool):
+        return xs_boolean(value)
+    if isinstance(value, str) and _is_str_member(value, SE_ON_OFF_1):
+        return value
+    raise ValueError(f"Serialization error: {value}")
+
+
+def _is_str_member(value: str | StrEnum, enum_cls: type[StrEnum]) -> bool:
+    try:
+        enum_cls(value)
+        return True
+    except ValueError:
+        return False
+
+
+# Other
 
 
 def w3cdtf(value: W3CDTFDateTime) -> str:
@@ -25,6 +45,13 @@ def w3cdtf(value: W3CDTFDateTime) -> str:
     if exc:
         raise exc
     raise ValueError("Unreachable code")
+
+
+# XSD
+
+
+def xs_any(value: Any) -> str:
+    return str(value)
 
 
 def xs_datetime(value: W3CDTFDateTime) -> str:
@@ -49,70 +76,6 @@ def xs_gyear(value: W3CDTFDateTime) -> str:
     if isinstance(value, W3CDTFDateTime):
         return value.str_gyear()
     return W3CDTFDateTime.from_datetime_python(value).str_gyear()
-
-
-def xs_unsigned_byte(value: int) -> str:
-    if isinstance(value, int):
-        if 0 > value > 255:
-            raise ValueError(f"Not in ranges XsdUnsignedByte value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
-
-
-def xs_unsigned_short(value: int) -> str:
-    if isinstance(value, int):
-        if 0 > value > 65535:
-            raise ValueError(f"Not in ranges XsdUnsignedShort value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
-
-
-def xs_unsigned_int(value: int) -> str:
-    if isinstance(value, int):
-        if 0 > value > 4294967295:
-            raise ValueError(f"Not in ranges XsdUnsignedInt value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
-
-
-def xs_unsigned_long(value: int) -> str:
-    if isinstance(value, int):
-        if 0 > value > 18446744073709551615:
-            raise ValueError(f"Not in ranges XsdUnsignedLong value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
-
-
-def xs_byte(value: int) -> str:
-    if isinstance(value, int):
-        if -128 > value > 127:
-            raise ValueError(f"Not in ranges XsdByte value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
-
-
-def xs_short(value: int) -> str:
-    if isinstance(value, int):
-        if -32768 > value > 32767:
-            raise ValueError(f"Not in ranges XsdShort value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
-
-
-def xs_int(value: int) -> str:
-    if isinstance(value, int):
-        if -2147483648 > value > 2147483647:
-            raise ValueError(f"Not in ranges XsdInt value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
-
-
-def xs_long(value: int) -> str:
-    if isinstance(value, int):
-        if -9223372036854775808 > value > 9223372036854775807:
-            raise ValueError(f"Not in ranges XsdLong value: {value}")
-        return str(value)
-    raise TypeError("Not an int")
 
 
 def xs_boolean(value: bool) -> str:
@@ -165,7 +128,11 @@ def xs_decimal(value: Decimal) -> str:
     return str(value)
 
 
-def xs_base64binary(value: bytes) -> str:
+def xs_hex_binary(value: bytes) -> str:
+    return b16encode(value).decode()
+
+
+def xs_base64_binary(value: bytes) -> str:
     if isinstance(value, bytes):
         return b64encode(value).decode("ascii")
     raise TypeError("Not an bytes")

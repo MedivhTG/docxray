@@ -1,9 +1,10 @@
-# mypy: disable-error-code="var-annotated"
+# mypy: disable-error-code="assignment"
 
 
 # docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.serializers import w3cdtf
+from docxray2.w3cdtf import W3CDTFDateTime
 from docxray2.xmlchemy import AttrRequired, Content, Nsmap
 
 from .parser import OpcOxml
@@ -24,7 +25,7 @@ class OpcOxmlNSDublinCoreTerms(OpcOxml, ns="dcterms", nsmap=NSMAP):
 
 
 class CT_W3CDTF(OpcOxmlNSDublinCoreTerms):
-    content = Content(w3cdtf)
+    content = Content[W3CDTFDateTime](w3cdtf)
 
 
 # -------------------- ELEMENTS --------------------

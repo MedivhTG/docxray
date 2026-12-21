@@ -1,4 +1,5 @@
 # mypy: disable-error-code="var-annotated"
+# TODO: refac candidate (future); if no need - del this toDo
 from __future__ import annotations
 
 import locale
