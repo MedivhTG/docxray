@@ -1,12 +1,29 @@
 import math
 import struct
 from base64 import b16encode, b64encode
+from collections.abc import Callable
 from decimal import Decimal
 from typing import Any
 
 from .w3cdtf import W3CDTFDateTime
 
-# Other
+
+class UnionSerializer:
+    def __init__(self, *serializers: Callable[[Any], str]) -> None:
+        if not serializers:
+            raise ValueError("Must be passed min 1 serializer")
+        self.serializers = serializers
+
+    def __call__(self, value: Any) -> str:
+        exc = None
+        for ser in self.serializers:
+            try:
+                return ser(value)
+            except Exception as e:  # noqa: BLE001
+                exc = e
+        if exc is not None:
+            raise exc
+        raise ValueError("Unreachable code")
 
 
 def w3cdtf(value: W3CDTFDateTime) -> str:

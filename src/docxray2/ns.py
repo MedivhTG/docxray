@@ -72,6 +72,14 @@ class NAMESPACE:
     BIBLIOGRAPHY = (
         "http://schemas.openxmlformats.org/officeDocument/2006/bibliography"
     )
+    MATH = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+    RELATIOSHIPS = (
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    )
+    SCHEMA_LIBRARY = (
+        "http://schemas.openxmlformats.org/schemaLibrary/2006/main"
+    )
+    DRAWING = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
     # W3C
     XML = "http://www.w3.org/XML/1998/namespace"
     XML_SHEMA_INSTANCE = "http://www.w3.org/2001/XMLSchema-instance"
