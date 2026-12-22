@@ -1861,6 +1861,88 @@ class CT_HMerge(OxmlNSWml):
     val = AttrOpt[E.SE_MERGE]()
 
 
+class CT_TcPrBase(OxmlNSWml):
+    @property
+    def cnfStyle(self) -> E_CnfStyle | None:
+        return self.one_or_none(E_CnfStyle)
+
+    @property
+    def tcW(self) -> E_TcW | None:
+        return self.one_or_none(E_TcW)
+
+    @property
+    def gridSpan(self) -> E_GridSpan | None:
+        return self.one_or_none(E_GridSpan)
+
+    @property
+    def hMerge(self) -> E_HMerge | None:
+        return self.one_or_none(E_HMerge)
+
+    @property
+    def vMerge(self) -> E_VMerge | None:
+        return self.one_or_none(E_VMerge)
+
+    @property
+    def tcBorders(self) -> E_TcBorders | None:
+        return self.one_or_none(E_TcBorders)
+
+    @property
+    def shd(self) -> E_Shd | None:
+        return self.one_or_none(E_Shd)
+
+    @property
+    def noWrap(self) -> E_NoWrap | None:
+        return self.one_or_none(E_NoWrap)
+
+    @property
+    def tcMar(self) -> E_TcMar | None:
+        return self.one_or_none(E_TcMar)
+
+    @property
+    def textDirection(self) -> E_TextDirection | None:
+        return self.one_or_none(E_TextDirection)
+
+    @property
+    def tcFitText(self) -> E_TcFitText | None:
+        return self.one_or_none(E_TcFitText)
+
+    @property
+    def vAlign(self) -> E_VAlign | None:
+        return self.one_or_none(E_VAlign)
+
+    @property
+    def hideMark(self) -> E_HideMark | None:
+        return self.one_or_none(E_HideMark)
+
+    @property
+    def headers(self) -> E_Headers | None:
+        return self.one_or_none(E_Headers)
+
+
+class CT_TcPrInner(CT_TcPrBase):
+    @property
+    def cell_markup_element(self) -> EG_CellMarkupElements_T | None:
+        return self.one_of_or_none(*EG_CellMarkupElements)  # type: ignore[return-value]
+
+
+class CT_TcPr(CT_TcPrInner):
+    @property
+    def tcPrChange(self) -> E_TcPrChange | None:
+        return self.one_or_none(E_TcPrChange)
+
+
+class CT_Tc(OxmlNSWml):
+    id = AttrOpt()
+
+    @property
+    def tcPr(self) -> E_TcPr | None:
+        return self.one_or_none(E_TcPr)
+
+    @property
+    def block_level_elts(self) -> list[EG_BlockLevelElts_T]:
+        return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
+
+
 # TODO: end
 class CT_Tbl(OxmlNSWml):
     pass
@@ -1868,11 +1950,6 @@ class CT_Tbl(OxmlNSWml):
 
 # TODO: end
 class CT_TblPrExBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_TcPrInner(OxmlNSWml):
     pass
 
 
@@ -1903,6 +1980,11 @@ class CT_EdnProps(OxmlNSWml):
 
 # TODO: end
 class CT_FtnEdnRef(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_Headers(OxmlNSWml):
     pass
 
 
@@ -3039,6 +3121,70 @@ class E_RightTblWidth(CT_TblWidth, tag="right"):
     pass
 
 
+class E_TcW(CT_TblWidth, tag="tcW"):
+    pass
+
+
+class E_GridSpan(CT_DecimalNumber, tag="gridSpan"):
+    pass
+
+
+class E_HMerge(CT_HMerge, tag="hMerge"):
+    pass
+
+
+class E_VMerge(CT_VMerge, tag="vMerge"):
+    pass
+
+
+class E_TcBorders(CT_TcBorders, tag="tcBorders"):
+    pass
+
+
+class E_NoWrap(CT_OnOff, tag="noWrap"):
+    pass
+
+
+class E_TcMar(CT_TcMar, tag="tcMar"):
+    pass
+
+
+class E_TcFitText(CT_OnOff, tag="tcFitText"):
+    pass
+
+
+class E_VAlign(CT_VerticalJc, tag="vAlign"):
+    pass
+
+
+class E_HideMark(CT_OnOff, tag="hideMark"):
+    pass
+
+
+class E_Headers(CT_Headers, tag="headers"):
+    pass
+
+
+class E_TcPrChange(CT_TcPrChange, tag="tcPrChange"):
+    pass
+
+
+class E_CellIns(CT_TrackChange, tag="cellIns"):
+    pass
+
+
+class E_CellDel(CT_TrackChange, tag="cellDel"):
+    pass
+
+
+class E_CellMerge(CT_TrackChange, tag="cellMerge"):
+    pass
+
+
+class E_TcPr(CT_TcPr, tag="tcPr"):
+    pass
+
+
 EG_RangeMarkupElements = [
     E_BookmarkStart,
     E_BookmarkEnd,
@@ -3127,6 +3273,7 @@ EG_ParaRPrTrackChanges = [
 EG_ContentRowContent = [*EG_RunLevelElts]
 # TODO: end
 EG_ContentCellContent = [*EG_RunLevelElts]
+EG_CellMarkupElements = [E_CellIns, E_CellDel, E_CellMerge]
 
 SdtPrKind = [
     E_Equation,
@@ -3159,6 +3306,7 @@ type EG_ParaRPrTrackChanges_T = E_InsTrackChange | E_DelTrackChange | E_MoveFrom
 type EG_ContentRowContent_T = EG_RunLevelElts_T
 # TODO: end
 type EG_ContentCellContent_T = EG_RunLevelElts_T
+type EG_CellMarkupElements_T = E_CellIns | E_CellDel | E_CellMerge
 
 type SdtPrKind_T = (
     E_Equation
