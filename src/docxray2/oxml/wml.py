@@ -480,20 +480,20 @@ class CT_NumPr(OxmlNSWml):
 
 class CT_PBdr(OxmlNSWml):
     @property
-    def top(self) -> E_Top | None:
-        return self.one_or_none(E_Top)
+    def top(self) -> E_TopBorder | None:
+        return self.one_or_none(E_TopBorder)
 
     @property
-    def left(self) -> E_Left | None:
-        return self.one_or_none(E_Left)
+    def left(self) -> E_LeftBorder | None:
+        return self.one_or_none(E_LeftBorder)
 
     @property
-    def bottom(self) -> E_Bottom | None:
-        return self.one_or_none(E_Bottom)
+    def bottom(self) -> E_BottomBorder | None:
+        return self.one_or_none(E_BottomBorder)
 
     @property
-    def right(self) -> E_Right | None:
-        return self.one_or_none(E_Right)
+    def right(self) -> E_RightBorder | None:
+        return self.one_or_none(E_RightBorder)
 
     @property
     def between(self) -> E_Between | None:
@@ -746,7 +746,7 @@ class CT_SimpleField(OxmlNSWml):
         return self.one_or_none(E_FldData)
 
     @property
-    def pcontent(self) -> list[EG_PContent_T]:
+    def p_content(self) -> list[EG_PContent_T]:
         return self.many(*EG_PContent)
 
 
@@ -785,7 +785,7 @@ class CT_Hyperlink(OxmlNSWml):
     id = AttrReq("r:id")
 
     @property
-    def pcontent(self) -> list[EG_PContent_T]:
+    def p_content(self) -> list[EG_PContent_T]:
         return self.many(*EG_PContent)
 
 
@@ -865,7 +865,7 @@ class CT_FFDDList(OxmlNSWml):
         return self.one_or_none(E_DefaultDecimal)
 
     @property
-    def listEntry(self) -> list[E_ListEntry]:
+    def listEntries(self) -> list[E_ListEntry]:
         return self.many(E_ListEntry)
 
 
@@ -885,6 +885,197 @@ class CT_FFTextInput(OxmlNSWml):
     @property
     def format(self) -> E_Format | None:
         return self.one_or_none(E_Format)
+
+
+class CT_SectType(OxmlNSWml):
+    val = AttrOpt[E.SE_SECTION_MARK]()
+
+
+class CT_PaperSource(OxmlNSWml):
+    first = AttrOpt[int]()
+    other = AttrOpt[int]()
+
+
+class CT_PageSz(OxmlNSWml):
+    w = AttrOpt[int | str]()
+    h = AttrOpt[int | str]()
+    orient = AttrOpt[E.SE_PAGE_ORIENTATION]()
+    code = AttrOpt[int]()
+
+
+class CT_PageMar(OxmlNSWml):
+    top = AttrReq[int | str]()
+    right = AttrReq[int | str]()
+    bottom = AttrReq[int | str]()
+    left = AttrReq[int | str]()
+    header = AttrReq[int | str]()
+    footer = AttrReq[int | str]()
+    gutter = AttrReq[int | str]()
+
+
+class CT_PageBorders(OxmlNSWml):
+    zOrder = AttrOpt[E.SE_PAGE_BORDER_Z_ORDER](default="front")
+    display = AttrOpt[E.SE_PAGE_BORDER_DISPLAY]()
+    offsetFrom = AttrOpt[E.SE_PAGE_BORDER_OFFSET](default="text")
+
+    @property
+    def top(self) -> E_TopPageBorder | None:
+        return self.one_or_none(E_TopPageBorder)
+
+    @property
+    def left(self) -> E_LeftPageBorder | None:
+        return self.one_or_none(E_LeftPageBorder)
+
+    @property
+    def bottom(self) -> E_BottomPageBorder | None:
+        return self.one_or_none(E_BottomPageBorder)
+
+    @property
+    def right(self) -> E_RightPageBorder | None:
+        return self.one_or_none(E_RightPageBorder)
+
+
+class CT_PageBorder(CT_Border):
+    id = AttrOpt("r:id")
+
+
+class CT_BottomPageBorder(CT_PageBorder):
+    bottomLeft = AttrOpt("r:bottomLeft")
+    bottomRight = AttrOpt("r:bottomRight")
+
+
+class CT_TopPageBorder(CT_PageBorder):
+    topLeft = AttrOpt("r:topLeft")
+    topRight = AttrOpt("r:topRight")
+
+
+class CT_LineNumber(OxmlNSWml):
+    countBy = AttrOpt[int]()
+    start = AttrOpt[int](default="1")
+    distance = AttrOpt[int | str]()
+    restart = AttrOpt[E.SE_LINE_NUMBER_RESTART](default="newPage")
+
+
+class CT_PageNumber(OxmlNSWml):
+    fmt = AttrOpt[E.SE_NUMBER_FORMAT](default="decimal")
+    start = AttrOpt[int]()
+    chapStyle = AttrOpt[int]()
+    chapSep = AttrOpt[E.SE_CHAPTER_SEP](default="hyphen")
+
+
+class CT_Column(OxmlNSWml):
+    w = AttrOpt[int | str]()
+    space = AttrOpt[int | str](default="0")
+
+
+class CT_Columns(OxmlNSWml):
+    equalWidth = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    space = AttrOpt[int | str](default="720")
+    num = AttrOpt[int](default="1")
+    sep = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+
+    @property
+    def cols(self) -> list[E_Col]:
+        return self.many(E_Col)
+
+
+class CT_VerticalJc(OxmlNSWml):
+    val = AttrReq[E.SE_VERTICAL_JC]()
+
+
+class CT_DocGrid(OxmlNSWml):
+    type = AttrOpt[E.SE_DOC_GRID]()
+    linePitch = AttrOpt[int]()
+    charSpace = AttrOpt[int]()
+
+
+class CT_HdrFtrRef(CT_Rel):
+    type = AttrReq[E.SE_HDR_FTR]()
+
+
+class CT_HdrFtr(OxmlNSWml):
+    @property
+    def hdr_footer_content(self) -> list[EG_BlockLevelElts_T]:
+        return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
+
+
+class CT_SectPrBase(OxmlNSWml):
+    # EG_SectPrContents
+    @property
+    def footnotePr(self) -> E_FootnotePr | None:
+        return self.one_or_none(E_FootnotePr)
+
+    @property
+    def endnotePr(self) -> E_EdnProps | None:
+        return self.one_or_none(E_EdnProps)
+
+    @property
+    def type(self) -> E_SectType | None:
+        return self.one_or_none(E_SectType)
+
+    @property
+    def pgSz(self) -> E_PageSz | None:
+        return self.one_or_none(E_PageSz)
+
+    @property
+    def pgMar(self) -> E_PageMar | None:
+        return self.one_or_none(E_PageMar)
+
+    @property
+    def paperSrc(self) -> E_PaperSource | None:
+        return self.one_or_none(E_PaperSource)
+
+    @property
+    def pgBorders(self) -> E_PageBorders | None:
+        return self.one_or_none(E_PageBorders)
+
+    @property
+    def lnNumType(self) -> E_LineNumber | None:
+        return self.one_or_none(E_LineNumber)
+
+    @property
+    def pgNumType(self) -> E_PageNumber | None:
+        return self.one_or_none(E_PageNumber)
+
+    @property
+    def cols(self) -> E_Columns | None:
+        return self.one_or_none(E_Columns)
+
+    @property
+    def formProt(self) -> E_FormProt | None:
+        return self.one_or_none(E_FormProt)
+
+    @property
+    def vAlign(self) -> E_VerticalJc | None:
+        return self.one_or_none(E_VerticalJc)
+
+    @property
+    def noEndnote(self) -> E_NoEndnote | None:
+        return self.one_or_none(E_NoEndnote)
+
+    @property
+    def titlePg(self) -> E_TitlePg | None:
+        return self.one_or_none(E_TitlePg)
+
+    @property
+    def textDirection(self) -> E_TextDirection | None:
+        return self.one_or_none(E_TextDirection)
+
+    @property
+    def bidi(self) -> E_Bidi | None:
+        return self.one_or_none(E_Bidi)
+
+    @property
+    def rtlGutter(self) -> E_RtlGutter | None:
+        return self.one_or_none(E_RtlGutter)
+
+    @property
+    def docGrid(self) -> E_DocGrid | None:
+        return self.one_or_none(E_DocGrid)
+
+    @property
+    def printerSettings(self) -> E_PrinterSettings | None:
+        return self.one_or_none(E_PrinterSettings)
 
 
 class CT_ProofErr(OxmlNSWml):
@@ -954,11 +1145,6 @@ class CT_TblPrBase(OxmlNSWml):
 
 
 # TODO: end
-class CT_SectPrBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
 class CT_RPrOriginal(OxmlNSWml):
     pass
 
@@ -990,6 +1176,16 @@ class CT_Cnf(OxmlNSWml):
 
 # TODO: end
 class CT_Text(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_FtnProps(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_EdnProps(OxmlNSWml):
     pass
 
 
@@ -1170,19 +1366,19 @@ class E_Ins(CT_TrackChange, tag="ins"):
     pass
 
 
-class E_Top(CT_Border, tag="top"):
+class E_TopBorder(CT_Border, tag="top"):
     pass
 
 
-class E_Left(CT_Border, tag="left"):
+class E_LeftBorder(CT_Border, tag="left"):
     pass
 
 
-class E_Bottom(CT_Border, tag="bottom"):
+class E_BottomBorder(CT_Border, tag="bottom"):
     pass
 
 
-class E_Right(CT_Border, tag="right"):
+class E_RightBorder(CT_Border, tag="right"):
     pass
 
 
@@ -1459,6 +1655,94 @@ class E_MaxLength(CT_DecimalNumber, tag="maxLength"):
 
 
 class E_Format(CT_String, tag="format"):
+    pass
+
+
+class E_TopPageBorder(CT_TopPageBorder, tag="top"):
+    pass
+
+
+class E_LeftPageBorder(CT_PageBorder, tag="left"):
+    pass
+
+
+class E_BottomPageBorder(CT_BottomPageBorder, tag="bottom"):
+    pass
+
+
+class E_RightPageBorder(CT_PageBorder, tag="right"):
+    pass
+
+
+class E_Col(CT_Column, tag="col"):
+    pass
+
+
+class E_FootnotePr(CT_FtnProps, tag="footnotePr"):
+    pass
+
+
+class E_EdnProps(CT_EdnProps, tag="endnotePr"):
+    pass
+
+
+class E_SectType(CT_SectType, tag="type"):
+    pass
+
+
+class E_PageSz(CT_PageSz, tag="pgSz"):
+    pass
+
+
+class E_PageMar(CT_PageMar, tag="pgMar"):
+    pass
+
+
+class E_PaperSource(CT_PaperSource, tag="paperSrc"):
+    pass
+
+
+class E_PageBorders(CT_PageBorders, tag="pgBorders"):
+    pass
+
+
+class E_LineNumber(CT_LineNumber, tag="lnNumType"):
+    pass
+
+
+class E_PageNumber(CT_PageNumber, tag="pgNumType"):
+    pass
+
+
+class E_Columns(CT_Columns, tag="cols"):
+    pass
+
+
+class E_FormProt(CT_OnOff, tag="formProt"):
+    pass
+
+
+class E_VerticalJc(CT_VerticalJc, tag="vAlign"):
+    pass
+
+
+class E_NoEndnote(CT_OnOff, tag="noEndnote"):
+    pass
+
+
+class E_TitlePg(CT_OnOff, tag="titlePg"):
+    pass
+
+
+class E_RtlGutter(CT_OnOff, tag="rtlGutter"):
+    pass
+
+
+class E_DocGrid(CT_DocGrid, tag="docGrid"):
+    pass
+
+
+class E_PrinterSettings(CT_Rel, tag="printerSettings"):
     pass
 
 

@@ -694,3 +694,139 @@ class SE_FF_TEXT_TYPE(StrEnum):
     CURRENT_TIME = "currentTime"
     CURRENT_DATE = "currentDate"
     CALCULATED = "calculated"
+
+
+class SE_SECTION_MARK(StrEnum):
+    NEXT_PAGE = "nextPage"
+    NEXT_COLUMN = "nextColumn"
+    CONTINUOUS = "continuous"
+    EVEN_PAGE = "evenPage"
+    ODD_PAGE = "oddPage"
+
+
+class SE_NUMBER_FORMAT(StrEnum):
+    DECIMAL = "decimal"
+    UPPER_ROMAN = "upperRoman"
+    LOWER_ROMAN = "lowerRoman"
+    UPPER_LETTER = "upperLetter"
+    LOWER_LETTER = "lowerLetter"
+    ORDINAL = "ordinal"
+    CARDINAL_TEXT = "cardinalText"
+    ORDINAL_TEXT = "ordinalText"
+    HEX = "hex"
+    CHICAGO = "chicago"
+    IDEOGRAPH_DIGITAL = "ideographDigital"
+    JAPANESE_COUNTING = "japaneseCounting"
+    AIUEO = "aiueo"
+    IROHA = "iroha"
+    DECIMAL_FULL_WIDTH = "decimalFullWidth"
+    DECIMAL_HALF_WIDTH = "decimalHalfWidth"
+    JAPANESE_LEGAL = "japaneseLegal"
+    JAPANESE_DIGITAL_TEN_THOUSAND = "japaneseDigitalTenThousand"
+    DECIMAL_ENCLOSED_CIRCLE = "decimalEnclosedCircle"
+    DECIMAL_FULL_WIDTH2 = "decimalFullWidth2"
+    AIUEO_FULL_WIDTH = "aiueoFullWidth"
+    IROHA_FULL_WIDTH = "irohaFullWidth"
+    DECIMAL_ZERO = "decimalZero"
+    BULLET = "bullet"
+    GANADA = "ganada"
+    CHOSUNG = "chosung"
+    DECIMAL_ENCLOSED_FULLSTOP = "decimalEnclosedFullstop"
+    DECIMAL_ENCLOSED_PAREN = "decimalEnclosedParen"
+    DECIMAL_ENCLOSED_CIRCLE_CHINESE = "decimalEnclosedCircleChinese"
+    IDEOGRAPH_ENCLOSED_CIRCLE = "ideographEnclosedCircle"
+    IDEOGRAPH_TRADITIONAL = "ideographTraditional"
+    IDEOGRAPH_ZODIAC = "ideographZodiac"
+    IDEOGRAPH_ZODIAC_TRADITIONAL = "ideographZodiacTraditional"
+    TAIWANESE_COUNTING = "taiwaneseCounting"
+    IDEOGRAPH_LEGAL_TRADITIONAL = "ideographLegalTraditional"
+    TAIWANESE_COUNTING_THOUSAND = "taiwaneseCountingThousand"
+    TAIWANESE_DIGITAL = "taiwaneseDigital"
+    CHINESE_COUNTING = "chineseCounting"
+    CHINESE_LEGAL_SIMPLIFIED = "chineseLegalSimplified"
+    CHINESE_COUNTING_THOUSAND = "chineseCountingThousand"
+    KOREAN_DIGITAL = "koreanDigital"
+    KOREAN_COUNTING = "koreanCounting"
+    KOREAN_LEGAL = "koreanLegal"
+    KOREAN_DIGITAL2 = "koreanDigital2"
+    VIETNAMESE_COUNTING = "vietnameseCounting"
+    RUSSIAN_LOWER = "russianLower"
+    RUSSIAN_UPPER = "russianUpper"
+    NONE = "none"
+    NUMBER_IN_DASH = "numberInDash"
+    HEBREW1 = "hebrew1"
+    HEBREW2 = "hebrew2"
+    ARABIC_ALPHA = "arabicAlpha"
+    ARABIC_ABJAD = "arabicAbjad"
+    HINDI_VOWELS = "hindiVowels"
+    HINDI_CONSONANTS = "hindiConsonants"
+    HINDI_NUMBERS = "hindiNumbers"
+    HINDI_COUNTING = "hindiCounting"
+    THAI_LETTERS = "thaiLetters"
+    THAI_NUMBERS = "thaiNumbers"
+    THAI_COUNTING = "thaiCounting"
+    BAHT_TEXT = "bahtText"
+    DOLLAR_TEXT = "dollarText"
+    CUSTOM = "custom"
+
+
+class SE_PAGE_ORIENTATION(StrEnum):
+    PORTRAIT = "portrait"
+    LANDSCAPE = "landscape"
+
+
+class SE_PAGE_BORDER_Z_ORDER(StrEnum):
+    FRONT = "front"
+    BACK = "back"
+
+
+class SE_PAGE_BORDER_DISPLAY(StrEnum):
+    ALL_PAGES = "allPages"
+    FIRST_PAGE = "firstPage"
+    NOT_FIRST_PAGE = "notFirstPage"
+
+
+class SE_PAGE_BORDER_OFFSET(StrEnum):
+    PAGE = "page"
+    TEXT = "text"
+
+
+class SE_CHAPTER_SEP(StrEnum):
+    HYPHEN = "hyphen"
+    PERIOD = "period"
+    COLON = "colon"
+    EM_DASH = "emDash"
+    EN_DASH = "enDash"
+
+
+class SE_LINE_NUMBER_RESTART(StrEnum):
+    NEW_PAGE = "newPage"
+    NEW_SECTION = "newSection"
+    CONTINUOUS = "continuous"
+
+
+class SE_VERTICAL_JC(StrEnum):
+    TOP = "top"
+    CENTER = "center"
+    BOTH = "both"
+    BOTTOM = "bottom"
+
+
+class SE_DOC_GRID(StrEnum):
+    DEFAULT = "default"
+    LINES = "lines"
+    LINES_AND_CHARS = "linesAndChars"
+    SNAP_TO_CHARS = "snapToChars"
+
+
+class SE_HDR_FTR(StrEnum):
+    EVEN = "even"
+    DEFAULT = "default"
+    FIRST = "first"
+
+
+class SE_FTN_EDN(StrEnum):
+    NORMAL = "normal"
+    SEPARATOR = "separator"
+    CONTINUATION_SEPARATOR = "continuationSeparator"
+    CONTINUATION_NOTICE = "continuationNotice"
