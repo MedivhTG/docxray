@@ -1560,13 +1560,110 @@ class CT_SdtEndPr(OxmlNSWml):
         return self.many(E_RPr)
 
 
+class CT_DirContentRun(OxmlNSWml):
+    val = AttrOpt[E.SE_DIRECTION]()
+
+    @property
+    def p_content(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
+class CT_BdoContentRun(OxmlNSWml):
+    val = AttrOpt[E.SE_DIRECTION]()
+
+    @property
+    def p_content(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
+class CT_SdtContentRun(OxmlNSWml):
+    @property
+    def p_content(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
+class CT_SdtContentBlock(OxmlNSWml):
+    @property
+    def block_content(self) -> list[EG_ContentBlockContent_T]:
+        return self.many(*EG_ContentBlockContent)  # type: ignore[arg-type]
+
+
+class CT_SdtContentRow(OxmlNSWml):
+    @property
+    def row_conetent(self) -> list[EG_ContentRowContent_T]:
+        return self.many(*EG_ContentRowContent)  # type: ignore[arg-type]
+
+
+class CT_SdtContentCell(OxmlNSWml):
+    @property
+    def cell_conetent(self) -> list[EG_ContentCellContent_T]:
+        return self.many(*EG_ContentCellContent)  # type: ignore[arg-type]
+
+
+class CT_SdtBlock(OxmlNSWml):
+    @property
+    def sdtPr(self) -> E_SdtPr | None:
+        return self.one_or_none(E_SdtPr)
+
+    @property
+    def sdtEndPr(self) -> E_SdtEndPr | None:
+        return self.one_or_none(E_SdtEndPr)
+
+    @property
+    def sdtContent(self) -> E_SdtContentBlock | None:
+        return self.one_or_none(E_SdtContentBlock)
+
+
+class CT_SdtRun(OxmlNSWml):
+    @property
+    def sdtPr(self) -> E_SdtPr | None:
+        return self.one_or_none(E_SdtPr)
+
+    @property
+    def sdtEndPr(self) -> E_SdtEndPr | None:
+        return self.one_or_none(E_SdtEndPr)
+
+    @property
+    def sdtContent(self) -> E_SdtContentRun | None:
+        return self.one_or_none(E_SdtContentRun)
+
+
+class CT_SdtCell(OxmlNSWml):
+    @property
+    def sdtPr(self) -> E_SdtPr | None:
+        return self.one_or_none(E_SdtPr)
+
+    @property
+    def sdtEndPr(self) -> E_SdtEndPr | None:
+        return self.one_or_none(E_SdtEndPr)
+
+    @property
+    def sdtContent(self) -> E_SdtContentCell | None:
+        return self.one_or_none(E_SdtContentCell)
+
+
+class CT_SdtRow(OxmlNSWml):
+    @property
+    def sdtPr(self) -> E_SdtPr | None:
+        return self.one_or_none(E_SdtPr)
+
+    @property
+    def sdtEndPr(self) -> E_SdtEndPr | None:
+        return self.one_or_none(E_SdtEndPr)
+
+    @property
+    def sdtContent(self) -> E_SdtContentRow | None:
+        return self.one_or_none(E_SdtContentRow)
+
+
+class CT_Attr(OxmlNSWml):
+    uri = AttrOpt()
+    name = AttrReq()
+    val = AttrReq()
+
+
 # TODO: end
 class CT_CustomXmlBlock(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_SdtBlock(OxmlNSWml):
     pass
 
 
@@ -2663,6 +2760,30 @@ class E_Bibliography(CT_Empty, tag="bibliography"):
     pass
 
 
+class E_SdtPr(CT_SdtPr, tag="sdtPr"):
+    pass
+
+
+class E_SdtEndPr(CT_SdtEndPr, tag="sdtEndPr"):
+    pass
+
+
+class E_SdtContentBlock(CT_SdtContentBlock, tag="sdtContent"):
+    pass
+
+
+class E_SdtContentRun(CT_SdtContentRun, tag="sdtContent"):
+    pass
+
+
+class E_SdtContentCell(CT_SdtContentCell, tag="sdtContent"):
+    pass
+
+
+class E_SdtContentRow(CT_SdtContentRow, tag="sdtContent"):
+    pass
+
+
 EG_RangeMarkupElements = [
     E_BookmarkStart,
     E_BookmarkEnd,
@@ -2747,6 +2868,10 @@ EG_ParaRPrTrackChanges = [
     E_MoveFromTrackChange,
     E_MoveToTrackChange,
 ]
+# TODO: end
+EG_ContentRowContent = [*EG_RunLevelElts]
+# TODO: end
+EG_ContentCellContent = [*EG_RunLevelElts]
 
 SdtPrKind = [
     E_Equation,
@@ -2775,7 +2900,10 @@ type EG_ContentRunContent_T = E_CustomXmlRun
 type EG_PContent_T = EG_ContentRunContent_T
 type EG_RunInnerContent_T = E_Br | E_T | E_ContentPart | E_DelText | E_InstrText | E_DelInstrText | E_NoBreakHyphen | E_SoftHyphen | E_DayShort | E_MonthShort | E_YearShort | E_DayLong | E_MonthLong | E_YearLong | E_AnnotationRef | E_FootnoteRef | E_EndnoteRef | E_Separator | E_ContinuationSeparator | E_Sym | E_PgNum | E_Cr | E_Tab | E_Object | E_Pict | E_FldChar | E_Ruby | E_FootnoteReference | E_EndnoteReference | E_CommentReference | E_Drawing | E_PTab | E_LastRenderedPageBreak
 type EG_ParaRPrTrackChanges_T = E_InsTrackChange | E_DelTrackChange | E_MoveFromTrackChange | E_MoveToTrackChange
-
+# TODO: end
+type EG_ContentRowContent_T = EG_RunLevelElts_T
+# TODO: end
+type EG_ContentCellContent_T = EG_RunLevelElts_T
 
 type SdtPrKind_T = (
     E_Equation

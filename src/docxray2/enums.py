@@ -900,3 +900,8 @@ class SE_SDT_DATE_MAPPING_TYPE(StrEnum):
     TEXT = "text"
     DATE = "date"
     DATE_TIME = "dateTime"
+
+
+class SE_DIRECTION(StrEnum):
+    LTR = "ltr"
+    RTL = "rtl"
