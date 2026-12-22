@@ -639,3 +639,20 @@ class SE_DISPLACED_BY_CUSTOM_XML(StrEnum):
 class SE_ANNOTATION_V_MERGE(StrEnum):
     CONT = "cont"
     REST = "rest"
+
+
+class SE_PROOF_ERR(StrEnum):
+    SPELL_START = "spellStart"
+    SPELL_END = "spellEnd"
+    GRAM_START = "gramStart"
+    GRAM_END = "gramEnd"
+
+
+class SE_ED_GRP(StrEnum):
+    NONE = "none"
+    EVERYONE = "everyone"
+    ADMINISTRATORS = "administrators"
+    CONTRIBUTORS = "contributors"
+    EDITORS = "editors"
+    OWNERS = "owners"
+    CURRENT = "current"

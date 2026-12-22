@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from datetime import datetime
 
 # docxray stuff
@@ -13,9 +15,9 @@ from docxray2.serializers import (
 from docxray2.xmlchemy import AttrOpt, AttrReq, Nsmap
 
 from .parser import Oxml
+from .shared_math import E_OMath, E_OMathPara
 
 NSMAP: Nsmap = {
-    "m": NAMESPACE.MATH,
     "r": NAMESPACE.RELATIOSHIPS,
     "sl": NAMESPACE.SCHEMA_LIBRARY,
     "wp": NAMESPACE.DRAWING,
@@ -371,6 +373,218 @@ class CT_MoveBookmark(CT_Bookmark):
     date = AttrReq[datetime](serializer=xs_datetime)
 
 
+class CT_Comment(CT_TrackChange):
+    initials = AttrOpt()
+
+    @property
+    def comment(self) -> list[EG_BlockLevelElts_T]:
+        return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
+
+
+class CT_ProofErr(OxmlNSWml):
+    type = AttrReq[E.SE_PROOF_ERR]()
+
+
+class CT_Perm(OxmlNSWml):
+    id = AttrReq()
+    displacedByCustomXml = AttrOpt[E.SE_DISPLACED_BY_CUSTOM_XML]()
+
+
+class CT_PermStart(CT_Perm):
+    edGrp = AttrOpt[E.SE_ED_GRP]()
+    ed = AttrOpt()
+    colFirst = AttrOpt[int]()
+    colLast = AttrOpt[int]()
+
+
+# TODO: end
+class CT_RunTrackChange(CT_TrackChange):
+    pass
+
+
+# TODO: end
+class CT_CustomXmlBlock(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_SdtBlock(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_P(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_Tbl(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_AltChunk(OxmlNSWml):
+    pass
+
+
 # -------------------- ELEMENTS --------------------
 class E_Document(CT_Document, tag="document"):
     pass
+
+
+class E_BookmarkStart(CT_Bookmark, tag="bookmarkStart"):
+    pass
+
+
+class E_BookmarkEnd(CT_MarkupRange, tag="bookmarkEnd"):
+    pass
+
+
+class E_MoveFromRangeStart(CT_MoveBookmark, tag="moveFromRangeStart"):
+    pass
+
+
+class E_MoveFromRangeEnd(CT_MarkupRange, tag="moveFromRangeEnd"):
+    pass
+
+
+class E_MoveToRangeStart(CT_MoveBookmark, tag="moveToRangeStart"):
+    pass
+
+
+class E_MoveToRangeEnd(CT_MarkupRange, tag="moveToRangeEnd"):
+    pass
+
+
+class E_CommentRangeStart(CT_MarkupRange, tag="commentRangeStart"):
+    pass
+
+
+class E_CommentRangeEnd(CT_MarkupRange, tag="commentRangeEnd"):
+    pass
+
+
+class E_CustomXmlInsRangeStart(CT_TrackChange, tag="customXmlInsRangeStart"):
+    pass
+
+
+class E_CustomXmlInsRangeEnd(CT_Markup, tag="customXmlInsRangeEnd"):
+    pass
+
+
+class E_CustomXmlDelRangeStart(CT_TrackChange, tag="customXmlDelRangeStart"):
+    pass
+
+
+class E_CustomXmlDelRangeEnd(CT_Markup, tag="customXmlDelRangeEnd"):
+    pass
+
+
+class E_CustomXmlMoveFromRangeStart(
+    CT_TrackChange, tag="customXmlMoveFromRangeStart"
+):
+    pass
+
+
+class E_CustomXmlMoveFromRangeEnd(CT_Markup, tag="customXmlMoveFromRangeEnd"):
+    pass
+
+
+class E_CustomXmlMoveToRangeStart(
+    CT_TrackChange, tag="customXmlMoveToRangeStart"
+):
+    pass
+
+
+class E_CustomXmlMoveToRangeEnd(CT_Markup, tag="customXmlMoveToRangeEnd"):
+    pass
+
+
+class E_ProofErr(CT_ProofErr, tag="proofErr"):
+    pass
+
+
+class E_PermStart(CT_PermStart, tag="permStart"):
+    pass
+
+
+class E_PermEnd(CT_Perm, tag="permEnd"):
+    pass
+
+
+class E_Ins(CT_RunTrackChange, tag="ins"):
+    pass
+
+
+class E_Del(CT_RunTrackChange, tag="del"):
+    pass
+
+
+class E_MoveFrom(CT_RunTrackChange, tag="moveFrom"):
+    pass
+
+
+class E_MoveTo(CT_RunTrackChange, tag="moveTo"):
+    pass
+
+
+class E_CustomXml(CT_CustomXmlBlock, tag="customXml"):
+    pass
+
+
+class E_Sdt(CT_SdtBlock, tag="sdt"):
+    pass
+
+
+class E_P(CT_P, tag="p"):
+    pass
+
+
+class E_Tbl(CT_Tbl, tag="tbl"):
+    pass
+
+
+class E_AltChunk(CT_AltChunk, tag="altChunk"):
+    pass
+
+
+EG_RangeMarkupElements = [
+    E_BookmarkStart,
+    E_BookmarkEnd,
+    E_MoveFromRangeStart,
+    E_MoveFromRangeEnd,
+    E_MoveToRangeStart,
+    E_MoveToRangeEnd,
+    E_CommentRangeStart,
+    E_CommentRangeEnd,
+    E_CustomXmlInsRangeStart,
+    E_CustomXmlInsRangeEnd,
+    E_CustomXmlDelRangeStart,
+    E_CustomXmlDelRangeEnd,
+    E_CustomXmlMoveFromRangeStart,
+    E_CustomXmlMoveFromRangeEnd,
+    E_CustomXmlMoveToRangeStart,
+    E_CustomXmlMoveToRangeEnd,
+]
+EG_MathContent = [E_OMathPara, E_OMath]
+EG_RunLevelElts = [
+    E_ProofErr,
+    E_PermStart,
+    E_PermEnd,
+    *EG_RangeMarkupElements,
+    E_Ins,
+    E_Del,
+    E_MoveFrom,
+    E_MoveTo,
+    *EG_MathContent,
+]
+EG_ContentBlockContent = [E_CustomXml, E_Sdt, E_P, E_Tbl, *EG_RunLevelElts]
+EG_BlockLevelChunkElts = EG_ContentBlockContent
+EG_BlockLevelElts = [*EG_BlockLevelChunkElts, E_AltChunk]
+
+type EG_RangeMarkupElements_T = E_BookmarkStart | E_BookmarkEnd | E_MoveFromRangeStart | E_MoveFromRangeEnd | E_MoveToRangeStart | E_MoveToRangeEnd | E_CommentRangeStart | E_CommentRangeEnd | E_CustomXmlInsRangeStart | E_CustomXmlInsRangeEnd | E_CustomXmlDelRangeStart | E_CustomXmlDelRangeEnd | E_CustomXmlMoveFromRangeStart | E_CustomXmlMoveFromRangeEnd | E_CustomXmlMoveToRangeStart | E_CustomXmlMoveToRangeEnd
+type EG_MathContent_T = E_OMathPara | E_OMath
+type EG_RunLevelElts_T = E_ProofErr | E_PermStart | E_PermEnd | EG_RangeMarkupElements_T | E_Ins | E_Del | E_MoveFrom | E_MoveTo | EG_MathContent_T
+type EG_ContentBlockContent_T = E_CustomXml | E_Sdt | E_P | E_Tbl | EG_RunLevelElts_T
+type EG_BlockLevelChunkElts_T = EG_ContentBlockContent_T
+type EG_BlockLevelElts_T = EG_BlockLevelChunkElts_T | E_AltChunk

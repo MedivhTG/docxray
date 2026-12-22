@@ -58,3 +58,6 @@ SHARED_DPVT_SCHEMAS = SchemaSet.from_file(
     search_paths=[_XMLT_SEARCH_PATH],
 )
 WML_SCHEMAS = SchemaSet.from_file("wml.xsd", search_paths=[_XMLT_SEARCH_PATH])
+MATH_SCHEMAS = SchemaSet.from_file(
+    "shared-math.xsd", search_paths=[_XMLT_SEARCH_PATH]
+)
