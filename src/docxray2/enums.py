@@ -830,3 +830,51 @@ class SE_FTN_EDN(StrEnum):
     SEPARATOR = "separator"
     CONTINUATION_SEPARATOR = "continuationSeparator"
     CONTINUATION_NOTICE = "continuationNotice"
+
+
+class SE_BR_TYPE(StrEnum):
+    PAGE = "page"
+    COLUMN = "column"
+    TEXT_WRAPPING = "textWrapping"
+
+
+class SE_BR_CLEAR(StrEnum):
+    NONE = "none"
+    LEFT = "left"
+    RIGHT = "right"
+    ALL = "all"
+
+
+class SE_PTAB_ALIGNMENT(StrEnum):
+    LEFT = "left"
+    CENTER = "center"
+    RIGHT = "right"
+
+
+class SE_PTAB_RELATIVE_TO(StrEnum):
+    MARGIN = "margin"
+    INDENT = "indent"
+
+
+class SE_PTAB_LEADER(StrEnum):
+    NONE = "none"
+    DOT = "dot"
+    HYPHEN = "hyphen"
+    UNDERSCORE = "underscore"
+    MIDDLE_DOT = "middleDot"
+
+
+class SE_HINT(StrEnum):
+    DEFAULT = "default"
+    EAST_ASIA = "eastAsia"
+
+
+class SE_THEME(StrEnum):
+    MAJOR_EAST_ASIA = "majorEastAsia"
+    MAJOR_BIDI = "majorBidi"
+    MAJOR_ASCII = "majorAscii"
+    MAJOR_HANSI = "majorHAnsi"
+    MINOR_EAST_ASIA = "minorEastAsia"
+    MINOR_BIDI = "minorBidi"
+    MINOR_ASCII = "minorAscii"
+    MINOR_HANSI = "minorHAnsi"

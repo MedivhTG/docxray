@@ -30,6 +30,7 @@ NSMAP: Nsmap = {
     "wp": NAMESPACE.DRAWING,
     "w": NAMESPACE.MAIN_DOCUMENT,
     "m": NAMESPACE.MATH,
+    "xml": NAMESPACE.XML,
 }
 
 
@@ -400,38 +401,38 @@ class CT_TrackChangeNumbering(CT_TrackChange):
 
 class CT_TblPrExChange(CT_TrackChange):
     @property
-    def tblPrEx(self) -> E_TblPrExChange:
-        return self.one(E_TblPrExChange)
+    def tblPrEx(self) -> E_TblPrExBase:
+        return self.one(E_TblPrExBase)
 
 
 class CT_TcPrChange(CT_TrackChange):
     @property
-    def tcPr(self) -> E_TcPrChange:
-        return self.one(E_TcPrChange)
+    def tcPr(self) -> E_TcPrInner:
+        return self.one(E_TcPrInner)
 
 
 class CT_TrPrChange2(CT_TrackChange):
     @property
-    def trPr(self) -> E_TrPrChange:
-        return self.one(E_TrPrChange)
+    def trPr(self) -> E_TrPrBase:
+        return self.one(E_TrPrBase)
 
 
 class CT_TblGridChange(CT_Markup):
     @property
-    def tblGrid(self) -> E_TblGridChange:
-        return self.one(E_TblGridChange)
+    def tblGrid(self) -> E_TblGridBase:
+        return self.one(E_TblGridBase)
 
 
 class CT_TblPrChange(CT_TrackChange):
     @property
-    def tblPr(self) -> E_TBlPrChange:
-        return self.one(E_TBlPrChange)
+    def tblPr(self) -> E_TBlPrBase:
+        return self.one(E_TBlPrBase)
 
 
 class CT_SectPrChange(CT_TrackChange):
     @property
-    def sectPr(self) -> E_SectPrChange:
-        return self.one(E_SectPrChange)
+    def sectPr(self) -> E_SectPrBase:
+        return self.one(E_SectPrBase)
 
 
 class CT_PPrChange(CT_TrackChange):
@@ -442,14 +443,14 @@ class CT_PPrChange(CT_TrackChange):
 
 class CT_RPrChange(CT_TrackChange):
     @property
-    def rPr(self) -> E_RPrChange:
-        return self.one(E_RPrChange)
+    def rPr(self) -> E_RPrOriginal:
+        return self.one(E_RPrOriginal)
 
 
 class CT_ParaRPrChange(CT_TrackChange):
     @property
-    def rPr(self) -> E_ParaRPrChange:
-        return self.one(E_ParaRPrChange)
+    def rPr(self) -> E_ParaRPrOriginal:
+        return self.one(E_ParaRPrOriginal)
 
 
 class CT_RunTrackChange(CT_TrackChange):
@@ -506,8 +507,8 @@ class CT_PBdr(OxmlNSWml):
 
 class CT_Tabs(OxmlNSWml):
     @property
-    def tabs(self) -> list[E_Tab]:
-        return self.many(E_Tab)
+    def tabs(self) -> list[E_TabStop]:
+        return self.many(E_TabStop)
 
 
 class CT_TextboxTightWrap(OxmlNSWml):
@@ -1078,6 +1079,33 @@ class CT_SectPrBase(OxmlNSWml):
         return self.one_or_none(E_PrinterSettings)
 
 
+class CT_SectPr(CT_SectPrBase):
+    # EG_HdrFtrReferences
+    @property
+    def references(self) -> list[E_HeaderReference | E_FooterReference]:
+        return self.many(E_HeaderReference, E_FooterReference)
+
+    @property
+    def sectPrChange(self) -> E_SectPrChange | None:
+        return self.one_or_none(E_SectPrChange)
+
+
+class CT_Br(OxmlNSWml):
+    type = AttrOpt[E.SE_BR_TYPE]()
+    clear_attr = AttrOpt[E.SE_BR_CLEAR]("clear")
+
+
+class CT_PTab(OxmlNSWml):
+    alignment = AttrReq[E.SE_PTAB_ALIGNMENT]()
+    relativeTo = AttrReq[E.SE_PTAB_RELATIVE_TO]()
+    leader = AttrReq[E.SE_PTAB_LEADER]()
+
+
+class CT_Sym(OxmlNSWml):
+    font = AttrOpt()
+    char = AttrOpt[bytes](serializer=xs_hex_binary)
+
+
 class CT_ProofErr(OxmlNSWml):
     type = AttrReq[E.SE_PROOF_ERR]()
 
@@ -1092,6 +1120,37 @@ class CT_PermStart(CT_Perm):
     ed = AttrOpt()
     colFirst = AttrOpt[int]()
     colLast = AttrOpt[int]()
+
+
+class CT_Text(OxmlNSWml):
+    space = AttrOpt("xml:space")
+
+
+class CT_R(OxmlNSWml):
+    rsidRPr = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidDel = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidR = AttrOpt[bytes](serializer=xs_hex_binary)
+
+    # EG_RPr
+    @property
+    def rPr(self) -> E_RPr | None:
+        return self.one_or_none(E_RPr)
+
+    @property
+    def run_inner_content(self) -> list[EG_RunInnerContent_T]:
+        return self.many(*EG_RunInnerContent)  # type: ignore[arg-type]
+
+
+class CT_Fonts(OxmlNSWml):
+    hint = AttrOpt[E.SE_HINT]()
+    ascii = AttrOpt()
+    hAnsi = AttrOpt()
+    eastAsia = AttrOpt()
+    cs = AttrOpt()
+    asciiTheme = AttrOpt[E.SE_THEME]()
+    hAnsiTheme = AttrOpt[E.SE_THEME]()
+    eastAsiaTheme = AttrOpt[E.SE_THEME]()
+    cstheme = AttrOpt[E.SE_THEME]()
 
 
 # TODO: end
@@ -1165,17 +1224,7 @@ class CT_ParaRPr(OxmlNSWml):
 
 
 # TODO: end
-class CT_SectPr(OxmlNSWml):
-    pass
-
-
-# TODO: end
 class CT_Cnf(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_Text(OxmlNSWml):
     pass
 
 
@@ -1186,6 +1235,21 @@ class CT_FtnProps(OxmlNSWml):
 
 # TODO: end
 class CT_EdnProps(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_RPr(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_Ruby(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_FtnEdnRef(OxmlNSWml):
     pass
 
 
@@ -1310,27 +1374,27 @@ class E_AltChunk(CT_AltChunk, tag="altChunk"):
     pass
 
 
-class E_TblPrExChange(CT_TblPrExBase, tag="tblPrEx"):
+class E_TblPrExBase(CT_TblPrExBase, tag="tblPrEx"):
     pass
 
 
-class E_TcPrChange(CT_TcPrInner, tag="tcPr"):
+class E_TcPrInner(CT_TcPrInner, tag="tcPr"):
     pass
 
 
-class E_TrPrChange(CT_TrPrBase, tag="trPr"):
+class E_TrPrBase(CT_TrPrBase, tag="trPr"):
     pass
 
 
-class E_TblGridChange(CT_TblGridBase, tag="tblGrid"):
+class E_TblGridBase(CT_TblGridBase, tag="tblGrid"):
     pass
 
 
-class E_TBlPrChange(CT_TblPrBase, tag="tblPr"):
+class E_TBlPrBase(CT_TblPrBase, tag="tblPr"):
     pass
 
 
-class E_SectPrChange(CT_SectPrBase, tag="sectPr"):
+class E_SectPrBase(CT_SectPrBase, tag="sectPr"):
     pass
 
 
@@ -1338,11 +1402,11 @@ class E_PPrChangeBase(CT_PPrBase, tag="pPr"):
     pass
 
 
-class E_RPrChange(CT_RPrOriginal, tag="rPr"):
+class E_RPrOriginal(CT_RPrOriginal, tag="rPr"):
     pass
 
 
-class E_ParaRPrChange(CT_ParaRPrOriginal, tag="rPr"):
+class E_ParaRPrOriginal(CT_ParaRPrOriginal, tag="rPr"):
     pass
 
 
@@ -1390,7 +1454,7 @@ class E_Bar(CT_Border, tag="bar"):
     pass
 
 
-class E_Tab(CT_TabStop, tag="tab"):
+class E_TabStop(CT_TabStop, tag="tab"):
     pass
 
 
@@ -1746,6 +1810,150 @@ class E_PrinterSettings(CT_Rel, tag="printerSettings"):
     pass
 
 
+class E_SectPrChange(CT_SectPrChange, tag="sectPrChange"):
+    pass
+
+
+class E_HeaderReference(CT_HdrFtrRef, tag="headerReference"):
+    pass
+
+
+class E_FooterReference(CT_HdrFtrRef, tag="footerReference"):
+    pass
+
+
+class E_RPr(CT_RPr, tag="rPr"):
+    pass
+
+
+class E_Br(CT_Br, tag="br"):
+    pass
+
+
+class E_T(CT_Text, tag="t"):
+    pass
+
+
+class E_ContentPart(CT_Rel, tag="contentPart"):
+    pass
+
+
+class E_DelText(CT_Text, tag="delText"):
+    pass
+
+
+class E_InstrText(CT_Text, tag="instrText"):
+    pass
+
+
+class E_DelInstrText(CT_Text, tag="delInstrText"):
+    pass
+
+
+class E_NoBreakHyphen(CT_Empty, tag="noBreakHyphen"):
+    pass
+
+
+class E_SoftHyphen(CT_Empty, tag="softHyphen"):
+    pass
+
+
+class E_DayShort(CT_Empty, tag="dayShort"):
+    pass
+
+
+class E_MonthShort(CT_Empty, tag="monthShort"):
+    pass
+
+
+class E_YearShort(CT_Empty, tag="yearShort"):
+    pass
+
+
+class E_DayLong(CT_Empty, tag="dayLong"):
+    pass
+
+
+class E_MonthLong(CT_Empty, tag="monthLong"):
+    pass
+
+
+class E_YearLong(CT_Empty, tag="yearLong"):
+    pass
+
+
+class E_AnnotationRef(CT_Empty, tag="annotationRef"):
+    pass
+
+
+class E_FootnoteRef(CT_Empty, tag="footnoteRef"):
+    pass
+
+
+class E_EndnoteRef(CT_Empty, tag="endnoteRef"):
+    pass
+
+
+class E_Separator(CT_Empty, tag="separator"):
+    pass
+
+
+class E_ContinuationSeparator(CT_Empty, tag="continuationSeparator"):
+    pass
+
+
+class E_Sym(CT_Sym, tag="sym"):
+    pass
+
+
+class E_PgNum(CT_Empty, tag="pgNum"):
+    pass
+
+
+class E_Cr(CT_Empty, tag="cr"):
+    pass
+
+
+class E_Tab(CT_Empty, tag="tab"):
+    pass
+
+
+class E_Object(CT_Object, tag="object"):
+    pass
+
+
+class E_Pict(CT_Picture, tag="pict"):
+    pass
+
+
+class E_FldChar(CT_FldChar, tag="fldChar"):
+    pass
+
+
+class E_Ruby(CT_Ruby, tag="ruby"):
+    pass
+
+
+class E_FootnoteReference(CT_FtnEdnRef, tag="footnoteReference"):
+    pass
+
+
+class E_EndnoteReference(CT_FtnEdnRef, tag="endnoteReference"):
+    pass
+
+
+class E_CommentReference(CT_Markup, tag="commentReference"):
+    pass
+
+
+class E_PTab(CT_PTab, tag="ptab"):
+    pass
+
+
+class E_LastRenderedPageBreak(CT_Empty, tag="lastRenderedPageBreak"):
+    pass
+
+
 EG_RangeMarkupElements = [
     E_BookmarkStart,
     E_BookmarkEnd,
@@ -1789,6 +1997,41 @@ EG_BlockLevelElts = [*EG_BlockLevelChunkElts, E_AltChunk]
 EG_ContentRunContent = [E_CustomXmlRun]
 # TODO: end
 EG_PContent = [*EG_ContentRunContent]
+EG_RunInnerContent = [
+    E_Br,
+    E_T,
+    E_ContentPart,
+    E_DelText,
+    E_InstrText,
+    E_DelInstrText,
+    E_NoBreakHyphen,
+    E_SoftHyphen,
+    E_DayShort,
+    E_MonthShort,
+    E_YearShort,
+    E_DayLong,
+    E_MonthLong,
+    E_YearLong,
+    E_AnnotationRef,
+    E_FootnoteRef,
+    E_EndnoteRef,
+    E_Separator,
+    E_ContinuationSeparator,
+    E_Sym,
+    E_PgNum,
+    E_Cr,
+    E_Tab,
+    E_Object,
+    E_Pict,
+    E_FldChar,
+    E_Ruby,
+    E_FootnoteReference,
+    E_EndnoteReference,
+    E_CommentReference,
+    E_Drawing,
+    E_PTab,
+    E_LastRenderedPageBreak,
+]
 
 type EG_RangeMarkupElements_T = E_BookmarkStart | E_BookmarkEnd | E_MoveFromRangeStart | E_MoveFromRangeEnd | E_MoveToRangeStart | E_MoveToRangeEnd | E_CommentRangeStart | E_CommentRangeEnd | E_CustomXmlInsRangeStart | E_CustomXmlInsRangeEnd | E_CustomXmlDelRangeStart | E_CustomXmlDelRangeEnd | E_CustomXmlMoveFromRangeStart | E_CustomXmlMoveFromRangeEnd | E_CustomXmlMoveToRangeStart | E_CustomXmlMoveToRangeEnd
 type EG_MathContent_T = E_OMathPara | E_OMath
@@ -1800,3 +2043,4 @@ type EG_BlockLevelElts_T = EG_BlockLevelChunkElts_T | E_AltChunk
 type EG_ContentRunContent_T = E_CustomXmlRun
 # TODO: end
 type EG_PContent_T = EG_ContentRunContent_T
+type EG_RunInnerContent_T = E_Br | E_T | E_ContentPart | E_DelText | E_InstrText | E_DelInstrText | E_NoBreakHyphen | E_SoftHyphen | E_DayShort | E_MonthShort | E_YearShort | E_DayLong | E_MonthLong | E_YearLong | E_AnnotationRef | E_FootnoteRef | E_EndnoteRef | E_Separator | E_ContinuationSeparator | E_Sym | E_PgNum | E_Cr | E_Tab | E_Object | E_Pict | E_FldChar | E_Ruby | E_FootnoteReference | E_EndnoteReference | E_CommentReference | E_Drawing | E_PTab | E_LastRenderedPageBreak
