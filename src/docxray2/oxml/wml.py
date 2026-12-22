@@ -1743,9 +1743,122 @@ class CT_SmartTagPr(OxmlNSWml):
         return self.many(E_Attr)
 
 
-# TODO: end
 class CT_P(OxmlNSWml):
-    pass
+    rsidRPr = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidR = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidDel = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidP = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidRDefault = AttrOpt[bytes](serializer=xs_hex_binary)
+
+    @property
+    def pPr(self) -> E_PPr | None:
+        return self.one_or_none(E_PPr)
+
+    @property
+    def p_content(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
+class CT_Height(OxmlNSWml):
+    val = AttrOpt[int | str]()
+    hRule = AttrOpt[E.SE_HEIGHT_RULE]()
+
+
+class CT_TblWidth(OxmlNSWml):
+    w = AttrOpt[int | str]()
+    type = AttrOpt[E.SE_TBL_WIDTH]()
+
+
+class CT_TblGridCol(OxmlNSWml):
+    w = AttrOpt[int | str]()
+
+
+class CT_TblGridBase(OxmlNSWml):
+    @property
+    def gridCols(self) -> list[E_TblGridCol]:
+        return self.many(E_TblGridCol)
+
+
+class CT_TblGrid(CT_TblGridBase):
+    @property
+    def tblGridChange(self) -> E_TblGridChange | None:
+        return self.one_or_none(E_TblGridChange)
+
+
+class CT_TcBorders(OxmlNSWml):
+    @property
+    def top(self) -> E_TopBorder | None:
+        return self.one_or_none(E_TopBorder)
+
+    @property
+    def start(self) -> E_StartBorder | None:
+        return self.one_or_none(E_StartBorder)
+
+    @property
+    def left(self) -> E_LeftBorder | None:
+        return self.one_or_none(E_LeftBorder)
+
+    @property
+    def bottom(self) -> E_BottomBorder | None:
+        return self.one_or_none(E_BottomBorder)
+
+    @property
+    def end(self) -> E_EndBorder | None:
+        return self.one_or_none(E_EndBorder)
+
+    @property
+    def right(self) -> E_RightBorder | None:
+        return self.one_or_none(E_RightBorder)
+
+    @property
+    def insideH(self) -> E_InsideHBorder | None:
+        return self.one_or_none(E_InsideHBorder)
+
+    @property
+    def insideV(self) -> E_InsideVBorder | None:
+        return self.one_or_none(E_InsideVBorder)
+
+    @property
+    def tl2br(self) -> E_Tl2BrBorder | None:
+        return self.one_or_none(E_Tl2BrBorder)
+
+    @property
+    def tr2bl(self) -> E_Tr2BlBorder | None:
+        return self.one_or_none(E_Tr2BlBorder)
+
+
+class CT_TcMar(OxmlNSWml):
+    @property
+    def top(self) -> E_TopTblWidth | None:
+        return self.one_or_none(E_TopTblWidth)
+
+    @property
+    def start(self) -> E_StartTblWidth | None:
+        return self.one_or_none(E_StartTblWidth)
+
+    @property
+    def left(self) -> E_LeftTblWidth | None:
+        return self.one_or_none(E_LeftTblWidth)
+
+    @property
+    def bottom(self) -> E_BottomTblWidth | None:
+        return self.one_or_none(E_BottomTblWidth)
+
+    @property
+    def end(self) -> E_EndTblWidth | None:
+        return self.one_or_none(E_EndTblWidth)
+
+    @property
+    def right(self) -> E_RightTblWidth | None:
+        return self.one_or_none(E_RightTblWidth)
+
+
+class CT_VMerge(OxmlNSWml):
+    val = AttrOpt[E.SE_MERGE]()
+
+
+class CT_HMerge(OxmlNSWml):
+    val = AttrOpt[E.SE_MERGE]()
 
 
 # TODO: end
@@ -1765,11 +1878,6 @@ class CT_TcPrInner(OxmlNSWml):
 
 # TODO: end
 class CT_TrPrBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_TblGridBase(OxmlNSWml):
     pass
 
 
@@ -2868,6 +2976,66 @@ class E_PlaceholderString(CT_String, tag="placeholder"):
 
 
 class E_Attr(CT_Attr, tag="attr"):
+    pass
+
+
+class E_PPr(CT_PPr, tag="pPr"):
+    pass
+
+
+class E_TblGridCol(CT_TblGridCol, tag="gridCol"):
+    pass
+
+
+class E_TblGridChange(CT_TblGridChange, tag="tblGridChange"):
+    pass
+
+
+class E_StartBorder(CT_Border, tag="start"):
+    pass
+
+
+class E_EndBorder(CT_Border, tag="end"):
+    pass
+
+
+class E_InsideHBorder(CT_Border, tag="insideH"):
+    pass
+
+
+class E_InsideVBorder(CT_Border, tag="insideV"):
+    pass
+
+
+class E_Tl2BrBorder(CT_Border, tag="tl2br"):
+    pass
+
+
+class E_Tr2BlBorder(CT_Border, tag="tr2bl"):
+    pass
+
+
+class E_TopTblWidth(CT_TblWidth, tag="top"):
+    pass
+
+
+class E_StartTblWidth(CT_TblWidth, tag="start"):
+    pass
+
+
+class E_LeftTblWidth(CT_TblWidth, tag="left"):
+    pass
+
+
+class E_BottomTblWidth(CT_TblWidth, tag="bottom"):
+    pass
+
+
+class E_EndTblWidth(CT_TblWidth, tag="end"):
+    pass
+
+
+class E_RightTblWidth(CT_TblWidth, tag="right"):
     pass
 
 

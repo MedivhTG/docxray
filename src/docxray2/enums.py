@@ -905,3 +905,15 @@ class SE_SDT_DATE_MAPPING_TYPE(StrEnum):
 class SE_DIRECTION(StrEnum):
     LTR = "ltr"
     RTL = "rtl"
+
+
+class SE_TBL_WIDTH(StrEnum):
+    NIL = "nil"
+    PCT = "pct"
+    DXA = "dxa"
+    AUTO = "auto"
+
+
+class SE_MERGE(StrEnum):
+    CONTINUE = "continue"
+    RESTART = "restart"
