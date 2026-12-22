@@ -1662,9 +1662,85 @@ class CT_Attr(OxmlNSWml):
     val = AttrReq()
 
 
-# TODO: end
+class CT_CustomXmlRun(OxmlNSWml):
+    uri = AttrOpt()
+    element = AttrReq()
+
+    @property
+    def customXmlPr(self) -> E_CustomXmlPr | None:
+        return self.one_or_none(E_CustomXmlPr)
+
+    @property
+    def p_content(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
+class CT_SmartTagRun(OxmlNSWml):
+    uri = AttrOpt()
+    element = AttrReq()
+
+    @property
+    def smartTagPr(self) -> E_SmartTagPr | None:
+        return self.one_or_none(E_SmartTagPr)
+
+    @property
+    def p_content(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
 class CT_CustomXmlBlock(OxmlNSWml):
-    pass
+    uri = AttrOpt()
+    element = AttrReq()
+
+    @property
+    def customXmlPr(self) -> E_CustomXmlPr | None:
+        return self.one_or_none(E_CustomXmlPr)
+
+    @property
+    def block_content(self) -> list[EG_ContentBlockContent_T]:
+        return self.many(*EG_ContentBlockContent)  # type: ignore[arg-type]
+
+
+class CT_CustomXmlPr(OxmlNSWml):
+    @property
+    def placeholder(self) -> E_PlaceholderString | None:
+        return self.one_or_none(E_PlaceholderString)
+
+    @property
+    def attr(self) -> list[E_Attr]:
+        return self.many(E_Attr)
+
+
+class CT_CustomXmlRow(OxmlNSWml):
+    uri = AttrOpt()
+    element = AttrReq()
+
+    @property
+    def customXmlPr(self) -> E_CustomXmlPr | None:
+        return self.one_or_none(E_CustomXmlPr)
+
+    @property
+    def row_content(self) -> list[EG_ContentRowContent_T]:
+        return self.many(*EG_ContentRowContent)  # type: ignore[arg-type]
+
+
+class CT_CustomXmlCell(OxmlNSWml):
+    uri = AttrOpt()
+    element = AttrReq()
+
+    @property
+    def customXmlPr(self) -> E_CustomXmlPr | None:
+        return self.one_or_none(E_CustomXmlPr)
+
+    @property
+    def row_content(self) -> list[EG_ContentCellContent_T]:
+        return self.many(*EG_ContentCellContent)  # type: ignore[arg-type]
+
+
+class CT_SmartTagPr(OxmlNSWml):
+    @property
+    def attrs(self) -> list[E_Attr]:
+        return self.many(E_Attr)
 
 
 # TODO: end
@@ -1699,11 +1775,6 @@ class CT_TblGridBase(OxmlNSWml):
 
 # TODO: end
 class CT_TblPrBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_CustomXmlRun(OxmlNSWml):
     pass
 
 
@@ -2781,6 +2852,22 @@ class E_SdtContentCell(CT_SdtContentCell, tag="sdtContent"):
 
 
 class E_SdtContentRow(CT_SdtContentRow, tag="sdtContent"):
+    pass
+
+
+class E_CustomXmlPr(CT_CustomXmlPr, tag="customXmlPr"):
+    pass
+
+
+class E_SmartTagPr(CT_SmartTagPr, tag="smartTagPr"):
+    pass
+
+
+class E_PlaceholderString(CT_String, tag="placeholder"):
+    pass
+
+
+class E_Attr(CT_Attr, tag="attr"):
     pass
 
 
