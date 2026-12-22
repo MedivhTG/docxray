@@ -674,3 +674,23 @@ class SE_OBJECT_DRAW_ASPECT(StrEnum):
 class SE_OBJECT_UPDATE_MODE(StrEnum):
     ALWAYS = "always"
     ON_CALL = "onCall"
+
+
+class SE_FLD_CHAR_TYPE(StrEnum):
+    BEGIN = "begin"
+    SEPARATE = "separate"
+    END = "end"
+
+
+class SE_INFO_TEXT_TYPE(StrEnum):
+    TEXT = "text"
+    AUTO_TEXT = "autoText"
+
+
+class SE_FF_TEXT_TYPE(StrEnum):
+    REGULAR = "regular"
+    NUMBER = "number"
+    DATE = "date"
+    CURRENT_TIME = "currentTime"
+    CURRENT_DATE = "currentDate"
+    CALCULATED = "calculated"

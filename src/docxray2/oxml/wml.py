@@ -15,6 +15,7 @@ from docxray2.serializers import (
 )
 from docxray2.xmlchemy import AttrOpt, AttrReq, Nsmap
 
+from .dml_wd import E_Anchor, E_Inline
 from .parser import Oxml
 from .shared_math import (
     E_OMath,
@@ -28,6 +29,7 @@ NSMAP: Nsmap = {
     "sl": NAMESPACE.SCHEMA_LIBRARY,
     "wp": NAMESPACE.DRAWING,
     "w": NAMESPACE.MAIN_DOCUMENT,
+    "m": NAMESPACE.MATH,
 }
 
 
@@ -728,9 +730,161 @@ class CT_ObjectLink(CT_ObjectEmbed):
     lockedField = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
 
 
-# TODO: end
 class CT_Drawing(OxmlNSWml):
-    pass
+    @property
+    def drawings(self) -> list[E_Anchor | E_Inline]:
+        return self.many(E_Anchor, E_Inline)
+
+
+class CT_SimpleField(OxmlNSWml):
+    instr = AttrReq()
+    fldLock = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    dirty = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+
+    @property
+    def fldData(self) -> E_FldData | None:
+        return self.one_or_none(E_FldData)
+
+    @property
+    def pcontent(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
+class CT_FFTextType(OxmlNSWml):
+    val = AttrReq[E.SE_FF_TEXT_TYPE]()
+
+
+class CT_FFName(OxmlNSWml):
+    val = AttrOpt()
+
+
+class CT_FldChar(OxmlNSWml):
+    fldCharType = AttrReq[E.SE_FLD_CHAR_TYPE]()
+    fldLock = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    dirty = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+
+    @property
+    def fldData(self) -> E_FldData | None:
+        return self.one_or_none(E_FldData)
+
+    @property
+    def ffData(self) -> E_FFData | None:
+        return self.one_or_none(E_FFData)
+
+    @property
+    def numberingChange(self) -> E_NumberingChange | None:
+        return self.one_or_none(E_NumberingChange)
+
+
+class CT_Hyperlink(OxmlNSWml):
+    tgtFrame = AttrOpt()
+    tooltip = AttrOpt()
+    docLocation = AttrOpt()
+    history = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    anchor = AttrOpt()
+    id = AttrReq("r:id")
+
+    @property
+    def pcontent(self) -> list[EG_PContent_T]:
+        return self.many(*EG_PContent)
+
+
+class CT_FFData(OxmlNSWml):
+    @property
+    def name(self) -> E_Name | None:
+        return self.one_or_none(E_Name)
+
+    @property
+    def label(self) -> E_Label | None:
+        return self.one_or_none(E_Label)
+
+    @property
+    def tabIndex(self) -> E_TabIndex | None:
+        return self.one_or_none(E_TabIndex)
+
+    @property
+    def enabled(self) -> E_Enabled | None:
+        return self.one_or_none(E_Enabled)
+
+    @property
+    def calcOnExit(self) -> E_CalcOnExit | None:
+        return self.one_or_none(E_CalcOnExit)
+
+    @property
+    def entryMacro(self) -> E_EntryMacro | None:
+        return self.one_or_none(E_EntryMacro)
+
+    @property
+    def exitMacro(self) -> E_ExitMacro | None:
+        return self.one_or_none(E_ExitMacro)
+
+    @property
+    def helpText(self) -> E_HelpText | None:
+        return self.one_or_none(E_HelpText)
+
+    @property
+    def statusText(self) -> E_StatusText | None:
+        return self.one_or_none(E_StatusText)
+
+    @property
+    def field_kind(self) -> E_FFCheckBox | E_FFDDList | E_FFTextInput | None:
+        return self.one_of_or_none(E_FFCheckBox, E_FFDDList, E_FFTextInput)  # type: ignore[return-value]
+
+
+class CT_FFHelpText(OxmlNSWml):
+    type = AttrOpt[E.SE_INFO_TEXT_TYPE]()
+    val = AttrOpt()
+
+
+class CT_FFStatusText(OxmlNSWml):
+    type = AttrOpt[E.SE_INFO_TEXT_TYPE]()
+    val = AttrOpt()
+
+
+class CT_FFCheckBox(OxmlNSWml):
+    @property
+    def size(self) -> E_Size | E_SizeAuto:
+        return self.one_of(E_Size, E_SizeAuto)  # type: ignore[return-value]
+
+    @property
+    def default(self) -> E_DefaultOnOff | None:
+        return self.one_or_none(E_DefaultOnOff)
+
+    @property
+    def checked(self) -> E_Checked | None:
+        return self.one_or_none(E_Checked)
+
+
+class CT_FFDDList(OxmlNSWml):
+    @property
+    def result(self) -> E_Result | None:
+        return self.one_or_none(E_Result)
+
+    @property
+    def default(self) -> E_DefaultDecimal | None:
+        return self.one_or_none(E_DefaultDecimal)
+
+    @property
+    def listEntry(self) -> list[E_ListEntry]:
+        return self.many(E_ListEntry)
+
+
+class CT_FFTextInput(OxmlNSWml):
+    @property
+    def type(self) -> E_Type | None:
+        return self.one_or_none(E_Type)
+
+    @property
+    def default(self) -> E_DefaultString | None:
+        return self.one_or_none(E_DefaultString)
+
+    @property
+    def maxLength(self) -> E_MaxLength | None:
+        return self.one_or_none(E_MaxLength)
+
+    @property
+    def format(self) -> E_Format | None:
+        return self.one_or_none(E_Format)
 
 
 class CT_ProofErr(OxmlNSWml):
@@ -831,6 +985,11 @@ class CT_SectPr(OxmlNSWml):
 
 # TODO: end
 class CT_Cnf(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_Text(OxmlNSWml):
     pass
 
 
@@ -1203,6 +1362,106 @@ class E_Movie(CT_Rel, tag="movie"):
     pass
 
 
+class E_FldData(CT_Text, tag="fldData"):
+    pass
+
+
+class E_FFData(CT_FFData, tag="ffData"):
+    pass
+
+
+class E_Name(CT_FFName, tag="name"):
+    pass
+
+
+class E_Label(CT_DecimalNumber, tag="label"):
+    pass
+
+
+class E_TabIndex(CT_UnsignedDecimalNumber, tag="tabIndex"):
+    pass
+
+
+class E_Enabled(CT_OnOff, tag="enabled"):
+    pass
+
+
+class E_CalcOnExit(CT_OnOff, tag="calcOnExit"):
+    pass
+
+
+class E_EntryMacro(CT_MacroName, tag="entryMacro"):
+    pass
+
+
+class E_ExitMacro(CT_MacroName, tag="exitMacro"):
+    pass
+
+
+class E_HelpText(CT_FFHelpText, tag="helpText"):
+    pass
+
+
+class E_StatusText(CT_FFStatusText, tag="statusText"):
+    pass
+
+
+class E_FFCheckBox(CT_FFCheckBox, tag="checkBox"):
+    pass
+
+
+class E_FFDDList(CT_FFDDList, tag="ddList"):
+    pass
+
+
+class E_FFTextInput(CT_FFTextInput, tag="textInput"):
+    pass
+
+
+class E_Size(CT_HpsMeasure, tag="size"):
+    pass
+
+
+class E_SizeAuto(CT_OnOff, tag="sizeAuto"):
+    pass
+
+
+class E_DefaultOnOff(CT_OnOff, tag="default"):
+    pass
+
+
+class E_Checked(CT_OnOff, tag="checked"):
+    pass
+
+
+class E_Result(CT_DecimalNumber, tag="result"):
+    pass
+
+
+class E_DefaultDecimal(CT_DecimalNumber, tag="default"):
+    pass
+
+
+class E_ListEntry(CT_String, tag="listEntry"):
+    pass
+
+
+class E_Type(CT_FFTextType, tag="type"):
+    pass
+
+
+class E_DefaultString(CT_String, tag="default"):
+    pass
+
+
+class E_MaxLength(CT_DecimalNumber, tag="maxLength"):
+    pass
+
+
+class E_Format(CT_String, tag="format"):
+    pass
+
+
 EG_RangeMarkupElements = [
     E_BookmarkStart,
     E_BookmarkEnd,
@@ -1244,6 +1503,8 @@ EG_BlockLevelChunkElts = EG_ContentBlockContent
 EG_BlockLevelElts = [*EG_BlockLevelChunkElts, E_AltChunk]
 # TODO: end
 EG_ContentRunContent = [E_CustomXmlRun]
+# TODO: end
+EG_PContent = [*EG_ContentRunContent]
 
 type EG_RangeMarkupElements_T = E_BookmarkStart | E_BookmarkEnd | E_MoveFromRangeStart | E_MoveFromRangeEnd | E_MoveToRangeStart | E_MoveToRangeEnd | E_CommentRangeStart | E_CommentRangeEnd | E_CustomXmlInsRangeStart | E_CustomXmlInsRangeEnd | E_CustomXmlDelRangeStart | E_CustomXmlDelRangeEnd | E_CustomXmlMoveFromRangeStart | E_CustomXmlMoveFromRangeEnd | E_CustomXmlMoveToRangeStart | E_CustomXmlMoveToRangeEnd
 type EG_MathContent_T = E_OMathPara | E_OMath
@@ -1253,3 +1514,5 @@ type EG_BlockLevelChunkElts_T = EG_ContentBlockContent_T
 type EG_BlockLevelElts_T = EG_BlockLevelChunkElts_T | E_AltChunk
 # TODO: end
 type EG_ContentRunContent_T = E_CustomXmlRun
+# TODO: end
+type EG_PContent_T = EG_ContentRunContent_T
