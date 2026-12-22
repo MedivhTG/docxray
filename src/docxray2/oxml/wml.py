@@ -411,7 +411,7 @@ class CT_TcPrChange(CT_TrackChange):
         return self.one(E_TcPrInner)
 
 
-class CT_TrPrChange2(CT_TrackChange):
+class CT_TrPrChange(CT_TrackChange):
     @property
     def trPr(self) -> E_TrPrBase:
         return self.one(E_TrPrBase)
@@ -1943,6 +1943,111 @@ class CT_Tc(OxmlNSWml):
         return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
 
 
+class CT_Cnf(OxmlNSWml):
+    val = AttrOpt()
+    firstRow = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    lastRow = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    firstColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    lastColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    oddVBand = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    evenVBand = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    oddHBand = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    evenHBand = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    firstRowFirstColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    firstRowLastColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    lastRowFirstColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    lastRowLastColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+
+
+class CT_Headers(OxmlNSWml):
+    @property
+    def headers(self) -> list[E_Header]:
+        return self.many(E_Header)
+
+
+class CT_TrPrBase(OxmlNSWml):
+    @property
+    def cnfStyle(self) -> E_CnfStyle | None:
+        return self.one_or_none(E_CnfStyle)
+
+    @property
+    def divId(self) -> E_DivId | None:
+        return self.one_or_none(E_DivId)
+
+    @property
+    def gridBefore(self) -> E_GridBefore | None:
+        return self.one_or_none(E_GridBefore)
+
+    @property
+    def gridAfter(self) -> E_GridAfter | None:
+        return self.one_or_none(E_GridAfter)
+
+    @property
+    def wBefore(self) -> E_WBefore | None:
+        return self.one_or_none(E_WBefore)
+
+    @property
+    def wAfter(self) -> E_WAfter | None:
+        return self.one_or_none(E_WAfter)
+
+    @property
+    def cantSplit(self) -> E_CantSplit | None:
+        return self.one_or_none(E_CantSplit)
+
+    @property
+    def trHeight(self) -> E_TrHeight | None:
+        return self.one_or_none(E_TrHeight)
+
+    @property
+    def tblHeader(self) -> E_TblHeader | None:
+        return self.one_or_none(E_TblHeader)
+
+    @property
+    def tblCellSpacing(self) -> E_TblCellSpacing | None:
+        return self.one_or_none(E_TblCellSpacing)
+
+    @property
+    def jc(self) -> E_JcTable | None:
+        return self.one_or_none(E_JcTable)
+
+    @property
+    def hidden(self) -> E_Hidden | None:
+        return self.one_or_none(E_Hidden)
+
+
+class CT_TrPr(CT_TrPrBase):
+    @property
+    def ins(self) -> E_InsTrackChange | None:
+        return self.one_or_none(E_InsTrackChange)
+
+    @property
+    def del_elm(self) -> E_DelTrackChange | None:
+        return self.one_or_none(E_DelTrackChange)
+
+    @property
+    def trPrChange(self) -> E_TrPrChange | None:
+        return self.one_or_none(E_TrPrChange)
+
+
+class CT_Row(OxmlNSWml):
+    rsidRPr = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidDel = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidR = AttrOpt[bytes](serializer=xs_hex_binary)
+    rsidTr = AttrOpt[bytes](serializer=xs_hex_binary)
+
+    @property
+    def tblPrEx(self) -> E_TblPrEx | None:
+        return self.one_or_none(E_TblPrEx)
+
+    @property
+    def trPr(self) -> E_TrPr | None:
+        return self.one_or_none(E_TrPr)
+
+    @property
+    def cell_content(self) -> list[EG_ContentCellContent_T]:
+        return self.many(*EG_ContentCellContent)  # type: ignore[arg-type]
+
+
 # TODO: end
 class CT_Tbl(OxmlNSWml):
     pass
@@ -1954,17 +2059,7 @@ class CT_TblPrExBase(OxmlNSWml):
 
 
 # TODO: end
-class CT_TrPrBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
 class CT_TblPrBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_Cnf(OxmlNSWml):
     pass
 
 
@@ -1984,7 +2079,7 @@ class CT_FtnEdnRef(OxmlNSWml):
 
 
 # TODO: end
-class CT_Headers(OxmlNSWml):
+class CT_TblPrEx(OxmlNSWml):
     pass
 
 
@@ -3182,6 +3277,62 @@ class E_CellMerge(CT_TrackChange, tag="cellMerge"):
 
 
 class E_TcPr(CT_TcPr, tag="tcPr"):
+    pass
+
+
+class E_Header(CT_String, tag="header"):
+    pass
+
+
+class E_GridBefore(CT_DecimalNumber, tag="gridBefore"):
+    pass
+
+
+class E_GridAfter(CT_DecimalNumber, tag="gridAfter"):
+    pass
+
+
+class E_WBefore(CT_TblWidth, tag="wBefore"):
+    pass
+
+
+class E_WAfter(CT_TblWidth, tag="wAfter"):
+    pass
+
+
+class E_CantSplit(CT_OnOff, tag="cantSplit"):
+    pass
+
+
+class E_TrHeight(CT_Height, tag="trHeight"):
+    pass
+
+
+class E_TblHeader(CT_OnOff, tag="tblHeader"):
+    pass
+
+
+class E_TblCellSpacing(CT_TblWidth, tag="tblCellSpacing"):
+    pass
+
+
+class E_JcTable(CT_JcTable, tag="jc"):
+    pass
+
+
+class E_Hidden(CT_OnOff, tag="hidden"):
+    pass
+
+
+class E_TrPrChange(CT_TrPrChange, tag="trPrChange"):
+    pass
+
+
+class E_TblPrEx(CT_TblPrEx, tag="tblPrEx"):
+    pass
+
+
+class E_TrPr(CT_TrPr, tag="trPr"):
     pass
 
 
