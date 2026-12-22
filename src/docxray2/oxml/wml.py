@@ -1153,6 +1153,182 @@ class CT_Fonts(OxmlNSWml):
     cstheme = AttrOpt[E.SE_THEME]()
 
 
+class CT_RPr(OxmlNSWml):
+    # EG_RPrContent
+    @property
+    def rPrChange(self) -> E_RPrChange | None:
+        return self.one_or_none(E_RPrChange)
+
+    # EG_RPrBase
+    @property
+    def rStyle(self) -> E_RStyle | None:
+        return self.one_or_none(E_RStyle)
+
+    @property
+    def rFonts(self) -> E_RFonts | None:
+        return self.one_or_none(E_RFonts)
+
+    @property
+    def b(self) -> E_B | None:
+        return self.one_or_none(E_B)
+
+    @property
+    def bCs(self) -> E_BCs | None:
+        return self.one_or_none(E_BCs)
+
+    @property
+    def i(self) -> E_I | None:
+        return self.one_or_none(E_I)
+
+    @property
+    def iCs(self) -> E_ICs | None:
+        return self.one_or_none(E_ICs)
+
+    @property
+    def caps(self) -> E_Caps | None:
+        return self.one_or_none(E_Caps)
+
+    @property
+    def smallCaps(self) -> E_SmallCaps | None:
+        return self.one_or_none(E_SmallCaps)
+
+    @property
+    def strike(self) -> E_Strike | None:
+        return self.one_or_none(E_Strike)
+
+    @property
+    def dstrike(self) -> E_DStrike | None:
+        return self.one_or_none(E_DStrike)
+
+    @property
+    def outline(self) -> E_Outline | None:
+        return self.one_or_none(E_Outline)
+
+    @property
+    def shadow(self) -> E_Shadow | None:
+        return self.one_or_none(E_Shadow)
+
+    @property
+    def emboss(self) -> E_Emboss | None:
+        return self.one_or_none(E_Emboss)
+
+    @property
+    def imprint(self) -> E_Imprint | None:
+        return self.one_or_none(E_Imprint)
+
+    @property
+    def noProof(self) -> E_NoProof | None:
+        return self.one_or_none(E_NoProof)
+
+    @property
+    def snapToGrid(self) -> E_SnapToGrid | None:
+        return self.one_or_none(E_SnapToGrid)
+
+    @property
+    def vanish(self) -> E_Vanish | None:
+        return self.one_or_none(E_Vanish)
+
+    @property
+    def webHidden(self) -> E_WebHidden | None:
+        return self.one_or_none(E_WebHidden)
+
+    @property
+    def color(self) -> E_Color | None:
+        return self.one_or_none(E_Color)
+
+    @property
+    def spacing(self) -> E_SpacingTwips | None:
+        return self.one_or_none(E_SpacingTwips)
+
+    @property
+    def w(self) -> E_W | None:
+        return self.one_or_none(E_W)
+
+    @property
+    def kern(self) -> E_Kern | None:
+        return self.one_or_none(E_Kern)
+
+    @property
+    def position(self) -> E_Position | None:
+        return self.one_or_none(E_Position)
+
+    @property
+    def sz(self) -> E_Sz | None:
+        return self.one_or_none(E_Sz)
+
+    @property
+    def szCs(self) -> E_SzCs | None:
+        return self.one_or_none(E_SzCs)
+
+    @property
+    def highlight(self) -> E_Highlight | None:
+        return self.one_or_none(E_Highlight)
+
+    @property
+    def u(self) -> E_U | None:
+        return self.one_or_none(E_U)
+
+    @property
+    def effect(self) -> E_Effect | None:
+        return self.one_or_none(E_Effect)
+
+    @property
+    def bdr(self) -> E_Bdr | None:
+        return self.one_or_none(E_Bdr)
+
+    @property
+    def shd(self) -> E_Shd | None:
+        return self.one_or_none(E_Shd)
+
+    @property
+    def fitText(self) -> E_FitText | None:
+        return self.one_or_none(E_FitText)
+
+    @property
+    def vertAlign(self) -> E_VertAlign | None:
+        return self.one_or_none(E_VertAlign)
+
+    @property
+    def rtl(self) -> E_Rtl | None:
+        return self.one_or_none(E_Rtl)
+
+    @property
+    def cs(self) -> E_Cs | None:
+        return self.one_or_none(E_Cs)
+
+    @property
+    def em(self) -> E_Em | None:
+        return self.one_or_none(E_Em)
+
+    @property
+    def lang(self) -> E_Lang | None:
+        return self.one_or_none(E_Lang)
+
+    @property
+    def eastAsianLayout(self) -> E_EastAsianLayout | None:
+        return self.one_or_none(E_EastAsianLayout)
+
+    @property
+    def specVanish(self) -> E_SpecVanish | None:
+        return self.one_or_none(E_SpecVanish)
+
+    @property
+    def oMath(self) -> E_OMathOnOff | None:
+        return self.one_or_none(E_OMathOnOff)
+
+
+class CT_MathCtrlIns(CT_TrackChange):
+    @property
+    def math_control_insert(self) -> E_DelRPrChange | E_RPr | None:
+        return self.one_of_or_none(E_DelRPrChange, E_RPr)  # type: ignore[return-value]
+
+
+class CT_MathCtrlDel(CT_TrackChange):
+    @property
+    def math_control_delete(self) -> E_RPr | None:
+        return self.one_or_none(E_RPr)
+
+
 # TODO: end
 class CT_CustomXmlBlock(OxmlNSWml):
     pass
@@ -1235,11 +1411,6 @@ class CT_FtnProps(OxmlNSWml):
 
 # TODO: end
 class CT_EdnProps(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_RPr(OxmlNSWml):
     pass
 
 
@@ -1951,6 +2122,162 @@ class E_PTab(CT_PTab, tag="ptab"):
 
 
 class E_LastRenderedPageBreak(CT_Empty, tag="lastRenderedPageBreak"):
+    pass
+
+
+class E_RPrChange(CT_RPrChange, tag="rPrChange"):
+    pass
+
+
+class E_RStyle(CT_String, tag="rStyle"):
+    pass
+
+
+class E_RFonts(CT_Fonts, tag="rFonts"):
+    pass
+
+
+class E_B(CT_OnOff, tag="b"):
+    pass
+
+
+class E_BCs(CT_OnOff, tag="bCs"):
+    pass
+
+
+class E_I(CT_OnOff, tag="i"):
+    pass
+
+
+class E_ICs(CT_OnOff, tag="iCs"):
+    pass
+
+
+class E_Caps(CT_OnOff, tag="caps"):
+    pass
+
+
+class E_SmallCaps(CT_OnOff, tag="smallCaps"):
+    pass
+
+
+class E_Strike(CT_OnOff, tag="strike"):
+    pass
+
+
+class E_DStrike(CT_OnOff, tag="dstrike"):
+    pass
+
+
+class E_Outline(CT_OnOff, tag="outline"):
+    pass
+
+
+class E_Shadow(CT_OnOff, tag="shadow"):
+    pass
+
+
+class E_Emboss(CT_OnOff, tag="emboss"):
+    pass
+
+
+class E_Imprint(CT_OnOff, tag="imprint"):
+    pass
+
+
+class E_NoProof(CT_OnOff, tag="noProof"):
+    pass
+
+
+class E_Vanish(CT_OnOff, tag="vanish"):
+    pass
+
+
+class E_WebHidden(CT_OnOff, tag="webHidden"):
+    pass
+
+
+class E_Color(CT_Color, tag="color"):
+    pass
+
+
+class E_SpacingTwips(CT_SignedTwipsMeasure, tag="spacing"):
+    pass
+
+
+class E_W(CT_TextScale, tag="w"):
+    pass
+
+
+class E_Kern(CT_HpsMeasure, tag="kern"):
+    pass
+
+
+class E_Position(CT_SignedHpsMeasure, tag="position"):
+    pass
+
+
+class E_Sz(CT_HpsMeasure, tag="sz"):
+    pass
+
+
+class E_SzCs(CT_HpsMeasure, tag="szCs"):
+    pass
+
+
+class E_Highlight(CT_Highlight, tag="highlight"):
+    pass
+
+
+class E_U(CT_Underline, tag="u"):
+    pass
+
+
+class E_Effect(CT_TextEffect, tag="effect"):
+    pass
+
+
+class E_Bdr(CT_Border, tag="bdr"):
+    pass
+
+
+class E_FitText(CT_FitText, tag="fitText"):
+    pass
+
+
+class E_VertAlign(CT_VerticalAlignRun, tag="vertAlign"):
+    pass
+
+
+class E_Rtl(CT_OnOff, tag="rtl"):
+    pass
+
+
+class E_Cs(CT_OnOff, tag="cs"):
+    pass
+
+
+class E_Em(CT_Em, tag="em"):
+    pass
+
+
+class E_Lang(CT_Language, tag="lang"):
+    pass
+
+
+class E_EastAsianLayout(CT_EastAsianLayout, tag="eastAsianLayout"):
+    pass
+
+
+class E_SpecVanish(CT_OnOff, tag="specVanish"):
+    pass
+
+
+class E_OMathOnOff(CT_OnOff, tag="oMath"):
+    pass
+
+
+class E_DelRPrChange(CT_RPrChange, tag="del"):
     pass
 
 
