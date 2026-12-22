@@ -389,6 +389,9 @@ class BaseOxmlElement(etree.ElementBase):
                 current_schema = element_schema
                 break
         for type_schema in schemas.types:
+            if type_schema.name == tuple_name:
+                current_schema = type_schema
+                break
             for child_schema in type_schema.children:
                 if child_schema.name == tuple_name:
                     current_schema = child_schema

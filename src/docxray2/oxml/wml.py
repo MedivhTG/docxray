@@ -1458,6 +1458,108 @@ class CT_SdtDate(OxmlNSWml):
         return self.one_or_none(E_Calendar)
 
 
+class CT_SdtComboBox(OxmlNSWml):
+    lastValue = AttrOpt(default="")
+
+    @property
+    def listItems(self) -> list[E_Listitem]:
+        return self.many(E_Listitem)
+
+
+class CT_SdtDocPart(OxmlNSWml):
+    @property
+    def docPartGallery(self) -> E_DocPartGallery | None:
+        return self.one_or_none(E_DocPartGallery)
+
+    @property
+    def docPartCategory(self) -> E_DocPartCategory | None:
+        return self.one_or_none(E_DocPartCategory)
+
+    @property
+    def docPartUnique(self) -> E_DocPartUnique | None:
+        return self.one_or_none(E_DocPartUnique)
+
+
+class CT_SdtDropDownList(OxmlNSWml):
+    lastValue = AttrOpt(default="")
+
+    @property
+    def listItems(self) -> list[E_Listitem]:
+        return self.many(E_Listitem)
+
+
+class CT_Placeholder(OxmlNSWml):
+    @property
+    def docPart(self) -> E_DocPart:
+        return self.one(E_DocPart)
+
+
+class CT_SdtText(OxmlNSWml):
+    multiLine = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+
+
+class CT_DataBinding(OxmlNSWml):
+    prefixMappings = AttrOpt()
+    xpath_attr = AttrReq("xpath")
+    storeItemID = AttrReq()
+
+
+class CT_SdtPr(OxmlNSWml):
+    @property
+    def rPr(self) -> E_RPr | None:
+        return self.one_or_none(E_RPr)
+
+    @property
+    def alias(self) -> E_Alias | None:
+        return self.one_or_none(E_Alias)
+
+    @property
+    def tag_attr(self) -> E_Tag | None:
+        return self.one_or_none(E_Tag)
+
+    @property
+    def id(self) -> E_Id | None:
+        return self.one_or_none(E_Id)
+
+    @property
+    def lock(self) -> E_Lock | None:
+        return self.one_or_none(E_Lock)
+
+    @property
+    def placeholder(self) -> E_Placeholder | None:
+        return self.one_or_none(E_Placeholder)
+
+    @property
+    def temporary(self) -> E_Temporary | None:
+        return self.one_or_none(E_Temporary)
+
+    @property
+    def showingPlcHdr(self) -> E_ShowingPlcHdr | None:
+        return self.one_or_none(E_ShowingPlcHdr)
+
+    @property
+    def dataBinding(self) -> E_DataBinding | None:
+        return self.one_or_none(E_DataBinding)
+
+    @property
+    def label(self) -> E_Label | None:
+        return self.one_or_none(E_Label)
+
+    @property
+    def tabIndex(self) -> E_TabIndex | None:
+        return self.one_or_none(E_TabIndex)
+
+    @property
+    def kind(self) -> SdtPrKind_T | None:
+        return self.one_of_or_none(*SdtPrKind)  # type: ignore[return-value]
+
+
+class CT_SdtEndPr(OxmlNSWml):
+    @property
+    def rPrs(self) -> list[E_RPr]:
+        return self.many(E_RPr)
+
+
 # TODO: end
 class CT_CustomXmlBlock(OxmlNSWml):
     pass
@@ -2461,6 +2563,106 @@ class E_Calendar(CT_CalendarType, tag="calendar"):
     pass
 
 
+class E_Listitem(CT_SdtListItem, tag="listItem"):
+    pass
+
+
+class E_DocPartGallery(CT_String, tag="docPartGallery"):
+    pass
+
+
+class E_DocPartCategory(CT_String, tag="docPartCategory"):
+    pass
+
+
+class E_DocPartUnique(CT_OnOff, tag="docPartUnique"):
+    pass
+
+
+class E_DocPart(CT_String, tag="docPart"):
+    pass
+
+
+class E_Alias(CT_String, tag="alias"):
+    pass
+
+
+class E_Tag(CT_String, tag="tag"):
+    pass
+
+
+class E_Id(CT_DecimalNumber, tag="id"):
+    pass
+
+
+class E_Lock(CT_Lock, tag="lock"):
+    pass
+
+
+class E_Placeholder(CT_Placeholder, tag="placeholder"):
+    pass
+
+
+class E_Temporary(CT_OnOff, tag="temporary"):
+    pass
+
+
+class E_ShowingPlcHdr(CT_OnOff, tag="showingPlcHdr"):
+    pass
+
+
+class E_DataBinding(CT_DataBinding, tag="dataBinding"):
+    pass
+
+
+class E_Equation(CT_Empty, tag="equation"):
+    pass
+
+
+class E_ComboBox(CT_SdtComboBox, tag="comboBox"):
+    pass
+
+
+class E_Date(CT_SdtDate, tag="date"):
+    pass
+
+
+class E_DocPartObj(CT_SdtDocPart, tag="docPartObj"):
+    pass
+
+
+class E_DocPartList(CT_SdtDocPart, tag="docPartList"):
+    pass
+
+
+class E_DropDownList(CT_SdtDropDownList, tag="dropDownList"):
+    pass
+
+
+class E_Picture(CT_Empty, tag="picture"):
+    pass
+
+
+class E_RichText(CT_Empty, tag="richText"):
+    pass
+
+
+class E_Text(CT_SdtText, tag="text"):
+    pass
+
+
+class E_Citation(CT_Empty, tag="citation"):
+    pass
+
+
+class E_Group(CT_Empty, tag="group"):
+    pass
+
+
+class E_Bibliography(CT_Empty, tag="bibliography"):
+    pass
+
+
 EG_RangeMarkupElements = [
     E_BookmarkStart,
     E_BookmarkEnd,
@@ -2546,6 +2748,20 @@ EG_ParaRPrTrackChanges = [
     E_MoveToTrackChange,
 ]
 
+SdtPrKind = [
+    E_Equation,
+    E_ComboBox,
+    E_Date,
+    E_DocPartObj,
+    E_DocPartList,
+    E_DropDownList,
+    E_Picture,
+    E_RichText,
+    E_Text,
+    E_Citation,
+    E_Group,
+    E_Bibliography,
+]
 
 type EG_RangeMarkupElements_T = E_BookmarkStart | E_BookmarkEnd | E_MoveFromRangeStart | E_MoveFromRangeEnd | E_MoveToRangeStart | E_MoveToRangeEnd | E_CommentRangeStart | E_CommentRangeEnd | E_CustomXmlInsRangeStart | E_CustomXmlInsRangeEnd | E_CustomXmlDelRangeStart | E_CustomXmlDelRangeEnd | E_CustomXmlMoveFromRangeStart | E_CustomXmlMoveFromRangeEnd | E_CustomXmlMoveToRangeStart | E_CustomXmlMoveToRangeEnd
 type EG_MathContent_T = E_OMathPara | E_OMath
@@ -2559,3 +2775,19 @@ type EG_ContentRunContent_T = E_CustomXmlRun
 type EG_PContent_T = EG_ContentRunContent_T
 type EG_RunInnerContent_T = E_Br | E_T | E_ContentPart | E_DelText | E_InstrText | E_DelInstrText | E_NoBreakHyphen | E_SoftHyphen | E_DayShort | E_MonthShort | E_YearShort | E_DayLong | E_MonthLong | E_YearLong | E_AnnotationRef | E_FootnoteRef | E_EndnoteRef | E_Separator | E_ContinuationSeparator | E_Sym | E_PgNum | E_Cr | E_Tab | E_Object | E_Pict | E_FldChar | E_Ruby | E_FootnoteReference | E_EndnoteReference | E_CommentReference | E_Drawing | E_PTab | E_LastRenderedPageBreak
 type EG_ParaRPrTrackChanges_T = E_InsTrackChange | E_DelTrackChange | E_MoveFromTrackChange | E_MoveToTrackChange
+
+
+type SdtPrKind_T = (
+    E_Equation
+    | E_ComboBox
+    | E_Date
+    | E_DocPartObj
+    | E_DocPartList
+    | E_DropDownList
+    | E_Picture
+    | E_RichText
+    | E_Text
+    | E_Citation
+    | E_Group
+    | E_Bibliography
+)
