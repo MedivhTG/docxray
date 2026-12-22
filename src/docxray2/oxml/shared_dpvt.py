@@ -97,7 +97,7 @@ class CT_Array(OxmlNSDocumentPropertiesVariantTypes):
 class CT_Variant(OxmlNSDocumentPropertiesVariantTypes):
     @property
     def variant(self) -> Variant:
-        return self.one_of_elements(
+        return self.one_of(
             E_Variant,
             E_Vector,
             E_Array,

@@ -69,7 +69,7 @@ class CT_Property(OxmlNSDocumentPropertiesCustom):
 
     @property
     def value(self) -> PropertyValue:
-        return self.one_of_elements(
+        return self.one_of(
             E_Vector,
             E_Array,
             E_Blob,

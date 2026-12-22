@@ -111,7 +111,7 @@ class BaseOxmlElement(etree.ElementBase):
     ) -> ELM_T | None:
         return next(self.iterchildren(element.qname(), reversed=get_last), None)  # type: ignore[return-value]
 
-    def one_of_elements(
+    def one_of(
         self,
         *elements: type[ELM_T],
         get_last: bool = False,
@@ -120,6 +120,18 @@ class BaseOxmlElement(etree.ElementBase):
             self.iterchildren(
                 *[ch.qname() for ch in elements], reversed=get_last
             )
+        )  # type: ignore[return-value]
+
+    def one_of_or_none(
+        self,
+        *elements: type[ELM_T],
+        get_last: bool = False,
+    ) -> ELM_T | None:
+        return next(
+            self.iterchildren(
+                *[ch.qname() for ch in elements], reversed=get_last
+            ),
+            None,
         )  # type: ignore[return-value]
 
     def to_string(self) -> bytes:
@@ -478,7 +490,7 @@ class AttrOpt[T = str](Attr):
     def __init__(
         self,
         attr_name: str | None = None,
-        serializer: Callable[[Any], str] = xs_any,
+        serializer: Callable[[Any], str | None] = xs_any,
         default: str | None = None,
     ) -> None:
         super().__init__(attr_name)
@@ -500,6 +512,8 @@ class AttrOpt[T = str](Attr):
             return
         try:
             lexical = self.serializer(py_value)
+            if lexical is None:
+                return
             if self.schema:
                 self.schema.type.validate(lexical)
         except ValueError as e:

@@ -14,7 +14,9 @@ class UnionSerializer:
             raise ValueError("Must be passed min 1 serializer")
         self.serializers = serializers
 
-    def __call__(self, value: Any) -> str:
+    def __call__(self, value: Any) -> Any:
+        if value is None:
+            return None
         exc = None
         for ser in self.serializers:
             try:

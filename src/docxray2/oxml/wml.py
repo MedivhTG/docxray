@@ -9,6 +9,7 @@ from docxray2.resources.schemas.schemas import WML_SCHEMAS
 from docxray2.serializers import (
     UnionSerializer,
     xs_base64_binary,
+    xs_boolean,
     xs_datetime,
     xs_hex_binary,
 )
@@ -37,6 +38,7 @@ class OxmlNSWml(Oxml, ns="w", nsmap=NSMAP, schemas=WML_SCHEMAS):
 # -------------------- CACHED --------------------
 
 ST_HexColor_SER = UnionSerializer(E.SE_HEX_COLOR_AUTO, xs_hex_binary)
+ST_OnOff = UnionSerializer(E.SE_ON_OFF_1, xs_boolean)
 
 # -------------------- COMPLEX TYPES --------------------
 
@@ -46,7 +48,7 @@ class CT_Empty(OxmlNSWml):
 
 
 class CT_OnOff(OxmlNSWml):
-    val = AttrOpt[bool | E.SE_ON_OFF_1]()
+    val = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
 
 
 class CT_LongHexNumber(OxmlNSWml):
@@ -153,8 +155,8 @@ class CT_Border(OxmlNSWml):
     themeShade = AttrOpt[bytes](serializer=xs_hex_binary)
     sz = AttrOpt[int]()
     space = AttrOpt[int]()
-    shadow = AttrOpt[bool | E.SE_ON_OFF_1]()
-    frame = AttrOpt[bool | E.SE_ON_OFF_1]()
+    shadow = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    frame = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
 
 
 class CT_Shd(OxmlNSWml):
@@ -190,10 +192,10 @@ class CT_Language(OxmlNSWml):
 
 class CT_EastAsianLayout(OxmlNSWml):
     id = AttrOpt[int]()
-    combine = AttrOpt[bool | E.SE_ON_OFF_1]()
+    combine = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
     combineBrackets = AttrOpt[E.SE_COMBINE_BRACKETS]()
-    vert = AttrOpt[bool | E.SE_ON_OFF_1]()
-    vertCompress = AttrOpt[bool | E.SE_ON_OFF_1]()
+    vert = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    vertCompress = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
 
 
 class CT_FramePr(OxmlNSWml):
@@ -211,7 +213,7 @@ class CT_FramePr(OxmlNSWml):
     y = AttrOpt[int | str]()
     yAlign = AttrOpt[E.SE_Y_ALIGN]()
     hRule = AttrOpt[E.SE_HEIGHT_RULE]()
-    anchorLock = AttrOpt[bool | E.SE_ON_OFF_1]()
+    anchorLock = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
 
 
 class CT_TabStop(OxmlNSWml):
@@ -223,10 +225,14 @@ class CT_TabStop(OxmlNSWml):
 class CT_Spacing(OxmlNSWml):
     before = AttrOpt[int | str](default="0")
     beforeLines = AttrOpt[int](default="0")
-    beforeAutospacing = AttrOpt[bool | E.SE_ON_OFF_1](default="off")
+    beforeAutospacing = AttrOpt[bool | E.SE_ON_OFF_1](
+        serializer=ST_OnOff, default="off"
+    )
     after = AttrOpt[int | str](default="0")
     afterLines = AttrOpt[int](default="0")
-    afterAutospacing = AttrOpt[bool | E.SE_ON_OFF_1](default="off")
+    afterAutospacing = AttrOpt[bool | E.SE_ON_OFF_1](
+        serializer=ST_OnOff, default="off"
+    )
     lines = AttrOpt[int | str](default="0")
     lineRule = AttrOpt[E.SE_LINE_SPACING_RULE](default="auto")
 
@@ -267,8 +273,8 @@ class CT_WritingStyle(OxmlNSWml):
     lang = AttrReq()
     vendorID = AttrReq()
     dllVersion = AttrReq()
-    nlCheck = AttrOpt[bool | E.SE_ON_OFF_1](default="off")
-    checkStyle = AttrReq[bool | E.SE_ON_OFF_1]()
+    nlCheck = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff, default="off")
+    checkStyle = AttrReq[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
     appName = AttrReq()
 
 
@@ -283,8 +289,8 @@ class CT_DocType(OxmlNSWml):
 
 class CT_DocProtect(OxmlNSWml):
     edit = AttrOpt[E.SE_DOC_PROTECT]()
-    formatting = AttrOpt[bool | E.SE_ON_OFF_1]()
-    enforcement = AttrOpt[bool | E.SE_ON_OFF_1]()
+    formatting = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    enforcement = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
     # AG_Password
     algorithmName = AttrOpt()
     hashValue = AttrOpt[bytes](serializer=xs_base64_binary)
@@ -322,11 +328,11 @@ class CT_MailMergeOdsoFMDFieldType(OxmlNSWml):
 
 
 class CT_TrackChangesView(OxmlNSWml):
-    markup = AttrOpt[bool | E.SE_ON_OFF_1]()
-    comments = AttrOpt[bool | E.SE_ON_OFF_1]()
-    insDel = AttrOpt[bool | E.SE_ON_OFF_1]()
-    formatting = AttrOpt[bool | E.SE_ON_OFF_1]()
-    inkAnnotations = AttrOpt[bool | E.SE_ON_OFF_1]()
+    markup = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    comments = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    insDel = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    formatting = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    inkAnnotations = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
 
 
 class CT_Kinsoku(OxmlNSWml):
@@ -392,55 +398,55 @@ class CT_TrackChangeNumbering(CT_TrackChange):
 
 class CT_TblPrExChange(CT_TrackChange):
     @property
-    def tbl_pr_ex(self) -> E_TblPrExChange:
+    def tblPrEx(self) -> E_TblPrExChange:
         return self.one(E_TblPrExChange)
 
 
 class CT_TcPrChange(CT_TrackChange):
     @property
-    def tc_pr(self) -> E_TcPrChange:
+    def tcPr(self) -> E_TcPrChange:
         return self.one(E_TcPrChange)
 
 
 class CT_TrPrChange2(CT_TrackChange):
     @property
-    def tr_pr(self) -> E_TrPrChange:
+    def trPr(self) -> E_TrPrChange:
         return self.one(E_TrPrChange)
 
 
 class CT_TblGridChange(CT_Markup):
     @property
-    def tbl_grid(self) -> E_TblGridChange:
+    def tblGrid(self) -> E_TblGridChange:
         return self.one(E_TblGridChange)
 
 
 class CT_TblPrChange(CT_TrackChange):
     @property
-    def tbl_pr(self) -> E_TBlPrChange:
+    def tblPr(self) -> E_TBlPrChange:
         return self.one(E_TBlPrChange)
 
 
 class CT_SectPrChange(CT_TrackChange):
     @property
-    def sect_pr(self) -> E_SectPrChange:
+    def sectPr(self) -> E_SectPrChange:
         return self.one(E_SectPrChange)
 
 
 class CT_PPrChange(CT_TrackChange):
     @property
-    def p_pr(self) -> E_PPrChange:
-        return self.one(E_PPrChange)
+    def pPr(self) -> E_PPrChangeBase:
+        return self.one(E_PPrChangeBase)
 
 
 class CT_RPrChange(CT_TrackChange):
     @property
-    def r_pr(self) -> E_RPrChange:
+    def rPr(self) -> E_RPrChange:
         return self.one(E_RPrChange)
 
 
 class CT_ParaRPrChange(CT_TrackChange):
     @property
-    def r_pr(self) -> E_ParaRPrChange:
+    def rPr(self) -> E_ParaRPrChange:
         return self.one(E_ParaRPrChange)
 
 
@@ -458,11 +464,11 @@ class CT_NumPr(OxmlNSWml):
         return self.one_or_none(E_Ilvl)
 
     @property
-    def num_id(self) -> E_NumId | None:
+    def numId(self) -> E_NumId | None:
         return self.one_or_none(E_NumId)
 
     @property
-    def numbering_change(self) -> E_NumberingChange | None:
+    def numberingChange(self) -> E_NumberingChange | None:
         return self.one_or_none(E_NumberingChange)
 
     @property
@@ -504,6 +510,227 @@ class CT_Tabs(OxmlNSWml):
 
 class CT_TextboxTightWrap(OxmlNSWml):
     val = AttrReq[E.SE_TEXTBOX_TIGHT_WRAP]()
+
+
+# TODO: end
+class CT_PPrBase(OxmlNSWml):
+    @property
+    def pStyle(self) -> E_PStyle | None:
+        return self.one_or_none(E_PStyle)
+
+    @property
+    def keepNext(self) -> E_KeepNext | None:
+        return self.one_or_none(E_KeepNext)
+
+    @property
+    def keepLines(self) -> E_KeepLines | None:
+        return self.one_or_none(E_KeepLines)
+
+    @property
+    def pageBreakBefore(self) -> E_PageBreakBefore | None:
+        return self.one_or_none(E_PageBreakBefore)
+
+    @property
+    def framePr(self) -> E_FramePr | None:
+        return self.one_or_none(E_FramePr)
+
+    @property
+    def widowControl(self) -> E_WidowControl | None:
+        return self.one_or_none(E_WidowControl)
+
+    @property
+    def numPr(self) -> E_NumPr | None:
+        return self.one_or_none(E_NumPr)
+
+    @property
+    def suppressLineNumbers(self) -> E_SuppressLineNumbers | None:
+        return self.one_or_none(E_SuppressLineNumbers)
+
+    @property
+    def pBdr(self) -> E_PBdr | None:
+        return self.one_or_none(E_PBdr)
+
+    @property
+    def shd(self) -> E_Shd | None:
+        return self.one_or_none(E_Shd)
+
+    @property
+    def tabs(self) -> E_Tabs | None:
+        return self.one_or_none(E_Tabs)
+
+    @property
+    def suppressAutoHyphens(self) -> E_SuppressAutoHyphens | None:
+        return self.one_or_none(E_SuppressAutoHyphens)
+
+    @property
+    def kinsoku(self) -> E_Kinsoku | None:
+        return self.one_or_none(E_Kinsoku)
+
+    @property
+    def wordWrap(self) -> E_WordWrap | None:
+        return self.one_or_none(E_WordWrap)
+
+    @property
+    def overflowPunct(self) -> E_OverflowPunct | None:
+        return self.one_or_none(E_OverflowPunct)
+
+    @property
+    def topLinePunct(self) -> E_TopLinePunct | None:
+        return self.one_or_none(E_TopLinePunct)
+
+    @property
+    def autoSpaceDE(self) -> E_AutoSpaceDE | None:
+        return self.one_or_none(E_AutoSpaceDE)
+
+    @property
+    def autoSpaceDN(self) -> E_AutoSpaceDN | None:
+        return self.one_or_none(E_AutoSpaceDN)
+
+    @property
+    def bidi(self) -> E_Bidi | None:
+        return self.one_or_none(E_Bidi)
+
+    @property
+    def adjustRightInd(self) -> E_AdjustRightInd | None:
+        return self.one_or_none(E_AdjustRightInd)
+
+    @property
+    def snapToGrid(self) -> E_SnapToGrid | None:
+        return self.one_or_none(E_SnapToGrid)
+
+    @property
+    def spacing(self) -> E_Spacing | None:
+        return self.one_or_none(E_Spacing)
+
+    @property
+    def ind(self) -> E_Ind | None:
+        return self.one_or_none(E_Ind)
+
+    @property
+    def contextualSpacing(self) -> E_ContextualSpacing | None:
+        return self.one_or_none(E_ContextualSpacing)
+
+    @property
+    def mirrorIndents(self) -> E_MirrorIndents | None:
+        return self.one_or_none(E_MirrorIndents)
+
+    @property
+    def suppressOverlap(self) -> E_SuppressOverlap | None:
+        return self.one_or_none(E_SuppressOverlap)
+
+    @property
+    def jc(self) -> E_Jc | None:
+        return self.one_or_none(E_Jc)
+
+    @property
+    def textDirection(self) -> E_TextDirection | None:
+        return self.one_or_none(E_TextDirection)
+
+    @property
+    def textAlignment(self) -> E_TextAlignment | None:
+        return self.one_or_none(E_TextAlignment)
+
+    @property
+    def textboxTightWrap(self) -> E_TextboxTightWrap | None:
+        return self.one_or_none(E_TextboxTightWrap)
+
+    @property
+    def outlineLvl(self) -> E_OutlineLvl | None:
+        return self.one_or_none(E_OutlineLvl)
+
+    @property
+    def divId(self) -> E_DivId | None:
+        return self.one_or_none(E_DivId)
+
+    @property
+    def cnfStyle(self) -> E_CnfStyle | None:
+        return self.one_or_none(E_CnfStyle)
+
+
+class CT_PPr(CT_PPrBase):
+    @property
+    def rPr(self) -> E_ParaRPr | None:
+        return self.one_or_none(E_ParaRPr)
+
+    @property
+    def sectPr(self) -> E_SectPr | None:
+        return self.one_or_none(E_SectPr)
+
+    @property
+    def pPrChange(self) -> E_PPrChange | None:
+        return self.one_or_none(E_PPrChange)
+
+
+class CT_PPrGeneral(CT_PPrBase):
+    @property
+    def pPrChange(self) -> E_PPrChange | None:
+        return self.one_or_none(E_PPrChange)
+
+
+class CT_Control(OxmlNSWml):
+    name = AttrOpt()
+    shapeid = AttrOpt()
+    id = AttrOpt("r:id")
+
+
+# TODO: add VML, OfficeDrawing as selected elements
+class CT_Background(OxmlNSWml):
+    color = AttrOpt[E.SE_HEX_COLOR_AUTO | bytes](
+        serializer=ST_HexColor_SER, default="auto"
+    )
+    themeColor = AttrOpt[E.SE_THEME_COLOR]()
+    themeTint = AttrOpt[bytes](serializer=xs_hex_binary)
+    themeShade = AttrOpt[bytes](serializer=xs_hex_binary)
+
+    @property
+    def drawing(self) -> E_Drawing | None:
+        return self.one_or_none(E_Drawing)
+
+
+class CT_Rel(OxmlNSWml):
+    id = AttrReq("r:id")
+
+
+# TODO: add VML, OfficeDrawing as selected elements
+class CT_Object(OxmlNSWml):
+    @property
+    def drawing(self) -> E_Drawing | None:
+        return self.one_or_none(E_Drawing)
+
+    @property
+    def obj(self) -> E_Control | E_ObjectLink | E_ObjectEmbed | E_Movie | None:
+        return self.one_of_or_none(  # type: ignore[return-value]
+            E_Control, E_ObjectLink, E_ObjectEmbed, E_Movie
+        )
+
+
+# TODO: add VML, OfficeDrawing as selected elements
+class CT_Picture(OxmlNSWml):
+    @property
+    def movie(self) -> E_Movie | None:
+        return self.one_or_none(E_Movie)
+
+    @property
+    def control(self) -> E_Control | None:
+        return self.one_or_none(E_Control)
+
+
+class CT_ObjectEmbed(OxmlNSWml):
+    drawAspect = AttrOpt[E.SE_OBJECT_DRAW_ASPECT]()
+    id = AttrReq("r:id")
+    progId = AttrOpt()
+    shapeId = AttrOpt()
+    fieldCodes = AttrOpt()
+
+
+class CT_ObjectLink(CT_ObjectEmbed):
+    updateMode = AttrReq[E.SE_OBJECT_UPDATE_MODE]()
+    lockedField = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+
+
+# TODO: end
+class CT_Drawing(OxmlNSWml):
+    pass
 
 
 class CT_ProofErr(OxmlNSWml):
@@ -578,11 +805,6 @@ class CT_SectPrBase(OxmlNSWml):
 
 
 # TODO: end
-class CT_PPrBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
 class CT_RPrOriginal(OxmlNSWml):
     pass
 
@@ -594,6 +816,21 @@ class CT_ParaRPrOriginal(OxmlNSWml):
 
 # TODO: end
 class CT_CustomXmlRun(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_ParaRPr(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_SectPr(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_Cnf(OxmlNSWml):
     pass
 
 
@@ -742,7 +979,7 @@ class E_SectPrChange(CT_SectPrBase, tag="sectPr"):
     pass
 
 
-class E_PPrChange(CT_PPrBase, tag="pPr"):
+class E_PPrChangeBase(CT_PPrBase, tag="pPr"):
     pass
 
 
@@ -799,6 +1036,170 @@ class E_Bar(CT_Border, tag="bar"):
 
 
 class E_Tab(CT_TabStop, tag="tab"):
+    pass
+
+
+class E_ParaRPr(CT_ParaRPr, tag="rPr"):
+    pass
+
+
+class E_SectPr(CT_SectPr, tag="sectPr"):
+    pass
+
+
+class E_PPrChange(CT_PPrChange, tag="pPrChange"):
+    pass
+
+
+class E_PStyle(CT_String, tag="pStyle"):
+    pass
+
+
+class E_KeepNext(CT_OnOff, tag="keepNext"):
+    pass
+
+
+class E_KeepLines(CT_OnOff, tag="keepLines"):
+    pass
+
+
+class E_PageBreakBefore(CT_OnOff, tag="pageBreakBefore"):
+    pass
+
+
+class E_FramePr(CT_FramePr, tag="framePr"):
+    pass
+
+
+class E_WidowControl(CT_OnOff, tag="widowControl"):
+    pass
+
+
+class E_NumPr(CT_NumPr, tag="numPr"):
+    pass
+
+
+class E_SuppressLineNumbers(CT_OnOff, tag="suppressLineNumbers"):
+    pass
+
+
+class E_PBdr(CT_PBdr, tag="pBdr"):
+    pass
+
+
+class E_Shd(CT_Shd, tag="shd"):
+    pass
+
+
+class E_Tabs(CT_Tabs, tag="tabs"):
+    pass
+
+
+class E_SuppressAutoHyphens(CT_OnOff, tag="suppressAutoHyphens"):
+    pass
+
+
+class E_Kinsoku(CT_OnOff, tag="kinsoku"):
+    pass
+
+
+class E_WordWrap(CT_OnOff, tag="wordWrap"):
+    pass
+
+
+class E_OverflowPunct(CT_OnOff, tag="overflowPunct"):
+    pass
+
+
+class E_TopLinePunct(CT_OnOff, tag="topLinePunct"):
+    pass
+
+
+class E_AutoSpaceDE(CT_OnOff, tag="autoSpaceDE"):
+    pass
+
+
+class E_AutoSpaceDN(CT_OnOff, tag="autoSpaceDN"):
+    pass
+
+
+class E_Bidi(CT_OnOff, tag="bidi"):
+    pass
+
+
+class E_AdjustRightInd(CT_OnOff, tag="adjustRightInd"):
+    pass
+
+
+class E_SnapToGrid(CT_OnOff, tag="snapToGrid"):
+    pass
+
+
+class E_Spacing(CT_Spacing, tag="spacing"):
+    pass
+
+
+class E_Ind(CT_Ind, tag="ind"):
+    pass
+
+
+class E_ContextualSpacing(CT_OnOff, tag="contextualSpacing"):
+    pass
+
+
+class E_MirrorIndents(CT_OnOff, tag="mirrorIndents"):
+    pass
+
+
+class E_SuppressOverlap(CT_OnOff, tag="suppressOverlap"):
+    pass
+
+
+class E_Jc(CT_Jc, tag="jc"):
+    pass
+
+
+class E_TextDirection(CT_TextDirection, tag="textDirection"):
+    pass
+
+
+class E_TextAlignment(CT_TextAlignment, tag="textAlignment"):
+    pass
+
+
+class E_TextboxTightWrap(CT_TextboxTightWrap, tag="textboxTightWrap"):
+    pass
+
+
+class E_OutlineLvl(CT_DecimalNumber, tag="outlineLvl"):
+    pass
+
+
+class E_DivId(CT_DecimalNumber, tag="divId"):
+    pass
+
+
+class E_CnfStyle(CT_Cnf, tag="cnfStyle"):
+    pass
+
+
+class E_Drawing(CT_Drawing, tag="drawing"):
+    pass
+
+
+class E_Control(CT_Control, tag="control"):
+    pass
+
+
+class E_ObjectLink(CT_ObjectLink, tag="objectLink"):
+    pass
+
+
+class E_ObjectEmbed(CT_ObjectEmbed, tag="objectEmbed"):
+    pass
+
+
+class E_Movie(CT_Rel, tag="movie"):
     pass
 
 

@@ -664,3 +664,13 @@ class SE_TEXTBOX_TIGHT_WRAP(StrEnum):
     FIRST_AND_LAST_LINE = "firstAndLastLine"
     FIRST_LINE_ONLY = "firstLineOnly"
     LAST_LINE_ONLY = "lastLineOnly"
+
+
+class SE_OBJECT_DRAW_ASPECT(StrEnum):
+    CONTENT = "content"
+    ICON = "icon"
+
+
+class SE_OBJECT_UPDATE_MODE(StrEnum):
+    ALWAYS = "always"
+    ON_CALL = "onCall"

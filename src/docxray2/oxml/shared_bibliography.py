@@ -37,7 +37,7 @@ class CT_NameType(OxmlNSBibliography):
 class CT_NameOrCorporateType(OxmlNSBibliography):
     @property
     def name_or_corporate_type(self) -> E_NameList | E_Corporate:
-        return self.one_of_elements(E_NameList, E_Corporate)  # type: ignore[return-value]
+        return self.one_of(E_NameList, E_Corporate)  # type: ignore[return-value]
 
 
 class CT_AuthorType(OxmlNSBibliography):
