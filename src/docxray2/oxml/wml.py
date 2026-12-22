@@ -475,8 +475,8 @@ class CT_NumPr(OxmlNSWml):
         return self.one_or_none(E_NumberingChange)
 
     @property
-    def ins(self) -> E_Ins | None:
-        return self.one_or_none(E_Ins)
+    def ins(self) -> E_InsTrackChange | None:
+        return self.one_or_none(E_InsTrackChange)
 
 
 class CT_PBdr(OxmlNSWml):
@@ -1153,13 +1153,7 @@ class CT_Fonts(OxmlNSWml):
     cstheme = AttrOpt[E.SE_THEME]()
 
 
-class CT_RPr(OxmlNSWml):
-    # EG_RPrContent
-    @property
-    def rPrChange(self) -> E_RPrChange | None:
-        return self.one_or_none(E_RPrChange)
-
-    # EG_RPrBase
+class EG_RPrBase(OxmlNSWml):
     @property
     def rStyle(self) -> E_RStyle | None:
         return self.one_or_none(E_RStyle)
@@ -1317,6 +1311,16 @@ class CT_RPr(OxmlNSWml):
         return self.one_or_none(E_OMathOnOff)
 
 
+class EG_RPrContent(EG_RPrBase):
+    @property
+    def rPrChange(self) -> E_RPrChange | None:
+        return self.one_or_none(E_RPrChange)
+
+
+class CT_RPr(EG_RPrContent):
+    pass
+
+
 class CT_MathCtrlIns(CT_TrackChange):
     @property
     def math_control_insert(self) -> E_DelRPrChange | E_RPr | None:
@@ -1327,6 +1331,131 @@ class CT_MathCtrlDel(CT_TrackChange):
     @property
     def math_control_delete(self) -> E_RPr | None:
         return self.one_or_none(E_RPr)
+
+
+class CT_RPrOriginal(EG_RPrBase):
+    pass
+
+
+class CT_ParaRPrOriginal(EG_RPrBase):
+    @property
+    def change(self) -> EG_ParaRPrTrackChanges_T | None:
+        return self.one_of_or_none(*EG_ParaRPrTrackChanges)  # type: ignore[return-value]
+
+
+class CT_ParaRPr(EG_RPrBase):
+    @property
+    def change(self) -> EG_ParaRPrTrackChanges_T | None:
+        return self.one_of_or_none(*EG_ParaRPrTrackChanges)  # type: ignore[return-value]
+
+    @property
+    def rPrChange(self) -> E_RPrParaRPrChange | None:
+        return self.one_or_none(E_RPrParaRPrChange)
+
+
+class CT_AltChunk(OxmlNSWml):
+    id = AttrOpt("r:id")
+
+    @property
+    def altChunkPr(self) -> E_AltChunkPr | None:
+        return self.one_or_none(E_AltChunkPr)
+
+
+class CT_AltChunkPr(OxmlNSWml):
+    @property
+    def matchSrc(self) -> E_MatchSrc | None:
+        return self.one_or_none(E_MatchSrc)
+
+
+class CT_RubyAlign(OxmlNSWml):
+    val = AttrReq[E.SE_RUBY_ALIGN]()
+
+
+class CT_RubyPr(OxmlNSWml):
+    @property
+    def rubyAlign(self) -> E_RubyAlign:
+        return self.one(E_RubyAlign)
+
+    @property
+    def hps(self) -> E_Hps:
+        return self.one(E_Hps)
+
+    @property
+    def hpsRaise(self) -> E_HpsRaise:
+        return self.one(E_HpsRaise)
+
+    @property
+    def hpsBaseText(self) -> E_HpsBaseText:
+        return self.one(E_HpsBaseText)
+
+    @property
+    def lid(self) -> E_Lid:
+        return self.one(E_Lid)
+
+    @property
+    def dirty(self) -> E_Dirty | None:
+        return self.one_or_none(E_Dirty)
+
+
+class CT_RubyContent(OxmlNSWml):
+    @property
+    def runs(self) -> list[E_R]:
+        return self.many(E_R)
+
+    @property
+    def run_elts(self) -> list[EG_RunLevelElts_T]:
+        return self.many(*EG_RunLevelElts)  # type: ignore[arg-type]
+
+
+class CT_Ruby(OxmlNSWml):
+    @property
+    def rubyPr(self) -> E_RubyPr:
+        return self.one(E_RubyPr)
+
+    @property
+    def rt(self) -> E_Rt:
+        return self.one(E_Rt)
+
+    @property
+    def rubyBase(self) -> E_RubyBase:
+        return self.one(E_RubyBase)
+
+
+class CT_Lock(OxmlNSWml):
+    val = AttrOpt[E.SE_LOCK]()
+
+
+class CT_SdtListItem(OxmlNSWml):
+    displayText = AttrOpt()
+    value = AttrOpt()
+
+
+class CT_SdtDateMappingType(OxmlNSWml):
+    val = AttrOpt[E.SE_SDT_DATE_MAPPING_TYPE]()
+
+
+class CT_CalendarType(OxmlNSWml):
+    val = AttrOpt[E.SE_CALENDAR_TYPE]()
+
+
+class CT_SdtDate(OxmlNSWml):
+    fullDate = AttrOpt[datetime](serializer=xs_datetime)
+
+    @property
+    def dateFormat(self) -> E_DateFormat | None:
+        return self.one_or_none(E_DateFormat)
+
+    @property
+    def lid(self) -> E_Lid | None:
+        return self.one_or_none(E_Lid)
+
+    @property
+    def storeMappedDataAs(self) -> E_StoreMappedDataAs | None:
+        return self.one_or_none(E_StoreMappedDataAs)
+
+    @property
+    def calendar(self) -> E_Calendar | None:
+        return self.one_or_none(E_Calendar)
 
 
 # TODO: end
@@ -1346,11 +1475,6 @@ class CT_P(OxmlNSWml):
 
 # TODO: end
 class CT_Tbl(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_AltChunk(OxmlNSWml):
     pass
 
 
@@ -1380,22 +1504,7 @@ class CT_TblPrBase(OxmlNSWml):
 
 
 # TODO: end
-class CT_RPrOriginal(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_ParaRPrOriginal(OxmlNSWml):
-    pass
-
-
-# TODO: end
 class CT_CustomXmlRun(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_ParaRPr(OxmlNSWml):
     pass
 
 
@@ -1411,11 +1520,6 @@ class CT_FtnProps(OxmlNSWml):
 
 # TODO: end
 class CT_EdnProps(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_Ruby(OxmlNSWml):
     pass
 
 
@@ -1517,11 +1621,11 @@ class E_Del(CT_RunTrackChange, tag="del"):
     pass
 
 
-class E_MoveFrom(CT_RunTrackChange, tag="moveFrom"):
+class E_MoveFromRunTrackChange(CT_RunTrackChange, tag="moveFrom"):
     pass
 
 
-class E_MoveTo(CT_RunTrackChange, tag="moveTo"):
+class E_MoveToRunTrackChange(CT_RunTrackChange, tag="moveTo"):
     pass
 
 
@@ -1597,7 +1701,7 @@ class E_NumberingChange(CT_TrackChangeNumbering, tag="numberingChange"):
     pass
 
 
-class E_Ins(CT_TrackChange, tag="ins"):
+class E_InsTrackChange(CT_TrackChange, tag="ins"):
     pass
 
 
@@ -2281,6 +2385,82 @@ class E_DelRPrChange(CT_RPrChange, tag="del"):
     pass
 
 
+class E_DelTrackChange(CT_TrackChange, tag="del"):
+    pass
+
+
+class E_MoveFromTrackChange(CT_TrackChange, tag="moveFrom"):
+    pass
+
+
+class E_MoveToTrackChange(CT_TrackChange, tag="moveTo"):
+    pass
+
+
+class E_RPrParaRPrChange(CT_ParaRPrChange, tag="rPrChange"):
+    pass
+
+
+class E_AltChunkPr(CT_AltChunkPr, tag="altChunkPr"):
+    pass
+
+
+class E_MatchSrc(CT_OnOff, tag="matchSrc"):
+    pass
+
+
+class E_RubyAlign(CT_RubyAlign, tag="rubyAlign"):
+    pass
+
+
+class E_Hps(CT_HpsMeasure, tag="hps"):
+    pass
+
+
+class E_HpsRaise(CT_HpsMeasure, tag="hpsRaise"):
+    pass
+
+
+class E_HpsBaseText(CT_HpsMeasure, tag="hpsBaseText"):
+    pass
+
+
+class E_Lid(CT_Lang, tag="lid"):
+    pass
+
+
+class E_Dirty(CT_OnOff, tag="dirty"):
+    pass
+
+
+class E_R(CT_R, tag="r"):
+    pass
+
+
+class E_RubyPr(CT_RubyPr, tag="rubyPr"):
+    pass
+
+
+class E_Rt(CT_RubyContent, tag="rt"):
+    pass
+
+
+class E_RubyBase(CT_RubyContent, tag="rubyBase"):
+    pass
+
+
+class E_DateFormat(CT_String, tag="dateFormat"):
+    pass
+
+
+class E_StoreMappedDataAs(CT_SdtDateMappingType, tag="storeMappedDataAs"):
+    pass
+
+
+class E_Calendar(CT_CalendarType, tag="calendar"):
+    pass
+
+
 EG_RangeMarkupElements = [
     E_BookmarkStart,
     E_BookmarkEnd,
@@ -2305,10 +2485,10 @@ EG_RunLevelElts = [
     E_PermStart,
     E_PermEnd,
     *EG_RangeMarkupElements,
-    E_Ins,
+    E_InsTrackChange,
     E_Del,
-    E_MoveFrom,
-    E_MoveTo,
+    E_MoveFromRunTrackChange,
+    E_MoveToRunTrackChange,
     *EG_MathContent,
 ]
 EG_ContentBlockContent = [
@@ -2359,10 +2539,17 @@ EG_RunInnerContent = [
     E_PTab,
     E_LastRenderedPageBreak,
 ]
+EG_ParaRPrTrackChanges = [
+    E_InsTrackChange,
+    E_DelTrackChange,
+    E_MoveFromTrackChange,
+    E_MoveToTrackChange,
+]
+
 
 type EG_RangeMarkupElements_T = E_BookmarkStart | E_BookmarkEnd | E_MoveFromRangeStart | E_MoveFromRangeEnd | E_MoveToRangeStart | E_MoveToRangeEnd | E_CommentRangeStart | E_CommentRangeEnd | E_CustomXmlInsRangeStart | E_CustomXmlInsRangeEnd | E_CustomXmlDelRangeStart | E_CustomXmlDelRangeEnd | E_CustomXmlMoveFromRangeStart | E_CustomXmlMoveFromRangeEnd | E_CustomXmlMoveToRangeStart | E_CustomXmlMoveToRangeEnd
 type EG_MathContent_T = E_OMathPara | E_OMath
-type EG_RunLevelElts_T = E_ProofErr | E_PermStart | E_PermEnd | EG_RangeMarkupElements_T | E_InsChange | E_Del | E_MoveFrom | E_MoveTo | EG_MathContent_T
+type EG_RunLevelElts_T = E_ProofErr | E_PermStart | E_PermEnd | EG_RangeMarkupElements_T | E_InsChange | E_Del | E_MoveFromRunTrackChange | E_MoveToRunTrackChange | EG_MathContent_T
 type EG_ContentBlockContent_T = E_CustomXmlBlock | E_Sdt | E_P | E_Tbl | EG_RunLevelElts_T
 type EG_BlockLevelChunkElts_T = EG_ContentBlockContent_T
 type EG_BlockLevelElts_T = EG_BlockLevelChunkElts_T | E_AltChunk
@@ -2371,3 +2558,4 @@ type EG_ContentRunContent_T = E_CustomXmlRun
 # TODO: end
 type EG_PContent_T = EG_ContentRunContent_T
 type EG_RunInnerContent_T = E_Br | E_T | E_ContentPart | E_DelText | E_InstrText | E_DelInstrText | E_NoBreakHyphen | E_SoftHyphen | E_DayShort | E_MonthShort | E_YearShort | E_DayLong | E_MonthLong | E_YearLong | E_AnnotationRef | E_FootnoteRef | E_EndnoteRef | E_Separator | E_ContinuationSeparator | E_Sym | E_PgNum | E_Cr | E_Tab | E_Object | E_Pict | E_FldChar | E_Ruby | E_FootnoteReference | E_EndnoteReference | E_CommentReference | E_Drawing | E_PTab | E_LastRenderedPageBreak
+type EG_ParaRPrTrackChanges_T = E_InsTrackChange | E_DelTrackChange | E_MoveFromTrackChange | E_MoveToTrackChange

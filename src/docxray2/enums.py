@@ -878,3 +878,25 @@ class SE_THEME(StrEnum):
     MINOR_BIDI = "minorBidi"
     MINOR_ASCII = "minorAscii"
     MINOR_HANSI = "minorHAnsi"
+
+
+class SE_RUBY_ALIGN(StrEnum):
+    CENTER = "center"
+    DISTRIBUTE_LETTER = "distributeLetter"
+    DISTRIBUTE_SPACE = "distributeSpace"
+    LEFT = "left"
+    RIGHT = "right"
+    RIGHT_VERTICAL = "rightVertical"
+
+
+class SE_LOCK(StrEnum):
+    SDT_LOCKED = "sdtLocked"
+    CONTENT_LOCKED = "contentLocked"
+    UNLOCKED = "unlocked"
+    SDT_CONTENT_LOCKED = "sdtContentLocked"
+
+
+class SE_SDT_DATE_MAPPING_TYPE(StrEnum):
+    TEXT = "text"
+    DATE = "date"
+    DATE_TIME = "dateTime"
