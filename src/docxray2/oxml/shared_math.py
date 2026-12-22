@@ -12,11 +12,18 @@ class OxmlNSMath(Oxml, ns="m", nsmap=NSMAP, schemas=MATH_SCHEMAS):
     pass
 
 
+# TODO: end
 class CT_OMathPara(OxmlNSMath):
     pass
 
 
+# TODO: end
 class CT_OMath(OxmlNSMath):
+    pass
+
+
+# TODO: end
+class CT_Acc(OxmlNSMath):
     pass
 
 
@@ -31,4 +38,12 @@ class E_OMath(CT_OMath, tag="oMath"):
     pass
 
 
-EG_OMathMathElements: list = []
+class E_Acc(CT_Acc, tag="acc"):
+    pass
+
+
+# TODO: end
+EG_OMathMathElements: list = [E_Acc]
+
+# TODO: end
+type EG_OMathMathElements_T = E_Acc

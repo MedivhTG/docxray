@@ -656,3 +656,11 @@ class SE_ED_GRP(StrEnum):
     EDITORS = "editors"
     OWNERS = "owners"
     CURRENT = "current"
+
+
+class SE_TEXTBOX_TIGHT_WRAP(StrEnum):
+    NONE = "none"
+    ALL_LINES = "allLines"
+    FIRST_AND_LAST_LINE = "firstAndLastLine"
+    FIRST_LINE_ONLY = "firstLineOnly"
+    LAST_LINE_ONLY = "lastLineOnly"

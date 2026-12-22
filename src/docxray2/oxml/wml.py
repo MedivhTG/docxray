@@ -15,7 +15,12 @@ from docxray2.serializers import (
 from docxray2.xmlchemy import AttrOpt, AttrReq, Nsmap
 
 from .parser import Oxml
-from .shared_math import E_OMath, E_OMathPara
+from .shared_math import (
+    E_OMath,
+    E_OMathPara,
+    EG_OMathMathElements,
+    EG_OMathMathElements_T,
+)
 
 NSMAP: Nsmap = {
     "r": NAMESPACE.RELATIOSHIPS,
@@ -381,6 +386,126 @@ class CT_Comment(CT_TrackChange):
         return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
 
 
+class CT_TrackChangeNumbering(CT_TrackChange):
+    original = AttrOpt()
+
+
+class CT_TblPrExChange(CT_TrackChange):
+    @property
+    def tbl_pr_ex(self) -> E_TblPrExChange:
+        return self.one(E_TblPrExChange)
+
+
+class CT_TcPrChange(CT_TrackChange):
+    @property
+    def tc_pr(self) -> E_TcPrChange:
+        return self.one(E_TcPrChange)
+
+
+class CT_TrPrChange2(CT_TrackChange):
+    @property
+    def tr_pr(self) -> E_TrPrChange:
+        return self.one(E_TrPrChange)
+
+
+class CT_TblGridChange(CT_Markup):
+    @property
+    def tbl_grid(self) -> E_TblGridChange:
+        return self.one(E_TblGridChange)
+
+
+class CT_TblPrChange(CT_TrackChange):
+    @property
+    def tbl_pr(self) -> E_TBlPrChange:
+        return self.one(E_TBlPrChange)
+
+
+class CT_SectPrChange(CT_TrackChange):
+    @property
+    def sect_pr(self) -> E_SectPrChange:
+        return self.one(E_SectPrChange)
+
+
+class CT_PPrChange(CT_TrackChange):
+    @property
+    def p_pr(self) -> E_PPrChange:
+        return self.one(E_PPrChange)
+
+
+class CT_RPrChange(CT_TrackChange):
+    @property
+    def r_pr(self) -> E_RPrChange:
+        return self.one(E_RPrChange)
+
+
+class CT_ParaRPrChange(CT_TrackChange):
+    @property
+    def r_pr(self) -> E_ParaRPrChange:
+        return self.one(E_ParaRPrChange)
+
+
+class CT_RunTrackChange(CT_TrackChange):
+    @property
+    def run_track_changes(
+        self,
+    ) -> list[EG_ContentRunContent_T | EG_OMathMathElements_T]:
+        return self.many(*EG_ContentRunContent, *EG_OMathMathElements)
+
+
+class CT_NumPr(OxmlNSWml):
+    @property
+    def ilvl(self) -> E_Ilvl | None:
+        return self.one_or_none(E_Ilvl)
+
+    @property
+    def num_id(self) -> E_NumId | None:
+        return self.one_or_none(E_NumId)
+
+    @property
+    def numbering_change(self) -> E_NumberingChange | None:
+        return self.one_or_none(E_NumberingChange)
+
+    @property
+    def ins(self) -> E_Ins | None:
+        return self.one_or_none(E_Ins)
+
+
+class CT_PBdr(OxmlNSWml):
+    @property
+    def top(self) -> E_Top | None:
+        return self.one_or_none(E_Top)
+
+    @property
+    def left(self) -> E_Left | None:
+        return self.one_or_none(E_Left)
+
+    @property
+    def bottom(self) -> E_Bottom | None:
+        return self.one_or_none(E_Bottom)
+
+    @property
+    def right(self) -> E_Right | None:
+        return self.one_or_none(E_Right)
+
+    @property
+    def between(self) -> E_Between | None:
+        return self.one_or_none(E_Between)
+
+    @property
+    def bar(self) -> E_Bar | None:
+        return self.one_or_none(E_Bar)
+
+
+class CT_Tabs(OxmlNSWml):
+    @property
+    def tabs(self) -> list[E_Tab]:
+        return self.many(E_Tab)
+
+
+class CT_TextboxTightWrap(OxmlNSWml):
+    val = AttrReq[E.SE_TEXTBOX_TIGHT_WRAP]()
+
+
 class CT_ProofErr(OxmlNSWml):
     type = AttrReq[E.SE_PROOF_ERR]()
 
@@ -395,11 +520,6 @@ class CT_PermStart(CT_Perm):
     ed = AttrOpt()
     colFirst = AttrOpt[int]()
     colLast = AttrOpt[int]()
-
-
-# TODO: end
-class CT_RunTrackChange(CT_TrackChange):
-    pass
 
 
 # TODO: end
@@ -424,6 +544,56 @@ class CT_Tbl(OxmlNSWml):
 
 # TODO: end
 class CT_AltChunk(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_TblPrExBase(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_TcPrInner(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_TrPrBase(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_TblGridBase(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_TblPrBase(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_SectPrBase(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_PPrBase(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_RPrOriginal(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_ParaRPrOriginal(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_CustomXmlRun(OxmlNSWml):
     pass
 
 
@@ -512,7 +682,7 @@ class E_PermEnd(CT_Perm, tag="permEnd"):
     pass
 
 
-class E_Ins(CT_RunTrackChange, tag="ins"):
+class E_InsChange(CT_RunTrackChange, tag="ins"):
     pass
 
 
@@ -528,7 +698,7 @@ class E_MoveTo(CT_RunTrackChange, tag="moveTo"):
     pass
 
 
-class E_CustomXml(CT_CustomXmlBlock, tag="customXml"):
+class E_CustomXmlBlock(CT_CustomXmlBlock, tag="customXml"):
     pass
 
 
@@ -545,6 +715,90 @@ class E_Tbl(CT_Tbl, tag="tbl"):
 
 
 class E_AltChunk(CT_AltChunk, tag="altChunk"):
+    pass
+
+
+class E_TblPrExChange(CT_TblPrExBase, tag="tblPrEx"):
+    pass
+
+
+class E_TcPrChange(CT_TcPrInner, tag="tcPr"):
+    pass
+
+
+class E_TrPrChange(CT_TrPrBase, tag="trPr"):
+    pass
+
+
+class E_TblGridChange(CT_TblGridBase, tag="tblGrid"):
+    pass
+
+
+class E_TBlPrChange(CT_TblPrBase, tag="tblPr"):
+    pass
+
+
+class E_SectPrChange(CT_SectPrBase, tag="sectPr"):
+    pass
+
+
+class E_PPrChange(CT_PPrBase, tag="pPr"):
+    pass
+
+
+class E_RPrChange(CT_RPrOriginal, tag="rPr"):
+    pass
+
+
+class E_ParaRPrChange(CT_ParaRPrOriginal, tag="rPr"):
+    pass
+
+
+class E_CustomXmlRun(CT_CustomXmlRun, tag="customXml"):
+    pass
+
+
+class E_Ilvl(CT_DecimalNumber, tag="ilvl"):
+    pass
+
+
+class E_NumId(CT_DecimalNumber, tag="numId"):
+    pass
+
+
+class E_NumberingChange(CT_TrackChangeNumbering, tag="numberingChange"):
+    pass
+
+
+class E_Ins(CT_TrackChange, tag="ins"):
+    pass
+
+
+class E_Top(CT_Border, tag="top"):
+    pass
+
+
+class E_Left(CT_Border, tag="left"):
+    pass
+
+
+class E_Bottom(CT_Border, tag="bottom"):
+    pass
+
+
+class E_Right(CT_Border, tag="right"):
+    pass
+
+
+class E_Between(CT_Border, tag="between"):
+    pass
+
+
+class E_Bar(CT_Border, tag="bar"):
+    pass
+
+
+class E_Tab(CT_TabStop, tag="tab"):
     pass
 
 
@@ -578,13 +832,23 @@ EG_RunLevelElts = [
     E_MoveTo,
     *EG_MathContent,
 ]
-EG_ContentBlockContent = [E_CustomXml, E_Sdt, E_P, E_Tbl, *EG_RunLevelElts]
+EG_ContentBlockContent = [
+    E_CustomXmlBlock,
+    E_Sdt,
+    E_P,
+    E_Tbl,
+    *EG_RunLevelElts,
+]
 EG_BlockLevelChunkElts = EG_ContentBlockContent
 EG_BlockLevelElts = [*EG_BlockLevelChunkElts, E_AltChunk]
+# TODO: end
+EG_ContentRunContent = [E_CustomXmlRun]
 
 type EG_RangeMarkupElements_T = E_BookmarkStart | E_BookmarkEnd | E_MoveFromRangeStart | E_MoveFromRangeEnd | E_MoveToRangeStart | E_MoveToRangeEnd | E_CommentRangeStart | E_CommentRangeEnd | E_CustomXmlInsRangeStart | E_CustomXmlInsRangeEnd | E_CustomXmlDelRangeStart | E_CustomXmlDelRangeEnd | E_CustomXmlMoveFromRangeStart | E_CustomXmlMoveFromRangeEnd | E_CustomXmlMoveToRangeStart | E_CustomXmlMoveToRangeEnd
 type EG_MathContent_T = E_OMathPara | E_OMath
-type EG_RunLevelElts_T = E_ProofErr | E_PermStart | E_PermEnd | EG_RangeMarkupElements_T | E_Ins | E_Del | E_MoveFrom | E_MoveTo | EG_MathContent_T
-type EG_ContentBlockContent_T = E_CustomXml | E_Sdt | E_P | E_Tbl | EG_RunLevelElts_T
+type EG_RunLevelElts_T = E_ProofErr | E_PermStart | E_PermEnd | EG_RangeMarkupElements_T | E_InsChange | E_Del | E_MoveFrom | E_MoveTo | EG_MathContent_T
+type EG_ContentBlockContent_T = E_CustomXmlBlock | E_Sdt | E_P | E_Tbl | EG_RunLevelElts_T
 type EG_BlockLevelChunkElts_T = EG_ContentBlockContent_T
 type EG_BlockLevelElts_T = EG_BlockLevelChunkElts_T | E_AltChunk
+# TODO: end
+type EG_ContentRunContent_T = E_CustomXmlRun
