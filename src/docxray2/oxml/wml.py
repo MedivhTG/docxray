@@ -1,3 +1,5 @@
+# mypy: disable-error-code="arg-type"
+# mypy: disable-error-code="return-value"
 from __future__ import annotations
 
 from datetime import datetime
@@ -392,7 +394,7 @@ class CT_Comment(CT_TrackChange):
 
     @property
     def comment(self) -> list[EG_BlockLevelElts_T]:
-        return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
+        return self.many(*EG_BlockLevelElts)
 
 
 class CT_TrackChangeNumbering(CT_TrackChange):
@@ -702,7 +704,7 @@ class CT_Object(OxmlNSWml):
 
     @property
     def obj(self) -> E_Control | E_ObjectLink | E_ObjectEmbed | E_Movie | None:
-        return self.one_of_or_none(  # type: ignore[return-value]
+        return self.one_of_or_none(
             E_Control, E_ObjectLink, E_ObjectEmbed, E_Movie
         )
 
@@ -792,8 +794,8 @@ class CT_Hyperlink(OxmlNSWml):
 
 class CT_FFData(OxmlNSWml):
     @property
-    def name(self) -> E_Name | None:
-        return self.one_or_none(E_Name)
+    def name(self) -> E_FFName | None:
+        return self.one_or_none(E_FFName)
 
     @property
     def label(self) -> E_Label | None:
@@ -829,7 +831,7 @@ class CT_FFData(OxmlNSWml):
 
     @property
     def field_kind(self) -> E_FFCheckBox | E_FFDDList | E_FFTextInput | None:
-        return self.one_of_or_none(E_FFCheckBox, E_FFDDList, E_FFTextInput)  # type: ignore[return-value]
+        return self.one_of_or_none(E_FFCheckBox, E_FFDDList, E_FFTextInput)
 
 
 class CT_FFHelpText(OxmlNSWml):
@@ -845,7 +847,7 @@ class CT_FFStatusText(OxmlNSWml):
 class CT_FFCheckBox(OxmlNSWml):
     @property
     def size(self) -> E_Size | E_SizeAuto:
-        return self.one_of(E_Size, E_SizeAuto)  # type: ignore[return-value]
+        return self.one_of(E_Size, E_SizeAuto)
 
     @property
     def default(self) -> E_DefaultOnOff | None:
@@ -997,7 +999,7 @@ class CT_HdrFtrRef(CT_Rel):
 class CT_HdrFtr(OxmlNSWml):
     @property
     def hdr_footer_content(self) -> list[EG_BlockLevelElts_T]:
-        return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
+        return self.many(*EG_BlockLevelElts)
 
 
 class CT_SectPrBase(OxmlNSWml):
@@ -1138,7 +1140,7 @@ class CT_R(OxmlNSWml):
 
     @property
     def run_inner_content(self) -> list[EG_RunInnerContent_T]:
-        return self.many(*EG_RunInnerContent)  # type: ignore[arg-type]
+        return self.many(*EG_RunInnerContent)
 
 
 class CT_Fonts(OxmlNSWml):
@@ -1324,7 +1326,7 @@ class CT_RPr(EG_RPrContent):
 class CT_MathCtrlIns(CT_TrackChange):
     @property
     def math_control_insert(self) -> E_DelRPrChange | E_RPr | None:
-        return self.one_of_or_none(E_DelRPrChange, E_RPr)  # type: ignore[return-value]
+        return self.one_of_or_none(E_DelRPrChange, E_RPr)
 
 
 class CT_MathCtrlDel(CT_TrackChange):
@@ -1340,13 +1342,13 @@ class CT_RPrOriginal(EG_RPrBase):
 class CT_ParaRPrOriginal(EG_RPrBase):
     @property
     def change(self) -> EG_ParaRPrTrackChanges_T | None:
-        return self.one_of_or_none(*EG_ParaRPrTrackChanges)  # type: ignore[return-value]
+        return self.one_of_or_none(*EG_ParaRPrTrackChanges)
 
 
 class CT_ParaRPr(EG_RPrBase):
     @property
     def change(self) -> EG_ParaRPrTrackChanges_T | None:
-        return self.one_of_or_none(*EG_ParaRPrTrackChanges)  # type: ignore[return-value]
+        return self.one_of_or_none(*EG_ParaRPrTrackChanges)
 
     @property
     def rPrChange(self) -> E_RPrParaRPrChange | None:
@@ -1404,7 +1406,7 @@ class CT_RubyContent(OxmlNSWml):
 
     @property
     def run_elts(self) -> list[EG_RunLevelElts_T]:
-        return self.many(*EG_RunLevelElts)  # type: ignore[arg-type]
+        return self.many(*EG_RunLevelElts)
 
 
 class CT_Ruby(OxmlNSWml):
@@ -1551,7 +1553,7 @@ class CT_SdtPr(OxmlNSWml):
 
     @property
     def kind(self) -> SdtPrKind_T | None:
-        return self.one_of_or_none(*SdtPrKind)  # type: ignore[return-value]
+        return self.one_of_or_none(*SdtPrKind)
 
 
 class CT_SdtEndPr(OxmlNSWml):
@@ -1585,19 +1587,19 @@ class CT_SdtContentRun(OxmlNSWml):
 class CT_SdtContentBlock(OxmlNSWml):
     @property
     def block_content(self) -> list[EG_ContentBlockContent_T]:
-        return self.many(*EG_ContentBlockContent)  # type: ignore[arg-type]
+        return self.many(*EG_ContentBlockContent)
 
 
 class CT_SdtContentRow(OxmlNSWml):
     @property
     def row_conetent(self) -> list[EG_ContentRowContent_T]:
-        return self.many(*EG_ContentRowContent)  # type: ignore[arg-type]
+        return self.many(*EG_ContentRowContent)
 
 
 class CT_SdtContentCell(OxmlNSWml):
     @property
     def cell_conetent(self) -> list[EG_ContentCellContent_T]:
-        return self.many(*EG_ContentCellContent)  # type: ignore[arg-type]
+        return self.many(*EG_ContentCellContent)
 
 
 class CT_SdtBlock(OxmlNSWml):
@@ -1698,7 +1700,7 @@ class CT_CustomXmlBlock(OxmlNSWml):
 
     @property
     def block_content(self) -> list[EG_ContentBlockContent_T]:
-        return self.many(*EG_ContentBlockContent)  # type: ignore[arg-type]
+        return self.many(*EG_ContentBlockContent)
 
 
 class CT_CustomXmlPr(OxmlNSWml):
@@ -1721,7 +1723,7 @@ class CT_CustomXmlRow(OxmlNSWml):
 
     @property
     def row_content(self) -> list[EG_ContentRowContent_T]:
-        return self.many(*EG_ContentRowContent)  # type: ignore[arg-type]
+        return self.many(*EG_ContentRowContent)
 
 
 class CT_CustomXmlCell(OxmlNSWml):
@@ -1734,7 +1736,7 @@ class CT_CustomXmlCell(OxmlNSWml):
 
     @property
     def row_content(self) -> list[EG_ContentCellContent_T]:
-        return self.many(*EG_ContentCellContent)  # type: ignore[arg-type]
+        return self.many(*EG_ContentCellContent)
 
 
 class CT_SmartTagPr(OxmlNSWml):
@@ -1922,7 +1924,7 @@ class CT_TcPrBase(OxmlNSWml):
 class CT_TcPrInner(CT_TcPrBase):
     @property
     def cell_markup_element(self) -> EG_CellMarkupElements_T | None:
-        return self.one_of_or_none(*EG_CellMarkupElements)  # type: ignore[return-value]
+        return self.one_of_or_none(*EG_CellMarkupElements)
 
 
 class CT_TcPr(CT_TcPrInner):
@@ -1940,7 +1942,7 @@ class CT_Tc(OxmlNSWml):
 
     @property
     def block_level_elts(self) -> list[EG_BlockLevelElts_T]:
-        return self.many(*EG_BlockLevelElts)  # type: ignore[arg-type]
+        return self.many(*EG_BlockLevelElts)
 
 
 class CT_Cnf(OxmlNSWml):
@@ -2045,7 +2047,7 @@ class CT_Row(OxmlNSWml):
 
     @property
     def cell_content(self) -> list[EG_ContentCellContent_T]:
-        return self.many(*EG_ContentCellContent)  # type: ignore[arg-type]
+        return self.many(*EG_ContentCellContent)
 
 
 class CT_TblLayoutType(OxmlNSWml):
@@ -2249,29 +2251,168 @@ class CT_TblPrEx(CT_TblPrExBase):
         return self.one_or_none(E_TblPrExChange)
 
 
-# TODO: end
 class CT_Tbl(OxmlNSWml):
-    pass
+    @property
+    def range_markup_elements(self) -> list[EG_RangeMarkupElements_T]:
+        return self.many(*EG_RangeMarkupElements)
+
+    @property
+    def tblPr(self) -> E_TblPr:
+        return self.one(E_TblPr)
+
+    @property
+    def tblGrid(self) -> E_TblGrid:
+        return self.one(E_TblGrid)
+
+    @property
+    def row_content(self) -> list[EG_ContentRowContent_T]:
+        return self.many(*EG_ContentRowContent)
+
+
+class CT_TblLook(OxmlNSWml):
+    firstRow = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    lastRow = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    firstColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    lastColumn = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    noHBand = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    noVBand = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    val = AttrOpt[bytes](serializer=xs_hex_binary)
+
+
+class CT_FtnPos(OxmlNSWml):
+    val = AttrReq[E.SE_FTN_POS]()
+
+
+class CT_EdnPos(OxmlNSWml):
+    val = AttrReq[E.SE_EDN_POS]()
+
+
+class CT_NumFmt(OxmlNSWml):
+    val = AttrReq[E.SE_NUMBER_FORMAT]()
+    format = AttrOpt()
+
+
+class CT_NumRestart(OxmlNSWml):
+    val = AttrReq[E.SE_RESTART_NUMBER]()
+
+
+class CT_FtnEdnRef(OxmlNSWml):
+    customMarkFollows = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    id = AttrReq[int]()
+
+
+class CT_FtnEdnSepRef(OxmlNSWml):
+    id = AttrReq[int]()
+
+
+class CT_FtnEdn(OxmlNSWml):
+    type = AttrOpt[E.SE_FTN_EDN]()
+    id = AttrReq[int]()
+
+    @property
+    def block_level_elts(self) -> list[EG_BlockLevelElts_T]:
+        return self.many(*EG_BlockLevelElts)
 
 
 # TODO: end
 class CT_FtnProps(OxmlNSWml):
-    pass
+    @property
+    def pos(self) -> E_FtnPos | None:
+        return self.one_or_none(E_FtnPos)
+
+    @property
+    def numFmt(self) -> E_NumFmt | None:
+        return self.one_or_none(E_NumFmt)
+
+    # EG_FtnEdnNumProps
+    @property
+    def numStart(self) -> E_NumStart | None:
+        return self.one_or_none(E_NumStart)
+
+    @property
+    def numRestart(self) -> E_NumRestart | None:
+        return self.one_or_none(E_NumRestart)
 
 
-# TODO: end
 class CT_EdnProps(OxmlNSWml):
-    pass
+    @property
+    def pos(self) -> E_EdnPos | None:
+        return self.one_or_none(E_EdnPos)
+
+    @property
+    def numFmt(self) -> E_NumFmt | None:
+        return self.one_or_none(E_NumFmt)
+
+    # EG_FtnEdnNumProps
+    @property
+    def numStart(self) -> E_NumStart | None:
+        return self.one_or_none(E_NumStart)
+
+    @property
+    def numRestart(self) -> E_NumRestart | None:
+        return self.one_or_none(E_NumRestart)
 
 
-# TODO: end
-class CT_FtnEdnRef(OxmlNSWml):
-    pass
+class CT_FtnDocProps(CT_FtnProps):
+    @property
+    def footnote(self) -> list[E_Footnote]:
+        return self.many(E_Footnote)
 
 
-# TODO: end
-class CT_TblLook(OxmlNSWml):
-    pass
+class CT_EdnDocProps(CT_EdnProps):
+    @property
+    def endnote(self) -> list[E_Endnote]:
+        return self.many(E_Endnote)
+
+
+class CT_RecipientData(OxmlNSWml):
+    @property
+    def active(self) -> E_Active | None:
+        return self.one_or_none(E_Active)
+
+    @property
+    def column(self) -> E_Column:
+        return self.one(E_Column)
+
+    @property
+    def uniqueTag(self) -> E_UniqueTag:
+        return self.one(E_UniqueTag)
+
+
+class CT_Base64Binary(OxmlNSWml):
+    val = AttrReq[bytes](serializer=xs_base64_binary)
+
+
+class CT_Recipients(OxmlNSWml):
+    @property
+    def recipient_data(self) -> list[E_RecipientData]:
+        return self.many(E_RecipientData)
+
+
+class CT_OdsoFieldMapData(OxmlNSWml):
+    @property
+    def type(self) -> E_MailMergeOdsoFmdFieldType | None:
+        return self.one_or_none(E_MailMergeOdsoFmdFieldType)
+
+    @property
+    def name(self) -> E_Name | None:
+        return self.one_or_none(E_Name)
+
+    @property
+    def mappedName(self) -> E_MappedName | None:
+        return self.one_or_none(E_MappedName)
+
+    @property
+    def column(self) -> E_Column | None:
+        return self.one_or_none(E_Column)
+
+    @property
+    def lid(self) -> E_Lid | None:
+        return self.one_or_none(E_Lid)
+
+    @property
+    def dynamicAddress(self) -> E_DynamicAddress | None:
+        return self.one_or_none(E_DynamicAddress)
 
 
 # -------------------- ELEMENTS --------------------
@@ -2651,7 +2792,7 @@ class E_FFData(CT_FFData, tag="ffData"):
     pass
 
 
-class E_Name(CT_FFName, tag="name"):
+class E_FFName(CT_FFName, tag="name"):
     pass
 
 
@@ -3588,6 +3729,78 @@ class E_TblPrChange(CT_TblPrChange, tag="tblPrChange"):
 
 
 class E_TblPrExChange(CT_TblPrExChange, tag="tblPrExChange"):
+    pass
+
+
+class E_TblPr(CT_TblPr, tag="tblPr"):
+    pass
+
+
+class E_TblGrid(CT_TblGrid, tag="tblGrid"):
+    pass
+
+
+class E_FtnPos(CT_FtnPos, tag="pos"):
+    pass
+
+
+class E_NumFmt(CT_NumFmt, tag="numFmt"):
+    pass
+
+
+class E_NumStart(CT_DecimalNumber, tag="numStart"):
+    pass
+
+
+class E_NumRestart(CT_NumRestart, tag="numRestart"):
+    pass
+
+
+class E_EdnPos(CT_EdnPos, tag="pos"):
+    pass
+
+
+class E_Footnote(CT_FtnEdnSepRef, tag="footnote"):
+    pass
+
+
+class E_Endnote(CT_FtnEdnSepRef, tag="endnote"):
+    pass
+
+
+class E_Active(CT_OnOff, tag="active"):
+    pass
+
+
+class E_Column(CT_DecimalNumber, tag="column"):
+    pass
+
+
+class E_UniqueTag(CT_Base64Binary, tag="uniqueTag"):
+    pass
+
+
+class E_RecipientData(CT_RecipientData, tag="recipientData"):
+    pass
+
+
+class E_Recipients(CT_Recipients, tag="recipients"):
+    pass
+
+
+class E_MailMergeOdsoFmdFieldType(CT_MailMergeOdsoFMDFieldType, tag="type"):
+    pass
+
+
+class E_Name(CT_String, tag="name"):
+    pass
+
+
+class E_MappedName(CT_String, tag="mappedName"):
+    pass
+
+
+class E_DynamicAddress(CT_OnOff, tag="dynamicAddress"):
     pass
 
 

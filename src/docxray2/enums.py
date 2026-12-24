@@ -927,3 +927,21 @@ class SE_TBL_LAYOUT_TYPE(StrEnum):
 class SE_TBL_OVERLAP(StrEnum):
     NEVER = "never"
     OVERLAP = "overlap"
+
+
+class SE_FTN_POS(StrEnum):
+    PAGE_BOTTOM = "pageBottom"
+    BENEATH_TEXT = "beneathText"
+    SECT_END = "sectEnd"
+    DOC_END = "docEnd"
+
+
+class SE_EDN_POS(StrEnum):
+    SECT_END = "sectEnd"
+    DOC_END = "docEnd"
+
+
+class SE_RESTART_NUMBER(StrEnum):
+    CONTINUOUS = "continuous"
+    EACH_SECT = "eachSect"
+    EACH_PAGE = "eachPage"
