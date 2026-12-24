@@ -2048,18 +2048,209 @@ class CT_Row(OxmlNSWml):
         return self.many(*EG_ContentCellContent)  # type: ignore[arg-type]
 
 
+class CT_TblLayoutType(OxmlNSWml):
+    type = AttrOpt[E.SE_TBL_LAYOUT_TYPE]()
+
+
+class CT_TblOverlap(OxmlNSWml):
+    val = AttrReq[E.SE_TBL_OVERLAP]()
+
+
+class CT_TblPPr(OxmlNSWml):
+    leftFromText = AttrOpt[int | str]()
+    rightFromText = AttrOpt[int | str]()
+    topFromText = AttrOpt[int | str]()
+    bottomFromText = AttrOpt[int | str]()
+    vertAnchor = AttrOpt[E.SE_V_ANCHOR]()
+    horzAnchor = AttrOpt[E.SE_H_ANCHOR]()
+    tblpXSpec = AttrOpt[E.SE_X_ALIGN]()
+    tblpX = AttrOpt[int | str]()
+    tblpYSpec = AttrOpt[E.SE_Y_ALIGN]()
+    tblpY = AttrOpt[int | str]()
+
+
+class CT_TblCellMar(OxmlNSWml):
+    @property
+    def top(self) -> E_TopTblWidth | None:
+        return self.one_or_none(E_TopTblWidth)
+
+    @property
+    def start(self) -> E_StartTblWidth | None:
+        return self.one_or_none(E_StartTblWidth)
+
+    @property
+    def left(self) -> E_LeftTblWidth | None:
+        return self.one_or_none(E_LeftTblWidth)
+
+    @property
+    def bottom(self) -> E_BottomTblWidth | None:
+        return self.one_or_none(E_BottomTblWidth)
+
+    @property
+    def end(self) -> E_EndTblWidth | None:
+        return self.one_or_none(E_EndTblWidth)
+
+    @property
+    def right(self) -> E_RightTblWidth | None:
+        return self.one_or_none(E_RightTblWidth)
+
+
+class CT_TblBorders(OxmlNSWml):
+    @property
+    def top(self) -> E_TopBorder | None:
+        return self.one_or_none(E_TopBorder)
+
+    @property
+    def start(self) -> E_StartBorder | None:
+        return self.one_or_none(E_StartBorder)
+
+    @property
+    def left(self) -> E_LeftBorder | None:
+        return self.one_or_none(E_LeftBorder)
+
+    @property
+    def bottom(self) -> E_BottomBorder | None:
+        return self.one_or_none(E_BottomBorder)
+
+    @property
+    def end(self) -> E_EndBorder | None:
+        return self.one_or_none(E_EndBorder)
+
+    @property
+    def right(self) -> E_RightBorder | None:
+        return self.one_or_none(E_RightBorder)
+
+    @property
+    def insideH(self) -> E_InsideHBorder | None:
+        return self.one_or_none(E_InsideHBorder)
+
+    @property
+    def insideV(self) -> E_InsideVBorder | None:
+        return self.one_or_none(E_InsideVBorder)
+
+
+class CT_TblPrBase(OxmlNSWml):
+    @property
+    def tblStyle(self) -> E_TblStyle | None:
+        return self.one_or_none(E_TblStyle)
+
+    @property
+    def tblpPr(self) -> E_TblPPr | None:
+        return self.one_or_none(E_TblPPr)
+
+    @property
+    def tblOverlap(self) -> E_TblOverlap | None:
+        return self.one_or_none(E_TblOverlap)
+
+    @property
+    def bidiVisual(self) -> E_BidiVisual | None:
+        return self.one_or_none(E_BidiVisual)
+
+    @property
+    def tblStyleRowBandSize(self) -> E_TblStyleRowBandSize | None:
+        return self.one_or_none(E_TblStyleRowBandSize)
+
+    @property
+    def tblStyleColBandSize(self) -> E_TblStyleColBandSize | None:
+        return self.one_or_none(E_TblStyleColBandSize)
+
+    @property
+    def tblW(self) -> E_TblWidth | None:
+        return self.one_or_none(E_TblWidth)
+
+    @property
+    def jc(self) -> E_JcTable | None:
+        return self.one_or_none(E_JcTable)
+
+    @property
+    def tblCellSpacing(self) -> E_TblCellSpacing | None:
+        return self.one_or_none(E_TblCellSpacing)
+
+    @property
+    def tblInd(self) -> E_TblInd | None:
+        return self.one_or_none(E_TblInd)
+
+    @property
+    def tblBorders(self) -> E_TblBorders | None:
+        return self.one_or_none(E_TblBorders)
+
+    @property
+    def shd(self) -> E_Shd | None:
+        return self.one_or_none(E_Shd)
+
+    @property
+    def tblLayout(self) -> E_TblLayout | None:
+        return self.one_or_none(E_TblLayout)
+
+    @property
+    def tblCellMar(self) -> E_TblCellMar | None:
+        return self.one_or_none(E_TblCellMar)
+
+    @property
+    def tblLook(self) -> E_TblLook | None:
+        return self.one_or_none(E_TblLook)
+
+    @property
+    def tblCaption(self) -> E_TblCaption | None:
+        return self.one_or_none(E_TblCaption)
+
+    @property
+    def tblDescription(self) -> E_TblDescription | None:
+        return self.one_or_none(E_TblDescription)
+
+
+class CT_TblPr(CT_TblPrBase):
+    @property
+    def tblPrChange(self) -> E_TblPrChange | None:
+        return self.one_or_none(E_TblPrChange)
+
+
+class CT_TblPrExBase(OxmlNSWml):
+    @property
+    def tblW(self) -> E_TblWidth | None:
+        return self.one_or_none(E_TblWidth)
+
+    @property
+    def jc(self) -> E_JcTable | None:
+        return self.one_or_none(E_JcTable)
+
+    @property
+    def tblCellSpacing(self) -> E_TblCellSpacing | None:
+        return self.one_or_none(E_TblCellSpacing)
+
+    @property
+    def tblInd(self) -> E_TblInd | None:
+        return self.one_or_none(E_TblInd)
+
+    @property
+    def tblBorders(self) -> E_TblBorders | None:
+        return self.one_or_none(E_TblBorders)
+
+    @property
+    def shd(self) -> E_Shd | None:
+        return self.one_or_none(E_Shd)
+
+    @property
+    def tblLayout(self) -> E_TblLayout | None:
+        return self.one_or_none(E_TblLayout)
+
+    @property
+    def tblCellMar(self) -> E_TblCellMar | None:
+        return self.one_or_none(E_TblCellMar)
+
+    @property
+    def tblLook(self) -> E_TblLook | None:
+        return self.one_or_none(E_TblLook)
+
+
+class CT_TblPrEx(CT_TblPrExBase):
+    @property
+    def tblPrExChange(self) -> E_TblPrExChange | None:
+        return self.one_or_none(E_TblPrExChange)
+
+
 # TODO: end
 class CT_Tbl(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_TblPrExBase(OxmlNSWml):
-    pass
-
-
-# TODO: end
-class CT_TblPrBase(OxmlNSWml):
     pass
 
 
@@ -2079,7 +2270,7 @@ class CT_FtnEdnRef(OxmlNSWml):
 
 
 # TODO: end
-class CT_TblPrEx(OxmlNSWml):
+class CT_TblLook(OxmlNSWml):
     pass
 
 
@@ -3333,6 +3524,70 @@ class E_TblPrEx(CT_TblPrEx, tag="tblPrEx"):
 
 
 class E_TrPr(CT_TrPr, tag="trPr"):
+    pass
+
+
+class E_TblStyle(CT_String, tag="tblStyle"):
+    pass
+
+
+class E_TblPPr(CT_TblPPr, tag="tblpPr"):
+    pass
+
+
+class E_TblOverlap(CT_TblOverlap, tag="tblOverlap"):
+    pass
+
+
+class E_BidiVisual(CT_OnOff, tag="bidiVisual"):
+    pass
+
+
+class E_TblStyleRowBandSize(CT_DecimalNumber, tag="tblStyleRowBandSize"):
+    pass
+
+
+class E_TblStyleColBandSize(CT_DecimalNumber, tag="tblStyleColBandSize"):
+    pass
+
+
+class E_TblWidth(CT_TblWidth, tag="tblW"):
+    pass
+
+
+class E_TblInd(CT_TblWidth, tag="tblInd"):
+    pass
+
+
+class E_TblBorders(CT_TblBorders, tag="tblBorders"):
+    pass
+
+
+class E_TblLayout(CT_TblLayoutType, tag="tblLayout"):
+    pass
+
+
+class E_TblCellMar(CT_TblCellMar, tag="tblCellMar"):
+    pass
+
+
+class E_TblLook(CT_TblLook, tag="tblLook"):
+    pass
+
+
+class E_TblCaption(CT_String, tag="tblCaption"):
+    pass
+
+
+class E_TblDescription(CT_String, tag="tblDescription"):
+    pass
+
+
+class E_TblPrChange(CT_TblPrChange, tag="tblPrChange"):
+    pass
+
+
+class E_TblPrExChange(CT_TblPrExChange, tag="tblPrExChange"):
     pass
 
 

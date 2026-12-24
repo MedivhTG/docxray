@@ -917,3 +917,13 @@ class SE_TBL_WIDTH(StrEnum):
 class SE_MERGE(StrEnum):
     CONTINUE = "continue"
     RESTART = "restart"
+
+
+class SE_TBL_LAYOUT_TYPE(StrEnum):
+    FIXED = "fixed"
+    AUTOFIT = "autofit"
+
+
+class SE_TBL_OVERLAP(StrEnum):
+    NEVER = "never"
+    OVERLAP = "overlap"
