@@ -517,7 +517,6 @@ class CT_TextboxTightWrap(OxmlNSWml):
     val = AttrReq[E.SE_TEXTBOX_TIGHT_WRAP]()
 
 
-# TODO: end
 class CT_PPrBase(OxmlNSWml):
     @property
     def pStyle(self) -> E_PStyle | None:
@@ -2314,7 +2313,6 @@ class CT_FtnEdn(OxmlNSWml):
         return self.many(*EG_BlockLevelElts)
 
 
-# TODO: end
 class CT_FtnProps(OxmlNSWml):
     @property
     def pos(self) -> E_FtnPos | None:
@@ -2413,6 +2411,426 @@ class CT_OdsoFieldMapData(OxmlNSWml):
     @property
     def dynamicAddress(self) -> E_DynamicAddress | None:
         return self.one_or_none(E_DynamicAddress)
+
+
+class CT_MailMergeSourceType(OxmlNSWml):
+    val = AttrReq[E.SE_MAIL_MERGE_SOURCE_TYPE]()
+
+
+class CT_Odso(OxmlNSWml):
+    @property
+    def udl(self) -> E_Udl | None:
+        return self.one_or_none(E_Udl)
+
+    @property
+    def table(self) -> E_Table | None:
+        return self.one_or_none(E_Table)
+
+    @property
+    def src(self) -> E_Src | None:
+        return self.one_or_none(E_Src)
+
+    @property
+    def colDelim(self) -> E_ColDelim | None:
+        return self.one_or_none(E_ColDelim)
+
+    @property
+    def type(self) -> E_MailMergeSourceType | None:
+        return self.one_or_none(E_MailMergeSourceType)
+
+    @property
+    def fHdr(self) -> E_FHdr | None:
+        return self.one_or_none(E_FHdr)
+
+    @property
+    def fieldMapData(self) -> list[E_FieldMapData]:
+        return self.many(E_FieldMapData)
+
+    @property
+    def recipientData(self) -> list[E_OdsoRecipientData]:
+        return self.many(E_OdsoRecipientData)
+
+
+class CT_MailMerge(OxmlNSWml):
+    @property
+    def mainDocumentType(self) -> E_MainDocumentType:
+        return self.one(E_MainDocumentType)
+
+    @property
+    def linkToQuery(self) -> E_LinkToQuery | None:
+        return self.one_or_none(E_LinkToQuery)
+
+    @property
+    def dataType(self) -> E_MailMergeDataType:
+        return self.one(E_MailMergeDataType)
+
+    @property
+    def connectString(self) -> E_ConnectString | None:
+        return self.one_or_none(E_ConnectString)
+
+    @property
+    def query(self) -> E_Query | None:
+        return self.one_or_none(E_Query)
+
+    @property
+    def dataSource(self) -> E_DataSource | None:
+        return self.one_or_none(E_DataSource)
+
+    @property
+    def headerSource(self) -> E_HeaderSource | None:
+        return self.one_or_none(E_HeaderSource)
+
+    @property
+    def doNotSuppressBlankLines(self) -> E_DoNotSuppressBlankLines | None:
+        return self.one_or_none(E_DoNotSuppressBlankLines)
+
+    @property
+    def destination(self) -> E_MailMergeDest | None:
+        return self.one_or_none(E_MailMergeDest)
+
+    @property
+    def addressFieldName(self) -> E_AddressFieldName | None:
+        return self.one_or_none(E_AddressFieldName)
+
+    @property
+    def mailSubject(self) -> E_MailSubject | None:
+        return self.one_or_none(E_MailSubject)
+
+    @property
+    def mailAsAttachment(self) -> E_MailAsAttachment | None:
+        return self.one_or_none(E_MailAsAttachment)
+
+    @property
+    def viewMergedData(self) -> E_ViewMergedData | None:
+        return self.one_or_none(E_ViewMergedData)
+
+    @property
+    def activeRecord(self) -> E_ActiveRecord | None:
+        return self.one_or_none(E_ActiveRecord)
+
+    @property
+    def checkErrors(self) -> E_CheckErrors | None:
+        return self.one_or_none(E_CheckErrors)
+
+    @property
+    def odso(self) -> E_Odso | None:
+        return self.one_or_none(E_Odso)
+
+
+class CT_TargetScreenSz(OxmlNSWml):
+    val = AttrReq[E.SE_TARGET_SCREEN_SZ]()
+
+
+class CT_Compat(OxmlNSWml):
+    @property
+    def useSingleBorderforContiguousCells(
+        self,
+    ) -> E_UseSingleBorderforContiguousCells | None:
+        return self.one_or_none(E_UseSingleBorderforContiguousCells)
+
+    @property
+    def wpJustification(self) -> E_WpJustification | None:
+        return self.one_or_none(E_WpJustification)
+
+    @property
+    def noTabHangInd(self) -> E_NoTabHangInd | None:
+        return self.one_or_none(E_NoTabHangInd)
+
+    @property
+    def noLeading(self) -> E_NoLeading | None:
+        return self.one_or_none(E_NoLeading)
+
+    @property
+    def spaceForUL(self) -> E_SpaceForUL | None:
+        return self.one_or_none(E_SpaceForUL)
+
+    @property
+    def noColumnBalance(self) -> E_NoColumnBalance | None:
+        return self.one_or_none(E_NoColumnBalance)
+
+    @property
+    def balanceSingleByteDoubleByteWidth(
+        self,
+    ) -> E_BalanceSingleByteDoubleByteWidth | None:
+        return self.one_or_none(E_BalanceSingleByteDoubleByteWidth)
+
+    @property
+    def noExtraLineSpacing(self) -> E_NoExtraLineSpacing | None:
+        return self.one_or_none(E_NoExtraLineSpacing)
+
+    @property
+    def doNotLeaveBackslashAlone(self) -> E_DoNotLeaveBackslashAlone | None:
+        return self.one_or_none(E_DoNotLeaveBackslashAlone)
+
+    @property
+    def ulTrailSpace(self) -> E_UlTrailSpace | None:
+        return self.one_or_none(E_UlTrailSpace)
+
+    @property
+    def doNotExpandShiftReturn(self) -> E_DoNotExpandShiftReturn | None:
+        return self.one_or_none(E_DoNotExpandShiftReturn)
+
+    @property
+    def spacingInWholePoints(self) -> E_SpacingInWholePoints | None:
+        return self.one_or_none(E_SpacingInWholePoints)
+
+    @property
+    def lineWrapLikeWord6(self) -> E_LineWrapLikeWord6 | None:
+        return self.one_or_none(E_LineWrapLikeWord6)
+
+    @property
+    def printBodyTextBeforeHeader(self) -> E_PrintBodyTextBeforeHeader | None:
+        return self.one_or_none(E_PrintBodyTextBeforeHeader)
+
+    @property
+    def printColBlack(self) -> E_PrintColBlack | None:
+        return self.one_or_none(E_PrintColBlack)
+
+    @property
+    def wpSpaceWidth(self) -> E_WpSpaceWidth | None:
+        return self.one_or_none(E_WpSpaceWidth)
+
+    @property
+    def showBreaksInFrames(self) -> E_ShowBreaksInFrames | None:
+        return self.one_or_none(E_ShowBreaksInFrames)
+
+    @property
+    def subFontBySize(self) -> E_SubFontBySize | None:
+        return self.one_or_none(E_SubFontBySize)
+
+    @property
+    def suppressBottomSpacing(self) -> E_SuppressBottomSpacing | None:
+        return self.one_or_none(E_SuppressBottomSpacing)
+
+    @property
+    def suppressTopSpacing(self) -> E_SuppressTopSpacing | None:
+        return self.one_or_none(E_SuppressTopSpacing)
+
+    @property
+    def suppressSpacingAtTopOfPage(
+        self,
+    ) -> E_SuppressSpacingAtTopOfPage | None:
+        return self.one_or_none(E_SuppressSpacingAtTopOfPage)
+
+    @property
+    def suppressTopSpacingWP(self) -> E_SuppressTopSpacingWP | None:
+        return self.one_or_none(E_SuppressTopSpacingWP)
+
+    @property
+    def suppressSpBfAfterPgBrk(self) -> E_SuppressSpBfAfterPgBrk | None:
+        return self.one_or_none(E_SuppressSpBfAfterPgBrk)
+
+    @property
+    def swapBordersFacingPages(self) -> E_SwapBordersFacingPages | None:
+        return self.one_or_none(E_SwapBordersFacingPages)
+
+    @property
+    def convMailMergeEsc(self) -> E_ConvMailMergeEsc | None:
+        return self.one_or_none(E_ConvMailMergeEsc)
+
+    @property
+    def truncateFontHeightsLikeWP6(
+        self,
+    ) -> E_TruncateFontHeightsLikeWP6 | None:
+        return self.one_or_none(E_TruncateFontHeightsLikeWP6)
+
+    @property
+    def mwSmallCaps(self) -> E_MwSmallCaps | None:
+        return self.one_or_none(E_MwSmallCaps)
+
+    @property
+    def usePrinterMetrics(self) -> E_UsePrinterMetrics | None:
+        return self.one_or_none(E_UsePrinterMetrics)
+
+    @property
+    def doNotSuppressParagraphBorders(
+        self,
+    ) -> E_DoNotSuppressParagraphBorders | None:
+        return self.one_or_none(E_DoNotSuppressParagraphBorders)
+
+    @property
+    def wrapTrailSpaces(self) -> E_WrapTrailSpaces | None:
+        return self.one_or_none(E_WrapTrailSpaces)
+
+    @property
+    def footnoteLayoutLikeWW8(self) -> E_FootnoteLayoutLikeWW8 | None:
+        return self.one_or_none(E_FootnoteLayoutLikeWW8)
+
+    @property
+    def shapeLayoutLikeWW8(self) -> E_ShapeLayoutLikeWW8 | None:
+        return self.one_or_none(E_ShapeLayoutLikeWW8)
+
+    @property
+    def alignTablesRowByRow(self) -> E_AlignTablesRowByRow | None:
+        return self.one_or_none(E_AlignTablesRowByRow)
+
+    @property
+    def forgetLastTabAlignment(self) -> E_ForgetLastTabAlignment | None:
+        return self.one_or_none(E_ForgetLastTabAlignment)
+
+    @property
+    def adjustLineHeightInTable(self) -> E_AdjustLineHeightInTable | None:
+        return self.one_or_none(E_AdjustLineHeightInTable)
+
+    @property
+    def autoSpaceLikeWord95(self) -> E_AutoSpaceLikeWord95 | None:
+        return self.one_or_none(E_AutoSpaceLikeWord95)
+
+    @property
+    def noSpaceRaiseLower(self) -> E_NoSpaceRaiseLower | None:
+        return self.one_or_none(E_NoSpaceRaiseLower)
+
+    @property
+    def doNotUseHTMLParagraphAutoSpacing(
+        self,
+    ) -> E_DoNotUseHTMLParagraphAutoSpacing | None:
+        return self.one_or_none(E_DoNotUseHTMLParagraphAutoSpacing)
+
+    @property
+    def layoutRawTableWidth(self) -> E_LayoutRawTableWidth | None:
+        return self.one_or_none(E_LayoutRawTableWidth)
+
+    @property
+    def layoutTableRowsApart(self) -> E_LayoutTableRowsApart | None:
+        return self.one_or_none(E_LayoutTableRowsApart)
+
+    @property
+    def useWord97LineBreakRules(self) -> E_UseWord97LineBreakRules | None:
+        return self.one_or_none(E_UseWord97LineBreakRules)
+
+    @property
+    def doNotBreakWrappedTables(self) -> E_DoNotBreakWrappedTables | None:
+        return self.one_or_none(E_DoNotBreakWrappedTables)
+
+    @property
+    def doNotSnapToGridInCell(self) -> E_DoNotSnapToGridInCell | None:
+        return self.one_or_none(E_DoNotSnapToGridInCell)
+
+    @property
+    def selectFldWithFirstOrLastChar(
+        self,
+    ) -> E_SelectFldWithFirstOrLastChar | None:
+        return self.one_or_none(E_SelectFldWithFirstOrLastChar)
+
+    @property
+    def applyBreakingRules(self) -> E_ApplyBreakingRules | None:
+        return self.one_or_none(E_ApplyBreakingRules)
+
+    @property
+    def doNotWrapTextWithPunct(self) -> E_DoNotWrapTextWithPunct | None:
+        return self.one_or_none(E_DoNotWrapTextWithPunct)
+
+    @property
+    def doNotUseEastAsianBreakRules(
+        self,
+    ) -> E_DoNotUseEastAsianBreakRules | None:
+        return self.one_or_none(E_DoNotUseEastAsianBreakRules)
+
+    @property
+    def useWord2002TableStyleRules(
+        self,
+    ) -> E_UseWord2002TableStyleRules | None:
+        return self.one_or_none(E_UseWord2002TableStyleRules)
+
+    @property
+    def growAutofit(self) -> E_GrowAutofit | None:
+        return self.one_or_none(E_GrowAutofit)
+
+    @property
+    def useFELayout(self) -> E_UseFELayout | None:
+        return self.one_or_none(E_UseFELayout)
+
+    @property
+    def useNormalStyleForList(self) -> E_UseNormalStyleForList | None:
+        return self.one_or_none(E_UseNormalStyleForList)
+
+    @property
+    def doNotUseIndentAsNumberingTabStop(
+        self,
+    ) -> E_DoNotUseIndentAsNumberingTabStop | None:
+        return self.one_or_none(E_DoNotUseIndentAsNumberingTabStop)
+
+    @property
+    def useAltKinsokuLineBreakRules(
+        self,
+    ) -> E_UseAltKinsokuLineBreakRules | None:
+        return self.one_or_none(E_UseAltKinsokuLineBreakRules)
+
+    @property
+    def allowSpaceOfSameStyleInTable(
+        self,
+    ) -> E_AllowSpaceOfSameStyleInTable | None:
+        return self.one_or_none(E_AllowSpaceOfSameStyleInTable)
+
+    @property
+    def doNotSuppressIndentation(self) -> E_DoNotSuppressIndentation | None:
+        return self.one_or_none(E_DoNotSuppressIndentation)
+
+    @property
+    def doNotAutofitConstrainedTables(
+        self,
+    ) -> E_DoNotAutofitConstrainedTables | None:
+        return self.one_or_none(E_DoNotAutofitConstrainedTables)
+
+    @property
+    def autofitToFirstFixedWidthCell(
+        self,
+    ) -> E_AutofitToFirstFixedWidthCell | None:
+        return self.one_or_none(E_AutofitToFirstFixedWidthCell)
+
+    @property
+    def underlineTabInNumList(self) -> E_UnderlineTabInNumList | None:
+        return self.one_or_none(E_UnderlineTabInNumList)
+
+    @property
+    def displayHangulFixedWidth(self) -> E_DisplayHangulFixedWidth | None:
+        return self.one_or_none(E_DisplayHangulFixedWidth)
+
+    @property
+    def splitPgBreakAndParaMark(self) -> E_SplitPgBreakAndParaMark | None:
+        return self.one_or_none(E_SplitPgBreakAndParaMark)
+
+    @property
+    def doNotVertAlignCellWithSp(self) -> E_DoNotVertAlignCellWithSp | None:
+        return self.one_or_none(E_DoNotVertAlignCellWithSp)
+
+    @property
+    def doNotBreakConstrainedForcedTable(
+        self,
+    ) -> E_DoNotBreakConstrainedForcedTable | None:
+        return self.one_or_none(E_DoNotBreakConstrainedForcedTable)
+
+    @property
+    def doNotVertAlignInTxbx(self) -> E_DoNotVertAlignInTxbx | None:
+        return self.one_or_none(E_DoNotVertAlignInTxbx)
+
+    @property
+    def useAnsiKerningPairs(self) -> E_UseAnsiKerningPairs | None:
+        return self.one_or_none(E_UseAnsiKerningPairs)
+
+    @property
+    def cachedColBalance(self) -> E_CachedColBalance | None:
+        return self.one_or_none(E_CachedColBalance)
+
+    @property
+    def compatSetting(self) -> list[E_CompatSetting]:
+        return self.many(E_CompatSetting)
+
+
+class CT_CompatSetting(OxmlNSWml):
+    name = AttrOpt()
+    uri = AttrOpt()
+    val = AttrOpt()
+
+
+class CT_DocVar(OxmlNSWml):
+    name = AttrReq()
+    val = AttrReq()
+
+
+# TODO: end
+class CT_DocVars(OxmlNSWml):
+    pass
 
 
 # -------------------- ELEMENTS --------------------
@@ -3801,6 +4219,390 @@ class E_MappedName(CT_String, tag="mappedName"):
 
 
 class E_DynamicAddress(CT_OnOff, tag="dynamicAddress"):
+    pass
+
+
+class E_Udl(CT_String, tag="udl"):
+    pass
+
+
+class E_Table(CT_String, tag="table"):
+    pass
+
+
+class E_Src(CT_Rel, tag="src"):
+    pass
+
+
+class E_ColDelim(CT_DecimalNumber, tag="colDelim"):
+    pass
+
+
+class E_MailMergeSourceType(CT_MailMergeSourceType, tag="type"):
+    pass
+
+
+class E_FHdr(CT_OnOff, tag="fHdr"):
+    pass
+
+
+class E_FieldMapData(CT_OdsoFieldMapData, tag="fieldMapData"):
+    pass
+
+
+class E_OdsoRecipientData(CT_Rel, tag="recipientData"):
+    pass
+
+
+class E_MainDocumentType(CT_MailMergeDocType, tag="mainDocumentType"):
+    pass
+
+
+class E_LinkToQuery(CT_OnOff, tag="linkToQuery"):
+    pass
+
+
+class E_MailMergeDataType(CT_MailMergeDataType, tag="dataType"):
+    pass
+
+
+class E_ConnectString(CT_String, tag="connectString"):
+    pass
+
+
+class E_Query(CT_String, tag="query"):
+    pass
+
+
+class E_DataSource(CT_Rel, tag="dataSource"):
+    pass
+
+
+class E_HeaderSource(CT_Rel, tag="headerSource"):
+    pass
+
+
+class E_DoNotSuppressBlankLines(CT_OnOff, tag="doNotSuppressBlankLines"):
+    pass
+
+
+class E_MailMergeDest(CT_MailMergeDest, tag="destination"):
+    pass
+
+
+class E_AddressFieldName(CT_String, tag="addressFieldName"):
+    pass
+
+
+class E_MailSubject(CT_String, tag="mailSubject"):
+    pass
+
+
+class E_MailAsAttachment(CT_OnOff, tag="mailAsAttachment"):
+    pass
+
+
+class E_ViewMergedData(CT_OnOff, tag="viewMergedData"):
+    pass
+
+
+class E_ActiveRecord(CT_DecimalNumber, tag="activeRecord"):
+    pass
+
+
+class E_CheckErrors(CT_DecimalNumber, tag="checkErrors"):
+    pass
+
+
+class E_Odso(CT_Odso, tag="odso"):
+    pass
+
+
+class E_UseSingleBorderforContiguousCells(
+    CT_OnOff, tag="useSingleBorderforContiguousCells"
+):
+    pass
+
+
+class E_WpJustification(CT_OnOff, tag="wpJustification"):
+    pass
+
+
+class E_NoTabHangInd(CT_OnOff, tag="noTabHangInd"):
+    pass
+
+
+class E_NoLeading(CT_OnOff, tag="noLeading"):
+    pass
+
+
+class E_SpaceForUL(CT_OnOff, tag="spaceForUL"):
+    pass
+
+
+class E_NoColumnBalance(CT_OnOff, tag="noColumnBalance"):
+    pass
+
+
+class E_BalanceSingleByteDoubleByteWidth(
+    CT_OnOff, tag="balanceSingleByteDoubleByteWidth"
+):
+    pass
+
+
+class E_NoExtraLineSpacing(CT_OnOff, tag="noExtraLineSpacing"):
+    pass
+
+
+class E_DoNotLeaveBackslashAlone(CT_OnOff, tag="doNotLeaveBackslashAlone"):
+    pass
+
+
+class E_UlTrailSpace(CT_OnOff, tag="ulTrailSpace"):
+    pass
+
+
+class E_DoNotExpandShiftReturn(CT_OnOff, tag="doNotExpandShiftReturn"):
+    pass
+
+
+class E_SpacingInWholePoints(CT_OnOff, tag="spacingInWholePoints"):
+    pass
+
+
+class E_LineWrapLikeWord6(CT_OnOff, tag="lineWrapLikeWord6"):
+    pass
+
+
+class E_PrintBodyTextBeforeHeader(CT_OnOff, tag="printBodyTextBeforeHeader"):
+    pass
+
+
+class E_PrintColBlack(CT_OnOff, tag="printColBlack"):
+    pass
+
+
+class E_WpSpaceWidth(CT_OnOff, tag="wpSpaceWidth"):
+    pass
+
+
+class E_ShowBreaksInFrames(CT_OnOff, tag="showBreaksInFrames"):
+    pass
+
+
+class E_SubFontBySize(CT_OnOff, tag="subFontBySize"):
+    pass
+
+
+class E_SuppressBottomSpacing(CT_OnOff, tag="suppressBottomSpacing"):
+    pass
+
+
+class E_SuppressTopSpacing(CT_OnOff, tag="suppressTopSpacing"):
+    pass
+
+
+class E_SuppressSpacingAtTopOfPage(CT_OnOff, tag="suppressSpacingAtTopOfPage"):
+    pass
+
+
+class E_SuppressTopSpacingWP(CT_OnOff, tag="suppressTopSpacingWP"):
+    pass
+
+
+class E_SuppressSpBfAfterPgBrk(CT_OnOff, tag="suppressSpBfAfterPgBrk"):
+    pass
+
+
+class E_SwapBordersFacingPages(CT_OnOff, tag="swapBordersFacingPages"):
+    pass
+
+
+class E_ConvMailMergeEsc(CT_OnOff, tag="convMailMergeEsc"):
+    pass
+
+
+class E_TruncateFontHeightsLikeWP6(CT_OnOff, tag="truncateFontHeightsLikeWP6"):
+    pass
+
+
+class E_MwSmallCaps(CT_OnOff, tag="mwSmallCaps"):
+    pass
+
+
+class E_UsePrinterMetrics(CT_OnOff, tag="usePrinterMetrics"):
+    pass
+
+
+class E_DoNotSuppressParagraphBorders(
+    CT_OnOff, tag="doNotSuppressParagraphBorders"
+):
+    pass
+
+
+class E_WrapTrailSpaces(CT_OnOff, tag="wrapTrailSpaces"):
+    pass
+
+
+class E_FootnoteLayoutLikeWW8(CT_OnOff, tag="footnoteLayoutLikeWW8"):
+    pass
+
+
+class E_ShapeLayoutLikeWW8(CT_OnOff, tag="shapeLayoutLikeWW8"):
+    pass
+
+
+class E_AlignTablesRowByRow(CT_OnOff, tag="alignTablesRowByRow"):
+    pass
+
+
+class E_ForgetLastTabAlignment(CT_OnOff, tag="forgetLastTabAlignment"):
+    pass
+
+
+class E_AdjustLineHeightInTable(CT_OnOff, tag="adjustLineHeightInTable"):
+    pass
+
+
+class E_AutoSpaceLikeWord95(CT_OnOff, tag="autoSpaceLikeWord95"):
+    pass
+
+
+class E_NoSpaceRaiseLower(CT_OnOff, tag="noSpaceRaiseLower"):
+    pass
+
+
+class E_DoNotUseHTMLParagraphAutoSpacing(
+    CT_OnOff, tag="doNotUseHTMLParagraphAutoSpacing"
+):
+    pass
+
+
+class E_LayoutRawTableWidth(CT_OnOff, tag="layoutRawTableWidth"):
+    pass
+
+
+class E_LayoutTableRowsApart(CT_OnOff, tag="layoutTableRowsApart"):
+    pass
+
+
+class E_UseWord97LineBreakRules(CT_OnOff, tag="useWord97LineBreakRules"):
+    pass
+
+
+class E_DoNotBreakWrappedTables(CT_OnOff, tag="doNotBreakWrappedTables"):
+    pass
+
+
+class E_DoNotSnapToGridInCell(CT_OnOff, tag="doNotSnapToGridInCell"):
+    pass
+
+
+class E_SelectFldWithFirstOrLastChar(
+    CT_OnOff, tag="selectFldWithFirstOrLastChar"
+):
+    pass
+
+
+class E_ApplyBreakingRules(CT_OnOff, tag="applyBreakingRules"):
+    pass
+
+
+class E_DoNotWrapTextWithPunct(CT_OnOff, tag="doNotWrapTextWithPunct"):
+    pass
+
+
+class E_DoNotUseEastAsianBreakRules(
+    CT_OnOff, tag="doNotUseEastAsianBreakRules"
+):
+    pass
+
+
+class E_UseWord2002TableStyleRules(CT_OnOff, tag="useWord2002TableStyleRules"):
+    pass
+
+
+class E_GrowAutofit(CT_OnOff, tag="growAutofit"):
+    pass
+
+
+class E_UseFELayout(CT_OnOff, tag="useFELayout"):
+    pass
+
+
+class E_UseNormalStyleForList(CT_OnOff, tag="useNormalStyleForList"):
+    pass
+
+
+class E_DoNotUseIndentAsNumberingTabStop(
+    CT_OnOff, tag="doNotUseIndentAsNumberingTabStop"
+):
+    pass
+
+
+class E_UseAltKinsokuLineBreakRules(
+    CT_OnOff, tag="useAltKinsokuLineBreakRules"
+):
+    pass
+
+
+class E_AllowSpaceOfSameStyleInTable(
+    CT_OnOff, tag="allowSpaceOfSameStyleInTable"
+):
+    pass
+
+
+class E_DoNotSuppressIndentation(CT_OnOff, tag="doNotSuppressIndentation"):
+    pass
+
+
+class E_DoNotAutofitConstrainedTables(
+    CT_OnOff, tag="doNotAutofitConstrainedTables"
+):
+    pass
+
+
+class E_AutofitToFirstFixedWidthCell(
+    CT_OnOff, tag="autofitToFirstFixedWidthCell"
+):
+    pass
+
+
+class E_UnderlineTabInNumList(CT_OnOff, tag="underlineTabInNumList"):
+    pass
+
+
+class E_DisplayHangulFixedWidth(CT_OnOff, tag="displayHangulFixedWidth"):
+    pass
+
+
+class E_SplitPgBreakAndParaMark(CT_OnOff, tag="splitPgBreakAndParaMark"):
+    pass
+
+
+class E_DoNotVertAlignCellWithSp(CT_OnOff, tag="doNotVertAlignCellWithSp"):
+    pass
+
+
+class E_DoNotBreakConstrainedForcedTable(
+    CT_OnOff, tag="doNotBreakConstrainedForcedTable"
+):
+    pass
+
+
+class E_DoNotVertAlignInTxbx(CT_OnOff, tag="doNotVertAlignInTxbx"):
+    pass
+
+
+class E_UseAnsiKerningPairs(CT_OnOff, tag="useAnsiKerningPairs"):
+    pass
+
+
+class E_CachedColBalance(CT_OnOff, tag="cachedColBalance"):
+    pass
+
+
+class E_CompatSetting(CT_CompatSetting, tag="compatSetting"):
     pass
 
 

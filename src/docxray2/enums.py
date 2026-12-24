@@ -945,3 +945,29 @@ class SE_RESTART_NUMBER(StrEnum):
     CONTINUOUS = "continuous"
     EACH_SECT = "eachSect"
     EACH_PAGE = "eachPage"
+
+
+class SE_MAIL_MERGE_SOURCE_TYPE(StrEnum):
+    DATABASE = "database"
+    ADDRESS_BOOK = "addressBook"
+    DOCUMENT1 = "document1"
+    DOCUMENT2 = "document2"
+    TEXT = "text"
+    EMAIL = "email"
+    NATIVE = "native"
+    LEGACY = "legacy"
+    MASTER = "master"
+
+
+class SE_TARGET_SCREEN_SZ(StrEnum):
+    SZ_544_376 = "544x376"
+    SZ_640_480 = "640x480"
+    SZ_720_512 = "720x512"
+    SZ_800_600 = "800x600"
+    SZ_1024_768 = "1024x768"
+    SZ_1152_882 = "1152x882"
+    SZ_1152_900 = "1152x900"
+    SZ_1280_1024 = "1280x1024"
+    SZ_1600_1200 = "1600x1200"
+    SZ_1800_1440 = "1800x1440"
+    SZ_1920_1200 = "1920x1200"
