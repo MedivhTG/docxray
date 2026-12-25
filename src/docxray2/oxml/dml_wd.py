@@ -12,6 +12,9 @@ class OxmlNSDrawing(Oxml, ns="wp", nsmap=NSMAP, schemas=DRAWING_SCHEMAS):
     pass
 
 
+# -------------------- COMPLEX TYPES --------------------
+
+
 # TODO: end
 class CT_Inline(OxmlNSDrawing):
     pass

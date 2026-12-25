@@ -55,6 +55,9 @@ class OxmlNSDocumentPropertiesCustom(
     pass
 
 
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_Properties(OxmlNSDocumentPropertiesCustom):
     @property
     def properties(self) -> list[E_Property]:

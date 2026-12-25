@@ -22,6 +22,15 @@ class OxmlNSDocumentPropertiesExtended(
     pass
 
 
+# -------------------- CACHED --------------------
+
+_XML_STRING = (NAMESPACE.XML_SCHEMA, "string")
+_XML_INT = (NAMESPACE.XML_SCHEMA, "int")
+_XML_BOOLEAN = (NAMESPACE.XML_SCHEMA, "boolean")
+
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_Properties(OxmlNSDocumentPropertiesExtended):
     @property
     def template(self) -> E_Template | None:
@@ -157,65 +166,95 @@ class E_Properties(CT_Properties, tag="Properties"):
     pass
 
 
-class E_Template(OxmlNSDocumentPropertiesExtended, tag="Template"):
-    pass
-
-
-class E_Manager(OxmlNSDocumentPropertiesExtended, tag="Manager"):
-    pass
-
-
-class E_Company(OxmlNSDocumentPropertiesExtended, tag="Company"):
-    pass
-
-
-class E_Pages(OxmlNSDocumentPropertiesExtended, tag="Pages"):
-    content = Content[int]()
-
-
-class E_Words(OxmlNSDocumentPropertiesExtended, tag="Words"):
-    content = Content[int]()
-
-
-class E_Characters(OxmlNSDocumentPropertiesExtended, tag="Characters"):
-    content = Content[int]()
-
-
-class E_PresentationFormat(
-    OxmlNSDocumentPropertiesExtended, tag="PresentationFormat"
+class E_Template(
+    OxmlNSDocumentPropertiesExtended, tag="Template", schema_type=_XML_STRING
 ):
     pass
 
 
-class E_Lines(OxmlNSDocumentPropertiesExtended, tag="Lines"):
+class E_Manager(
+    OxmlNSDocumentPropertiesExtended, tag="Manager", schema_type=_XML_STRING
+):
+    pass
+
+
+class E_Company(
+    OxmlNSDocumentPropertiesExtended, tag="Company", schema_type=_XML_STRING
+):
+    pass
+
+
+class E_Pages(
+    OxmlNSDocumentPropertiesExtended, tag="Pages", schema_type=_XML_INT
+):
     content = Content[int]()
 
 
-class E_Paragraphs(OxmlNSDocumentPropertiesExtended, tag="Paragraphs"):
+class E_Words(
+    OxmlNSDocumentPropertiesExtended, tag="Words", schema_type=_XML_INT
+):
     content = Content[int]()
 
 
-class E_Slides(OxmlNSDocumentPropertiesExtended, tag="Slides"):
+class E_Characters(
+    OxmlNSDocumentPropertiesExtended, tag="Characters", schema_type=_XML_INT
+):
     content = Content[int]()
 
 
-class E_Notes(OxmlNSDocumentPropertiesExtended, tag="Notes"):
+class E_PresentationFormat(
+    OxmlNSDocumentPropertiesExtended,
+    tag="PresentationFormat",
+    schema_type=_XML_STRING,
+):
+    pass
+
+
+class E_Lines(
+    OxmlNSDocumentPropertiesExtended, tag="Lines", schema_type=_XML_INT
+):
     content = Content[int]()
 
 
-class E_TotalTime(OxmlNSDocumentPropertiesExtended, tag="TotalTime"):
+class E_Paragraphs(
+    OxmlNSDocumentPropertiesExtended, tag="Paragraphs", schema_type=_XML_INT
+):
     content = Content[int]()
 
 
-class E_HiddenSlides(OxmlNSDocumentPropertiesExtended, tag="HiddenSlides"):
+class E_Slides(
+    OxmlNSDocumentPropertiesExtended, tag="Slides", schema_type=_XML_INT
+):
     content = Content[int]()
 
 
-class E_MMClips(OxmlNSDocumentPropertiesExtended, tag="MMClips"):
+class E_Notes(
+    OxmlNSDocumentPropertiesExtended, tag="Notes", schema_type=_XML_INT
+):
     content = Content[int]()
 
 
-class E_ScaleCrop(OxmlNSDocumentPropertiesExtended, tag="ScaleCrop"):
+class E_TotalTime(
+    OxmlNSDocumentPropertiesExtended, tag="TotalTime", schema_type=_XML_INT
+):
+    content = Content[int]()
+
+
+class E_HiddenSlides(
+    OxmlNSDocumentPropertiesExtended, tag="HiddenSlides", schema_type=_XML_INT
+):
+    content = Content[int]()
+
+
+class E_MMClips(
+    OxmlNSDocumentPropertiesExtended, tag="MMClips", schema_type=_XML_INT
+):
+    content = Content[int]()
+
+
+class E_ScaleCrop(
+    OxmlNSDocumentPropertiesExtended, tag="ScaleCrop", schema_type=_XML_BOOLEAN
+):
     content = Content[bool](xs_boolean)
 
 
@@ -227,21 +266,33 @@ class E_TitlesOfParts(CT_VectorLpstr, tag="TitlesOfParts"):
     pass
 
 
-class E_LinksUpToDate(OxmlNSDocumentPropertiesExtended, tag="LinksUpToDate"):
+class E_LinksUpToDate(
+    OxmlNSDocumentPropertiesExtended,
+    tag="LinksUpToDate",
+    schema_type=_XML_BOOLEAN,
+):
     content = Content[bool](xs_boolean)
 
 
 class E_CharactersWithSpaces(
-    OxmlNSDocumentPropertiesExtended, tag="CharactersWithSpaces"
+    OxmlNSDocumentPropertiesExtended,
+    tag="CharactersWithSpaces",
+    schema_type=_XML_INT,
 ):
     content = Content[int]()
 
 
-class E_SharedDoc(OxmlNSDocumentPropertiesExtended, tag="SharedDoc"):
+class E_SharedDoc(
+    OxmlNSDocumentPropertiesExtended, tag="SharedDoc", schema_type=_XML_BOOLEAN
+):
     content = Content[bool](xs_boolean)
 
 
-class E_HyperlinkBase(OxmlNSDocumentPropertiesExtended, tag="HyperlinkBase"):
+class E_HyperlinkBase(
+    OxmlNSDocumentPropertiesExtended,
+    tag="HyperlinkBase",
+    schema_type=_XML_STRING,
+):
     pass
 
 
@@ -250,7 +301,9 @@ class E_HLinks(CT_VectorVariant, tag="HLinks"):
 
 
 class E_HyperlinksChanged(
-    OxmlNSDocumentPropertiesExtended, tag="HyperlinksChanged"
+    OxmlNSDocumentPropertiesExtended,
+    tag="HyperlinksChanged",
+    schema_type=_XML_BOOLEAN,
 ):
     content = Content[bool](xs_boolean)
 
@@ -259,13 +312,21 @@ class E_DigSig(CT_DigSigBlob, tag="DigSig"):
     pass
 
 
-class E_Application(OxmlNSDocumentPropertiesExtended, tag="Application"):
+class E_Application(
+    OxmlNSDocumentPropertiesExtended,
+    tag="Application",
+    schema_type=_XML_STRING,
+):
     pass
 
 
-class E_AppVersion(OxmlNSDocumentPropertiesExtended, tag="AppVersion"):
+class E_AppVersion(
+    OxmlNSDocumentPropertiesExtended, tag="AppVersion", schema_type=_XML_STRING
+):
     pass
 
 
-class E_DocSecurity(OxmlNSDocumentPropertiesExtended, tag="DocSecurity"):
+class E_DocSecurity(
+    OxmlNSDocumentPropertiesExtended, tag="DocSecurity", schema_type=_XML_INT
+):
     content = Content[int]()

@@ -80,6 +80,9 @@ class NAMESPACE:
         "http://schemas.openxmlformats.org/schemaLibrary/2006/main"
     )
     DRAWING = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+    SHARED_TYPES = (
+        "http://schemas.openxmlformats.org/officeDocument/2006/sharedTypes"
+    )
     # W3C
     XML = "http://www.w3.org/XML/1998/namespace"
     XML_SCHEMA = "http://www.w3.org/2001/XMLSchema"

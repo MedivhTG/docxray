@@ -16,6 +16,13 @@ class OxmlNSBibliography(
     pass
 
 
+# -------------------- CACHED --------------------
+
+_SHARED_STRING = (NAMESPACE.SHARED_TYPES, "ST_String")
+
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_NameListType(OxmlNSBibliography):
     @property
     def person(self) -> list[E_Person]:
@@ -143,15 +150,15 @@ class E_Person(CT_PersonType, tag="Person"):
     pass
 
 
-class E_Last(OxmlNSBibliography, tag="Last"):
+class E_Last(OxmlNSBibliography, tag="Last", schema_type=_SHARED_STRING):
     pass
 
 
-class E_First(OxmlNSBibliography, tag="First"):
+class E_First(OxmlNSBibliography, tag="First", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Middle(OxmlNSBibliography, tag="Middle"):
+class E_Middle(OxmlNSBibliography, tag="Middle", schema_type=_SHARED_STRING):
     pass
 
 
@@ -159,7 +166,9 @@ class E_NameList(CT_NameListType, tag="NameList"):
     pass
 
 
-class E_Corporate(OxmlNSBibliography, tag="Corporate"):
+class E_Corporate(
+    OxmlNSBibliography, tag="Corporate", schema_type=_SHARED_STRING
+):
     pass
 
 
@@ -230,11 +239,15 @@ class E_Writer(CT_NameType, tag="Writer"):
 type AuthorType = E_Artist | E_Author | E_BookAuthor | E_Compiler | E_Composer | E_Conductor | E_Counsel | E_Director | E_Editor | E_Interviewee | E_Interviewer | E_Inventor | E_Performer | E_ProducerName | E_Translator | E_Writer
 
 
-class E_AbbreviatedCaseNumber(OxmlNSBibliography, tag="AbbreviatedCaseNumber"):
+class E_AbbreviatedCaseNumber(
+    OxmlNSBibliography, tag="AbbreviatedCaseNumber", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_AlbumTitle(OxmlNSBibliography, tag="AlbumTitle"):
+class E_AlbumTitle(
+    OxmlNSBibliography, tag="AlbumTitle", schema_type=_SHARED_STRING
+):
     pass
 
 
@@ -242,199 +255,265 @@ class E_Author2(CT_AuthorType, tag="Author"):
     pass
 
 
-class E_BookTitle(OxmlNSBibliography, tag="BookTitle"):
+class E_BookTitle(
+    OxmlNSBibliography, tag="BookTitle", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Broadcaster(OxmlNSBibliography, tag="Broadcaster"):
+class E_Broadcaster(
+    OxmlNSBibliography, tag="Broadcaster", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_BroadcastTitle(OxmlNSBibliography, tag="BroadcastTitle"):
+class E_BroadcastTitle(
+    OxmlNSBibliography, tag="BroadcastTitle", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_CaseNumber(OxmlNSBibliography, tag="CaseNumber"):
+class E_CaseNumber(
+    OxmlNSBibliography, tag="CaseNumber", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_ChapterNumber(OxmlNSBibliography, tag="ChapterNumber"):
+class E_ChapterNumber(
+    OxmlNSBibliography, tag="ChapterNumber", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_City(OxmlNSBibliography, tag="City"):
+class E_City(OxmlNSBibliography, tag="City", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Comments(OxmlNSBibliography, tag="Comments"):
+class E_Comments(
+    OxmlNSBibliography, tag="Comments", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_ConferenceName(OxmlNSBibliography, tag="ConferenceName"):
+class E_ConferenceName(
+    OxmlNSBibliography, tag="ConferenceName", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_CountryRegion(OxmlNSBibliography, tag="CountryRegion"):
+class E_CountryRegion(
+    OxmlNSBibliography, tag="CountryRegion", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Court(OxmlNSBibliography, tag="Court"):
+class E_Court(OxmlNSBibliography, tag="Court", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Day(OxmlNSBibliography, tag="Day"):
+class E_Day(OxmlNSBibliography, tag="Day", schema_type=_SHARED_STRING):
     pass
 
 
-class E_DayAccessed(OxmlNSBibliography, tag="DayAccessed"):
+class E_DayAccessed(
+    OxmlNSBibliography, tag="DayAccessed", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Department(OxmlNSBibliography, tag="Department"):
+class E_Department(
+    OxmlNSBibliography, tag="Department", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Distributor(OxmlNSBibliography, tag="Distributor"):
+class E_Distributor(
+    OxmlNSBibliography, tag="Distributor", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Edition(OxmlNSBibliography, tag="Edition"):
+class E_Edition(OxmlNSBibliography, tag="Edition", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Guid(OxmlNSBibliography, tag="Guid"):
+class E_Guid(OxmlNSBibliography, tag="Guid", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Institution(OxmlNSBibliography, tag="Institution"):
+class E_Institution(
+    OxmlNSBibliography, tag="Institution", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_InternetSiteTitle(OxmlNSBibliography, tag="InternetSiteTitle"):
+class E_InternetSiteTitle(
+    OxmlNSBibliography, tag="InternetSiteTitle", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Issue(OxmlNSBibliography, tag="Issue"):
+class E_Issue(OxmlNSBibliography, tag="Issue", schema_type=_SHARED_STRING):
     pass
 
 
-class E_JournalName(OxmlNSBibliography, tag="JournalName"):
+class E_JournalName(
+    OxmlNSBibliography, tag="JournalName", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_LCID(OxmlNSBibliography, tag="LCID"):
+class E_LCID(
+    OxmlNSBibliography,
+    tag="LCID",
+    schema_type=(NAMESPACE.SHARED_TYPES, "ST_Lang"),
+):
     pass
 
 
-class E_Medium(OxmlNSBibliography, tag="Medium"):
+class E_Medium(OxmlNSBibliography, tag="Medium", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Month(OxmlNSBibliography, tag="Month"):
+class E_Month(OxmlNSBibliography, tag="Month", schema_type=_SHARED_STRING):
     pass
 
 
-class E_MonthAccessed(OxmlNSBibliography, tag="MonthAccessed"):
+class E_MonthAccessed(
+    OxmlNSBibliography, tag="MonthAccessed", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_NumberVolumes(OxmlNSBibliography, tag="NumberVolumes"):
+class E_NumberVolumes(
+    OxmlNSBibliography, tag="NumberVolumes", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Pages(OxmlNSBibliography, tag="Pages"):
+class E_Pages(OxmlNSBibliography, tag="Pages", schema_type=_SHARED_STRING):
     pass
 
 
-class E_PatentNumber(OxmlNSBibliography, tag="PatentNumber"):
+class E_PatentNumber(
+    OxmlNSBibliography, tag="PatentNumber", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_PeriodicalTitle(OxmlNSBibliography, tag="PeriodicalTitle"):
+class E_PeriodicalTitle(
+    OxmlNSBibliography, tag="PeriodicalTitle", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_ProductionCompany(OxmlNSBibliography, tag="ProductionCompany"):
+class E_ProductionCompany(
+    OxmlNSBibliography, tag="ProductionCompany", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_PublicationTitle(OxmlNSBibliography, tag="PublicationTitle"):
+class E_PublicationTitle(
+    OxmlNSBibliography, tag="PublicationTitle", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Publisher(OxmlNSBibliography, tag="Publisher"):
+class E_Publisher(
+    OxmlNSBibliography, tag="Publisher", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_RecordingNumber(OxmlNSBibliography, tag="RecordingNumber"):
+class E_RecordingNumber(
+    OxmlNSBibliography, tag="RecordingNumber", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_RefOrder(OxmlNSBibliography, tag="RefOrder"):
+class E_RefOrder(
+    OxmlNSBibliography, tag="RefOrder", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Reporter(OxmlNSBibliography, tag="Reporter"):
+class E_Reporter(
+    OxmlNSBibliography, tag="Reporter", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_SourceType(OxmlNSBibliography, tag="SourceType"):
+class E_SourceType(
+    OxmlNSBibliography,
+    tag="SourceType",
+    schema_type=(NAMESPACE.SHARED_TYPES, "ST_SourceType"),
+):
     pass
 
 
-class E_ShortTitle(OxmlNSBibliography, tag="ShortTitle"):
+class E_ShortTitle(
+    OxmlNSBibliography, tag="ShortTitle", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_StandardNumber(OxmlNSBibliography, tag="StandardNumber"):
+class E_StandardNumber(
+    OxmlNSBibliography, tag="StandardNumber", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_StateProvince(OxmlNSBibliography, tag="StateProvince"):
+class E_StateProvince(
+    OxmlNSBibliography, tag="StateProvince", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Station(OxmlNSBibliography, tag="Station"):
+class E_Station(OxmlNSBibliography, tag="Station", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Tag(OxmlNSBibliography, tag="Tag"):
+class E_Tag(OxmlNSBibliography, tag="Tag", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Theater(OxmlNSBibliography, tag="Theater"):
+class E_Theater(OxmlNSBibliography, tag="Theater", schema_type=_SHARED_STRING):
     pass
 
 
-class E_ThesisType(OxmlNSBibliography, tag="ThesisType"):
+class E_ThesisType(
+    OxmlNSBibliography, tag="ThesisType", schema_type=_SHARED_STRING
+):
     pass
 
 
-class E_Title(OxmlNSBibliography, tag="Title"):
+class E_Title(OxmlNSBibliography, tag="Title", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Type(OxmlNSBibliography, tag="Type"):
+class E_Type(OxmlNSBibliography, tag="Type", schema_type=_SHARED_STRING):
     pass
 
 
-class E_URL(OxmlNSBibliography, tag="URL"):
+class E_URL(OxmlNSBibliography, tag="URL", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Version(OxmlNSBibliography, tag="Version"):
+class E_Version(OxmlNSBibliography, tag="Version", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Volume(OxmlNSBibliography, tag="Volume"):
+class E_Volume(OxmlNSBibliography, tag="Volume", schema_type=_SHARED_STRING):
     pass
 
 
-class E_Year(OxmlNSBibliography, tag="Year"):
+class E_Year(OxmlNSBibliography, tag="Year", schema_type=_SHARED_STRING):
     pass
 
 
-class E_YearAccessed(OxmlNSBibliography, tag="YearAccessed"):
+class E_YearAccessed(
+    OxmlNSBibliography, tag="YearAccessed", schema_type=_SHARED_STRING
+):
     pass
 
 

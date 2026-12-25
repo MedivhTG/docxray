@@ -16,6 +16,9 @@ class OxmlNSCustomXmlDataProperties(
     pass
 
 
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_DatastoreSchemaRef(OxmlNSCustomXmlDataProperties):
     uri = AttrReq("ds:uri")
 

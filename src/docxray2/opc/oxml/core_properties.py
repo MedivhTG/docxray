@@ -38,6 +38,10 @@ class OpcOxmlNSCoreProperties(
     pass
 
 
+# -------------------- CACHED --------------------
+
+_XML_STRING = (NAMESPACE.XML_SCHEMA, "string")
+
 # -------------------- COMPLEX TYPES --------------------
 
 
@@ -124,7 +128,7 @@ class E_CoreProperties(CT_CoreProperties, tag="coreProperties"):
 class E_Category(
     OpcOxmlNSCoreProperties,
     tag="category",
-    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+    schema_type=_XML_STRING,
 ):
     pass
 
@@ -132,7 +136,7 @@ class E_Category(
 class E_ContentStatus(
     OpcOxmlNSCoreProperties,
     tag="contentStatus",
-    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+    schema_type=_XML_STRING,
 ):
     pass
 
@@ -148,7 +152,7 @@ class E_Value(CT_Keyword, tag="value"):
 class E_LastModifiedBy(
     OpcOxmlNSCoreProperties,
     tag="lastModifiedBy",
-    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+    schema_type=_XML_STRING,
 ):
     pass
 
@@ -164,7 +168,7 @@ class E_LastPrinted(
 class E_Revision(
     OpcOxmlNSCoreProperties,
     tag="revision",
-    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+    schema_type=_XML_STRING,
 ):
     pass
 
@@ -172,6 +176,6 @@ class E_Revision(
 class E_Version(
     OpcOxmlNSCoreProperties,
     tag="version",
-    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+    schema_type=_XML_STRING,
 ):
     pass

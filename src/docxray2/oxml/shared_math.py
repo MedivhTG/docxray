@@ -12,6 +12,9 @@ class OxmlNSMath(Oxml, ns="m", nsmap=NSMAP, schemas=MATH_SCHEMAS):
     pass
 
 
+# -------------------- COMPLEX TYPES --------------------
+
+
 # TODO: end
 class CT_OMathPara(OxmlNSMath):
     pass

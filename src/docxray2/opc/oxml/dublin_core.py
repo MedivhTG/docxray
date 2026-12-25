@@ -25,6 +25,11 @@ class OpcOxmlNSDublinCoreTerms(OpcOxml, ns="dcterms", nsmap=NSMAP):
     pass
 
 
+# -------------------- CACHED --------------------
+
+_XML_ANY_TYPE = (NAMESPACE.XML_SCHEMA, "anyType")
+
+
 # -------------------- COMPLEX TYPES --------------------
 
 
@@ -35,61 +40,39 @@ class CT_W3CDTF(OpcOxmlNSDublinCoreTerms):
 # -------------------- ELEMENTS --------------------
 
 
-class E_Creator(
-    OpcOxmlNSDublinCore,
-    tag="creator",
-    schema_type=(NAMESPACE.XML_SCHEMA, "anyType"),
-):
+class E_Creator(OpcOxmlNSDublinCore, tag="creator", schema_type=_XML_ANY_TYPE):
     pass
 
 
 class E_Description(
-    OpcOxmlNSDublinCore,
-    tag="description",
-    schema_type=(NAMESPACE.XML_SCHEMA, "anyType"),
+    OpcOxmlNSDublinCore, tag="description", schema_type=_XML_ANY_TYPE
 ):
     pass
 
 
 class E_Identifier(
-    OpcOxmlNSDublinCore,
-    tag="identifier",
-    schema_type=(NAMESPACE.XML_SCHEMA, "anyType"),
+    OpcOxmlNSDublinCore, tag="identifier", schema_type=_XML_ANY_TYPE
 ):
     pass
 
 
 class E_Language(
-    OpcOxmlNSDublinCore,
-    tag="language",
-    schema_type=(NAMESPACE.XML_SCHEMA, "anyType"),
+    OpcOxmlNSDublinCore, tag="language", schema_type=_XML_ANY_TYPE
 ):
     pass
 
 
-class E_Subject(
-    OpcOxmlNSDublinCore,
-    tag="subject",
-    schema_type=(NAMESPACE.XML_SCHEMA, "anyType"),
-):
+class E_Subject(OpcOxmlNSDublinCore, tag="subject", schema_type=_XML_ANY_TYPE):
     pass
 
 
-class E_Title(
-    OpcOxmlNSDublinCore,
-    tag="title",
-    schema_type=(NAMESPACE.XML_SCHEMA, "anyType"),
-):
+class E_Title(OpcOxmlNSDublinCore, tag="title", schema_type=_XML_ANY_TYPE):
     pass
 
 
-class E_Created(
-    CT_W3CDTF, tag="created", schema_type=(NAMESPACE.XML_SCHEMA, "anyType")
-):
+class E_Created(CT_W3CDTF, tag="created", schema_type=_XML_ANY_TYPE):
     schemaType = AttrReq("xsi:type", fixed="dcterms:W3CDTF")
 
 
-class E_Modified(
-    CT_W3CDTF, tag="modified", schema_type=(NAMESPACE.XML_SCHEMA, "anyType")
-):
+class E_Modified(CT_W3CDTF, tag="modified", schema_type=_XML_ANY_TYPE):
     schemaType = AttrReq("xsi:type", fixed="dcterms:W3CDTF")
