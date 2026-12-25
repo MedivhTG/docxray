@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from collections.abc import Callable
-from typing import Any, ClassVar, Literal, Self, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, Self, TypeVar
 
 from lxml import etree
-from xsdkit import AttributeUse, Child, Element, SchemaSet, Type
+from xsdkit import AttributeUse, Element, Type
 from xsdkit.typing import XsdValue
 
 from .exceptions import (
@@ -17,6 +17,10 @@ from .exceptions import (
     OxmlSchemaValidationError,
 )
 from .serializers import xs_any
+
+if TYPE_CHECKING:
+    from .resources.schemas.mapping import SchemaMapping
+
 
 T = TypeVar("T")
 ELM_T = TypeVar("ELM_T", bound="BaseOxmlElement")
@@ -70,7 +74,7 @@ class BaseOxmlElement(etree.ElementBase):
     _tagname: ClassVar[str | None] = None
     _qname: ClassVar[etree.QName | None] = None
     _attrs: ClassVar[dict[str, Attr] | None] = None
-    _schemas: ClassVar[SchemaSet | None] = None
+    _schemas: ClassVar[SchemaMapping | None] = None
 
     def __init_subclass__(
         cls,
@@ -78,12 +82,13 @@ class BaseOxmlElement(etree.ElementBase):
         nsmap: Nsmap | None = None,
         ns: str | None = None,
         tag: str | None = None,
-        schemas: SchemaSet | None = None,
+        schemas: SchemaMapping | None = None,
+        schema_type: tuple[str | None, str] | None = None,
     ) -> None:
         super().__init_subclass__()
         cls._register_elm(nslookup, nsmap, ns, tag)
         cls._register_attrs()
-        cls._resolve_schemas(schemas)
+        cls._resolve_schemas(schemas, schema_type)
 
     def __repr__(self) -> str:
         # Now we can watch right cls name in debug
@@ -373,29 +378,40 @@ class BaseOxmlElement(etree.ElementBase):
                 cls._attrs[attr_name] = attr
 
     @classmethod
-    def _resolve_schemas(cls, schemas: SchemaSet | None = None) -> None:
+    def _resolve_schemas(
+        cls,
+        schemas: SchemaMapping | None = None,
+        schema_type: tuple[str | None, str] | None = None,
+    ) -> None:
         if schemas is not None:
             cls._schemas = schemas
         if cls._schemas is None:
             return
         schemas = cls._schemas
-        current_schema: Type | Element | Child | None = None
+        current_schema: Element | None = None
         qn = cls._qname
         if qn is None:
             return
-        tuple_name = (qn.namespace, qn.localname)
-        for element_schema in schemas.elements:
-            if element_schema.name == tuple_name:
-                current_schema = element_schema
-                break
-        for type_schema in schemas.types:
-            if type_schema.name == tuple_name:
-                current_schema = type_schema
-                break
-            for child_schema in type_schema.children:
-                if child_schema.name == tuple_name:
-                    current_schema = child_schema
-                    break
+        type_key = None
+        if schema_type:
+            type_key = schema_type
+        else:
+            base_cls = cls.__base__
+            if (
+                base_cls is not None
+                and issubclass(base_cls, BaseOxmlElement)
+                and base_cls._qname is None
+            ):
+                nsmap = base_cls._nsmap or {}
+                type_key = (
+                    nsmap.get(base_cls._namespace),
+                    base_cls.__name__,
+                )
+        if type_key is not None:
+            tuple_name = (qn.namespace, qn.localname) + type_key
+        else:
+            return
+        current_schema = schemas.get_schema(tuple_name)
         if current_schema is None:
             return
         _Registry.set_schema(cls, current_schema)
@@ -528,7 +544,7 @@ class AttrOpt[T = str](Attr):
 
 class _Registry:
     _attrs_map: dict[type[BaseOxmlElement], dict[str, Attr]] = {}
-    _elm_schemas: dict[type[BaseOxmlElement], Type | Element | Child] = {}
+    _elm_schemas: dict[type[BaseOxmlElement], Element] = {}
 
     @classmethod
     def attrs(cls, elm_cls: type[BaseOxmlElement]) -> dict[str, Attr]:
@@ -549,22 +565,20 @@ class _Registry:
 
     @classmethod
     def set_schema(
-        cls, elm_cls: type[BaseOxmlElement], schema: Element | Child | Type
+        cls, elm_cls: type[BaseOxmlElement], schema: Element
     ) -> None:
         cls._elm_schemas[elm_cls] = schema
 
     @classmethod
-    def get_schema(
-        cls, elm_cls: type[BaseOxmlElement]
-    ) -> Type | Element | Child | None:
+    def get_schema(cls, elm_cls: type[BaseOxmlElement]) -> Element | None:
         return cls._elm_schemas.get(elm_cls)
 
     @classmethod
     def get_type_schema(cls, elm_cls: type[BaseOxmlElement]) -> Type | None:
         schema = cls.get_schema(elm_cls)
-        if isinstance(schema, (Element, Child)):
-            return schema.type
-        return schema
+        if schema is None:
+            return None
+        return schema.type
 
 
 def elm_ns_cls_lookup(

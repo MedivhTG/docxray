@@ -82,7 +82,8 @@ class NAMESPACE:
     DRAWING = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
     # W3C
     XML = "http://www.w3.org/XML/1998/namespace"
-    XML_SHEMA_INSTANCE = "http://www.w3.org/2001/XMLSchema-instance"
+    XML_SCHEMA = "http://www.w3.org/2001/XMLSchema"
+    XML_SCHEMA_INSTANCE = "http://www.w3.org/2001/XMLSchema-instance"
     # Dublin Core
     DUBLIN_CORE = "http://purl.org/dc/elements/1.1/"
     DUBLIN_CORE_TERMS = "http://purl.org/dc/terms/"

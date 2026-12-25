@@ -17,6 +17,9 @@ class OpcOxmlNSMediaTypesStream(
     pass
 
 
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_Types(OpcOxmlNSMediaTypesStream):
     @property
     def defaults(self) -> list[E_Default]:

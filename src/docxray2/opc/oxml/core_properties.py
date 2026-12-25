@@ -38,6 +38,9 @@ class OpcOxmlNSCoreProperties(
     pass
 
 
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_CoreProperties(OpcOxmlNSCoreProperties):
     @property
     def category(self) -> E_Category | None:
@@ -118,11 +121,19 @@ class E_CoreProperties(CT_CoreProperties, tag="coreProperties"):
     pass
 
 
-class E_Category(OpcOxmlNSCoreProperties, tag="category"):
+class E_Category(
+    OpcOxmlNSCoreProperties,
+    tag="category",
+    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+):
     pass
 
 
-class E_ContentStatus(OpcOxmlNSCoreProperties, tag="contentStatus"):
+class E_ContentStatus(
+    OpcOxmlNSCoreProperties,
+    tag="contentStatus",
+    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+):
     pass
 
 
@@ -134,17 +145,33 @@ class E_Value(CT_Keyword, tag="value"):
     pass
 
 
-class E_LastModifiedBy(OpcOxmlNSCoreProperties, tag="lastModifiedBy"):
+class E_LastModifiedBy(
+    OpcOxmlNSCoreProperties,
+    tag="lastModifiedBy",
+    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+):
     pass
 
 
-class E_LastPrinted(OpcOxmlNSCoreProperties, tag="lastPrinted"):
+class E_LastPrinted(
+    OpcOxmlNSCoreProperties,
+    tag="lastPrinted",
+    schema_type=(NAMESPACE.XML_SCHEMA, "dateTime"),
+):
     content = Content[datetime](serializer=xs_datetime)
 
 
-class E_Revision(OpcOxmlNSCoreProperties, tag="revision"):
+class E_Revision(
+    OpcOxmlNSCoreProperties,
+    tag="revision",
+    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+):
     pass
 
 
-class E_Version(OpcOxmlNSCoreProperties, tag="version"):
+class E_Version(
+    OpcOxmlNSCoreProperties,
+    tag="version",
+    schema_type=(NAMESPACE.XML_SCHEMA, "string"),
+):
     pass

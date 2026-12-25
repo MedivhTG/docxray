@@ -18,6 +18,9 @@ class OpcOxmlNSRelationships(
     pass
 
 
+# -------------------- COMPLEX TYPES --------------------
+
+
 class CT_Relationships(OpcOxmlNSRelationships):
     @property
     def relationships(self) -> list[E_Relationship]:

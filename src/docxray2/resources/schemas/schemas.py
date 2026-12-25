@@ -2,6 +2,8 @@ from pathlib import Path
 
 from xsdkit import SchemaSet
 
+from .mapping import SchemaMapping
+
 _SCHEMAS_DIR = Path(__file__).parent
 _OPC_SEARCH_PATH = _SCHEMAS_DIR / "opc"
 _XMLT_SEARCH_PATH = _SCHEMAS_DIR / "xmlt"
@@ -30,37 +32,58 @@ def core_props_resolver(location: str, base: str | None) -> tuple[str, bytes]:
 
 
 # OPC
-CONTENT_TYPES_SCHEMAS = SchemaSet.from_file(
-    "opc-contentTypes.xsd", search_paths=[_OPC_SEARCH_PATH]
+CONTENT_TYPES_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "opc-contentTypes.xsd", search_paths=[_OPC_SEARCH_PATH]
+    )
 )
-CORE_PROPERTIES_SCHEMAS = SchemaSet.from_file(
-    "opc-coreProperties.xsd",
-    resolver=core_props_resolver,
+CORE_PROPERTIES_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "opc-coreProperties.xsd",
+        resolver=core_props_resolver,
+    )
 )
-RELATIONSHIPS_SCHEMAS = SchemaSet.from_file(
-    "opc-relationships.xsd", search_paths=[_OPC_SEARCH_PATH]
+RELATIONSHIPS_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "opc-relationships.xsd", search_paths=[_OPC_SEARCH_PATH]
+    )
 )
 # XMLT
-SHARED_BIBLIOGRAPHY_SCHEMAS = SchemaSet.from_file(
-    "shared-bibliography.xsd", search_paths=[_XMLT_SEARCH_PATH]
+SHARED_BIBLIOGRAPHY_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "shared-bibliography.xsd", search_paths=[_XMLT_SEARCH_PATH]
+    )
 )
-SHARED_CXDP_SCHEMAS = SchemaSet.from_file(
-    "shared-customXmlDataProperties.xsd", search_paths=[_XMLT_SEARCH_PATH]
+SHARED_CXDP_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "shared-customXmlDataProperties.xsd", search_paths=[_XMLT_SEARCH_PATH]
+    )
 )
-SHARED_DPC_SCHEMAS = SchemaSet.from_file(
-    "shared-documentPropertiesCustom.xsd", search_paths=[_XMLT_SEARCH_PATH]
+SHARED_DPC_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "shared-documentPropertiesCustom.xsd", search_paths=[_XMLT_SEARCH_PATH]
+    )
 )
-SHARED_DPE_SCHEMAS = SchemaSet.from_file(
-    "shared-documentPropertiesExtended.xsd", search_paths=[_XMLT_SEARCH_PATH]
+SHARED_DPE_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "shared-documentPropertiesExtended.xsd",
+        search_paths=[_XMLT_SEARCH_PATH],
+    )
 )
-SHARED_DPVT_SCHEMAS = SchemaSet.from_file(
-    "shared-documentPropertiesVariantTypes.xsd",
-    search_paths=[_XMLT_SEARCH_PATH],
+SHARED_DPVT_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "shared-documentPropertiesVariantTypes.xsd",
+        search_paths=[_XMLT_SEARCH_PATH],
+    )
 )
-WML_SCHEMAS = SchemaSet.from_file("wml.xsd", search_paths=[_XMLT_SEARCH_PATH])
-MATH_SCHEMAS = SchemaSet.from_file(
-    "shared-math.xsd", search_paths=[_XMLT_SEARCH_PATH]
+WML_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file("wml.xsd", search_paths=[_XMLT_SEARCH_PATH])
 )
-DRAWING_SCHEMAS = SchemaSet.from_file(
-    "dml-wordprocessingDrawing.xsd", search_paths=[_XMLT_SEARCH_PATH]
+MATH_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file("shared-math.xsd", search_paths=[_XMLT_SEARCH_PATH])
+)
+DRAWING_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "dml-wordprocessingDrawing.xsd", search_paths=[_XMLT_SEARCH_PATH]
+    )
 )
