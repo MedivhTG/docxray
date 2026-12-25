@@ -1,4 +1,6 @@
 # docxray stuff
+# TODO: end file
+# docxray stuff
 from docxray2.ns import NAMESPACE
 from docxray2.resources.schemas.schemas import MATH_SCHEMAS
 from docxray2.xmlchemy import Nsmap
@@ -30,6 +32,11 @@ class CT_Acc(OxmlNSMath):
     pass
 
 
+# TODO: end
+class CT_MathPr(OxmlNSMath):
+    pass
+
+
 # -------------------- ELEMENTS --------------------
 
 
@@ -42,6 +49,10 @@ class E_OMath(CT_OMath, tag="oMath"):
 
 
 class E_Acc(CT_Acc, tag="acc"):
+    pass
+
+
+class E_MathPr(CT_MathPr, tag="mathPr"):
     pass
 
 

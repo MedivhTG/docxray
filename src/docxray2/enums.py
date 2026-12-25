@@ -971,3 +971,26 @@ class SE_TARGET_SCREEN_SZ(StrEnum):
     SZ_1600_1200 = "1600x1200"
     SZ_1800_1440 = "1800x1440"
     SZ_1920_1200 = "1920x1200"
+
+
+class SE_CHARACTER_SPACING(StrEnum):
+    DO_NOT_COMPRESS = "doNotCompress"
+    COMPRESS_PUNCTUATION = "compressPunctuation"
+    COMPRESS_PUNCTUATION_AND_JAPANESE_KANA = (
+        "compressPunctuationAndJapaneseKana"
+    )
+
+
+class SE_WML_COLOR_SCHEME_INDEX(StrEnum):
+    DARK1 = "dark1"
+    LIGHT1 = "light1"
+    DARK2 = "dark2"
+    LIGHT2 = "light2"
+    ACCENT1 = "accent1"
+    ACCENT2 = "accent2"
+    ACCENT3 = "accent3"
+    ACCENT4 = "accent4"
+    ACCENT5 = "accent5"
+    ACCENT6 = "accent6"
+    HYPERLINK = "hyperlink"
+    FOLLOWED_HYPERLINK = "followedHyperlink"

@@ -1,5 +1,6 @@
 # mypy: disable-error-code="arg-type"
 # mypy: disable-error-code="return-value"
+# ty: ignore[invalid-explicit-return]
 from __future__ import annotations
 
 from datetime import datetime
@@ -19,7 +20,9 @@ from docxray2.xmlchemy import AttrOpt, AttrReq, Nsmap
 
 from .dml_wd import E_Anchor, E_Inline
 from .parser import Oxml
+from .shared_cxsp import E_SchemaLibrary
 from .shared_math import (
+    E_MathPr,
     E_OMath,
     E_OMathPara,
     EG_OMathMathElements,
@@ -2828,8 +2831,537 @@ class CT_DocVar(OxmlNSWml):
     val = AttrReq()
 
 
-# TODO: end
 class CT_DocVars(OxmlNSWml):
+    @property
+    def docVars(self) -> list[E_DocVar]:
+        return self.many(E_DocVar)
+
+
+class CT_DocRsids(OxmlNSWml):
+    @property
+    def rsidRoot(self) -> E_RsidRoot | None:
+        return self.one_or_none(E_RsidRoot)
+
+    @property
+    def rsids(self) -> list[E_Rsid]:
+        return self.many(E_Rsid)
+
+
+class CT_CharacterSpacing(OxmlNSWml):
+    val = AttrReq[E.SE_CHARACTER_SPACING]()
+
+
+class CT_SaveThroughXslt(OxmlNSWml):
+    id = AttrOpt("r:id")
+    solutionID = AttrOpt()
+
+
+class CT_RPrDefault(OxmlNSWml):
+    @property
+    def rPr(self) -> E_RPr | None:
+        return self.one_or_none(E_RPr)
+
+
+class CT_PPrDefault(OxmlNSWml):
+    @property
+    def pPr(self) -> E_PPrGeneral | None:
+        return self.one_or_none(E_PPrGeneral)
+
+
+class CT_DocDefaults(OxmlNSWml):
+    @property
+    def rPrDefault(self) -> E_RPrDefault | None:
+        return self.one_or_none(E_RPrDefault)
+
+    @property
+    def pPrDefault(self) -> E_PPrDefault | None:
+        return self.one_or_none(E_PPrDefault)
+
+
+class CT_ColorSchemeMapping(OxmlNSWml):
+    bg1 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    t1 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    bg2 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    t2 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    accent1 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    accent2 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    accent3 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    accent4 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    accent5 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    accent6 = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    hyperlink = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+    followedHyperlink = AttrOpt[E.SE_WML_COLOR_SCHEME_INDEX]()
+
+
+class CT_ReadingModeInkLockDown(OxmlNSWml):
+    actualPg = AttrReq[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    w = AttrReq[int]()
+    h = AttrReq[int]()
+    fontSz = AttrReq[int | str]()
+
+
+class CT_WriteProtection(OxmlNSWml):
+    recommended = AttrOpt[bool | E.SE_ON_OFF_1](serializer=ST_OnOff)
+    # AG_Password
+    algorithmName = AttrOpt()
+    hashValue = AttrOpt[bytes](serializer=xs_base64_binary)
+    saltValue = AttrOpt[bytes](serializer=xs_base64_binary)
+    spinCount = AttrOpt[int]()
+    # AG_TransitionalPassword
+    cryptProviderType = AttrOpt[E.SE_CRYPT_PROV]()
+    cryptAlgorithmClass = AttrOpt[E.SE_ALG_CLASS]()
+    cryptAlgorithmType = AttrOpt[E.SE_ALG_TYPE]()
+    cryptAlgorithmSid = AttrOpt[int]()
+    cryptSpinCount = AttrOpt[int]()
+    cryptProvider = AttrOpt()
+    algIdExt = AttrOpt[bytes](serializer=xs_hex_binary)
+    algIdExtSource = AttrOpt()
+    cryptProviderTypeExt = AttrOpt[bytes](serializer=xs_hex_binary)
+    cryptProviderTypeExtSource = AttrOpt()
+    hash = AttrOpt[bytes](serializer=xs_base64_binary)
+    salt = AttrOpt[bytes](serializer=xs_base64_binary)
+
+
+class CT_Settings(OxmlNSWml):
+    @property
+    def writeProtection(self) -> E_WriteProtection | None:
+        return self.one_or_none(E_WriteProtection)
+
+    @property
+    def view(self) -> E_View | None:
+        return self.one_or_none(E_View)
+
+    @property
+    def zoom(self) -> E_Zoom | None:
+        return self.one_or_none(E_Zoom)
+
+    @property
+    def removePersonalInformation(self) -> E_RemovePersonalInformation | None:
+        return self.one_or_none(E_RemovePersonalInformation)
+
+    @property
+    def removeDateAndTime(self) -> E_RemoveDateAndTime | None:
+        return self.one_or_none(E_RemoveDateAndTime)
+
+    @property
+    def doNotDisplayPageBoundaries(
+        self,
+    ) -> E_DoNotDisplayPageBoundaries | None:
+        return self.one_or_none(E_DoNotDisplayPageBoundaries)
+
+    @property
+    def displayBackgroundShape(self) -> E_DisplayBackgroundShape | None:
+        return self.one_or_none(E_DisplayBackgroundShape)
+
+    @property
+    def printPostScriptOverText(self) -> E_PrintPostScriptOverText | None:
+        return self.one_or_none(E_PrintPostScriptOverText)
+
+    @property
+    def printFractionalCharacterWidth(
+        self,
+    ) -> E_PrintFractionalCharacterWidth | None:
+        return self.one_or_none(E_PrintFractionalCharacterWidth)
+
+    @property
+    def printFormsData(self) -> E_PrintFormsData | None:
+        return self.one_or_none(E_PrintFormsData)
+
+    @property
+    def embedTrueTypeFonts(self) -> E_EmbedTrueTypeFonts | None:
+        return self.one_or_none(E_EmbedTrueTypeFonts)
+
+    @property
+    def embedSystemFonts(self) -> E_EmbedSystemFonts | None:
+        return self.one_or_none(E_EmbedSystemFonts)
+
+    @property
+    def saveSubsetFonts(self) -> E_SaveSubsetFonts | None:
+        return self.one_or_none(E_SaveSubsetFonts)
+
+    @property
+    def saveFormsData(self) -> E_SaveFormsData | None:
+        return self.one_or_none(E_SaveFormsData)
+
+    @property
+    def mirrorMargins(self) -> E_MirrorMargins | None:
+        return self.one_or_none(E_MirrorMargins)
+
+    @property
+    def alignBordersAndEdges(self) -> E_AlignBordersAndEdges | None:
+        return self.one_or_none(E_AlignBordersAndEdges)
+
+    @property
+    def bordersDoNotSurroundHeader(
+        self,
+    ) -> E_BordersDoNotSurroundHeader | None:
+        return self.one_or_none(E_BordersDoNotSurroundHeader)
+
+    @property
+    def bordersDoNotSurroundFooter(
+        self,
+    ) -> E_BordersDoNotSurroundFooter | None:
+        return self.one_or_none(E_BordersDoNotSurroundFooter)
+
+    @property
+    def gutterAtTop(self) -> E_GutterAtTop | None:
+        return self.one_or_none(E_GutterAtTop)
+
+    @property
+    def hideSpellingErrors(self) -> E_HideSpellingErrors | None:
+        return self.one_or_none(E_HideSpellingErrors)
+
+    @property
+    def hideGrammaticalErrors(self) -> E_HideGrammaticalErrors | None:
+        return self.one_or_none(E_HideGrammaticalErrors)
+
+    @property
+    def activeWritingStyle(self) -> list[E_ActiveWritingStyle]:
+        return self.one_or_none(E_ActiveWritingStyle)
+
+    @property
+    def proofState(self) -> E_ProofState | None:
+        return self.one_or_none(E_ProofState)
+
+    @property
+    def formsDesign(self) -> E_FormsDesign | None:
+        return self.one_or_none(E_FormsDesign)
+
+    @property
+    def attachedTemplate(self) -> E_AttachedTemplate | None:
+        return self.one_or_none(E_AttachedTemplate)
+
+    @property
+    def linkStyles(self) -> E_LinkStyles | None:
+        return self.one_or_none(E_LinkStyles)
+
+    @property
+    def stylePaneFormatFilter(self) -> E_StylePaneFormatFilter | None:
+        return self.one_or_none(E_StylePaneFormatFilter)
+
+    @property
+    def stylePaneSortMethod(self) -> E_StylePaneSortMethod | None:
+        return self.one_or_none(E_StylePaneSortMethod)
+
+    @property
+    def documentType(self) -> E_DocumentType | None:
+        return self.one_or_none(E_DocumentType)
+
+    @property
+    def mailMerge(self) -> E_MailMerge | None:
+        return self.one_or_none(E_MailMerge)
+
+    @property
+    def revisionView(self) -> E_RevisionView | None:
+        return self.one_or_none(E_RevisionView)
+
+    @property
+    def trackRevisions(self) -> E_TrackRevisions | None:
+        return self.one_or_none(E_TrackRevisions)
+
+    @property
+    def doNotTrackMoves(self) -> E_DoNotTrackMoves | None:
+        return self.one_or_none(E_DoNotTrackMoves)
+
+    @property
+    def doNotTrackFormatting(self) -> E_DoNotTrackFormatting | None:
+        return self.one_or_none(E_DoNotTrackFormatting)
+
+    @property
+    def documentProtection(self) -> E_DocumentProtection | None:
+        return self.one_or_none(E_DocumentProtection)
+
+    @property
+    def autoFormatOverride(self) -> E_AutoFormatOverride | None:
+        return self.one_or_none(E_AutoFormatOverride)
+
+    @property
+    def styleLockTheme(self) -> E_StyleLockTheme | None:
+        return self.one_or_none(E_StyleLockTheme)
+
+    @property
+    def styleLockQFSet(self) -> E_StyleLockQFSet | None:
+        return self.one_or_none(E_StyleLockQFSet)
+
+    @property
+    def defaultTabStop(self) -> E_DefaultTabStop | None:
+        return self.one_or_none(E_DefaultTabStop)
+
+    @property
+    def autoHyphenation(self) -> E_AutoHyphenation | None:
+        return self.one_or_none(E_AutoHyphenation)
+
+    @property
+    def consecutiveHyphenLimit(self) -> E_ConsecutiveHyphenLimit | None:
+        return self.one_or_none(E_ConsecutiveHyphenLimit)
+
+    @property
+    def hyphenationZone(self) -> E_HyphenationZone | None:
+        return self.one_or_none(E_HyphenationZone)
+
+    @property
+    def doNotHyphenateCaps(self) -> E_DoNotHyphenateCaps | None:
+        return self.one_or_none(E_DoNotHyphenateCaps)
+
+    @property
+    def showEnvelope(self) -> E_ShowEnvelope | None:
+        return self.one_or_none(E_ShowEnvelope)
+
+    @property
+    def summaryLength(self) -> E_SummaryLength | None:
+        return self.one_or_none(E_SummaryLength)
+
+    @property
+    def clickAndTypeStyle(self) -> E_ClickAndTypeStyle | None:
+        return self.one_or_none(E_ClickAndTypeStyle)
+
+    @property
+    def defaultTableStyle(self) -> E_DefaultTableStyle | None:
+        return self.one_or_none(E_DefaultTableStyle)
+
+    @property
+    def evenAndOddHeaders(self) -> E_EvenAndOddHeaders | None:
+        return self.one_or_none(E_EvenAndOddHeaders)
+
+    @property
+    def bookFoldRevPrinting(self) -> E_BookFoldRevPrinting | None:
+        return self.one_or_none(E_BookFoldRevPrinting)
+
+    @property
+    def bookFoldPrinting(self) -> E_BookFoldPrinting | None:
+        return self.one_or_none(E_BookFoldPrinting)
+
+    @property
+    def bookFoldPrintingSheets(self) -> E_BookFoldPrintingSheets | None:
+        return self.one_or_none(E_BookFoldPrintingSheets)
+
+    @property
+    def drawingGridHorizontalSpacing(
+        self,
+    ) -> E_DrawingGridHorizontalSpacing | None:
+        return self.one_or_none(E_DrawingGridHorizontalSpacing)
+
+    @property
+    def drawingGridVerticalSpacing(
+        self,
+    ) -> E_DrawingGridVerticalSpacing | None:
+        return self.one_or_none(E_DrawingGridVerticalSpacing)
+
+    @property
+    def displayHorizontalDrawingGridEvery(
+        self,
+    ) -> E_DisplayHorizontalDrawingGridEvery | None:
+        return self.one_or_none(E_DisplayHorizontalDrawingGridEvery)
+
+    @property
+    def displayVerticalDrawingGridEvery(
+        self,
+    ) -> E_DisplayVerticalDrawingGridEvery | None:
+        return self.one_or_none(E_DisplayVerticalDrawingGridEvery)
+
+    @property
+    def doNotUseMarginsForDrawingGridOrigin(
+        self,
+    ) -> E_DoNotUseMarginsForDrawingGridOrigin | None:
+        return self.one_or_none(E_DoNotUseMarginsForDrawingGridOrigin)
+
+    @property
+    def drawingGridHorizontalOrigin(
+        self,
+    ) -> E_DrawingGridHorizontalOrigin | None:
+        return self.one_or_none(E_DrawingGridHorizontalOrigin)
+
+    @property
+    def drawingGridVerticalOrigin(self) -> E_DrawingGridVerticalOrigin | None:
+        return self.one_or_none(E_DrawingGridVerticalOrigin)
+
+    @property
+    def doNotShadeFormData(self) -> E_DoNotShadeFormData | None:
+        return self.one_or_none(E_DoNotShadeFormData)
+
+    @property
+    def noPunctuationKerning(self) -> E_NoPunctuationKerning | None:
+        return self.one_or_none(E_NoPunctuationKerning)
+
+    @property
+    def characterSpacingControl(self) -> E_CharacterSpacingControl | None:
+        return self.one_or_none(E_CharacterSpacingControl)
+
+    @property
+    def printTwoOnOne(self) -> E_PrintTwoOnOne | None:
+        return self.one_or_none(E_PrintTwoOnOne)
+
+    @property
+    def strictFirstAndLastChars(self) -> E_StrictFirstAndLastChars | None:
+        return self.one_or_none(E_StrictFirstAndLastChars)
+
+    @property
+    def noLineBreaksAfter(self) -> E_NoLineBreaksAfter | None:
+        return self.one_or_none(E_NoLineBreaksAfter)
+
+    @property
+    def noLineBreaksBefore(self) -> E_NoLineBreaksBefore | None:
+        return self.one_or_none(E_NoLineBreaksBefore)
+
+    @property
+    def savePreviewPicture(self) -> E_SavePreviewPicture | None:
+        return self.one_or_none(E_SavePreviewPicture)
+
+    @property
+    def doNotValidateAgainstSchema(
+        self,
+    ) -> E_DoNotValidateAgainstSchema | None:
+        return self.one_or_none(E_DoNotValidateAgainstSchema)
+
+    @property
+    def saveInvalidXml(self) -> E_SaveInvalidXml | None:
+        return self.one_or_none(E_SaveInvalidXml)
+
+    @property
+    def ignoreMixedContent(self) -> E_IgnoreMixedContent | None:
+        return self.one_or_none(E_IgnoreMixedContent)
+
+    @property
+    def alwaysShowPlaceholderText(self) -> E_AlwaysShowPlaceholderText | None:
+        return self.one_or_none(E_AlwaysShowPlaceholderText)
+
+    @property
+    def doNotDemarcateInvalidXml(self) -> E_DoNotDemarcateInvalidXml | None:
+        return self.one_or_none(E_DoNotDemarcateInvalidXml)
+
+    @property
+    def saveXmlDataOnly(self) -> E_SaveXmlDataOnly | None:
+        return self.one_or_none(E_SaveXmlDataOnly)
+
+    @property
+    def useXSLTWhenSaving(self) -> E_UseXsltWhenSaving | None:
+        return self.one_or_none(E_UseXsltWhenSaving)
+
+    @property
+    def saveThroughXslt(self) -> E_SaveThroughXslt | None:
+        return self.one_or_none(E_SaveThroughXslt)
+
+    @property
+    def showXMLTags(self) -> E_ShowXmlTags | None:
+        return self.one_or_none(E_ShowXmlTags)
+
+    @property
+    def alwaysMergeEmptyNamespace(self) -> E_AlwaysMergeEmptyNamespace | None:
+        return self.one_or_none(E_AlwaysMergeEmptyNamespace)
+
+    @property
+    def updateFields(self) -> E_UpdateFields | None:
+        return self.one_or_none(E_UpdateFields)
+
+    @property
+    def hdrShapeDefaults(self) -> E_HdrShapeDefaults | None:
+        return self.one_or_none(E_HdrShapeDefaults)
+
+    @property
+    def footnotePr(self) -> E_FootnotePr | None:
+        return self.one_or_none(E_FootnotePr)
+
+    @property
+    def endnotePr(self) -> E_EndnotePr | None:
+        return self.one_or_none(E_EndnotePr)
+
+    @property
+    def compat(self) -> E_Compat | None:
+        return self.one_or_none(E_Compat)
+
+    @property
+    def docVars(self) -> E_DocVars | None:
+        return self.one_or_none(E_DocVars)
+
+    @property
+    def rsids(self) -> E_Rsids | None:
+        return self.one_or_none(E_Rsids)
+
+    @property
+    def mathPr(self) -> E_MathPr | None:
+        return self.one_or_none(E_MathPr)
+
+    @property
+    def attachedSchema(self) -> list[E_AttachedSchema]:
+        return self.one_or_none(E_AttachedSchema)
+
+    @property
+    def themeFontLang(self) -> E_ThemeFontLang | None:
+        return self.one_or_none(E_ThemeFontLang)
+
+    @property
+    def clrSchemeMapping(self) -> E_ClrSchemeMapping | None:
+        return self.one_or_none(E_ClrSchemeMapping)
+
+    @property
+    def doNotIncludeSubdocsInStats(
+        self,
+    ) -> E_DoNotIncludeSubdocsInStats | None:
+        return self.one_or_none(E_DoNotIncludeSubdocsInStats)
+
+    @property
+    def doNotAutoCompressPictures(self) -> E_DoNotAutoCompressPictures | None:
+        return self.one_or_none(E_DoNotAutoCompressPictures)
+
+    @property
+    def forceUpgrade(self) -> E_ForceUpgrade | None:
+        return self.one_or_none(E_ForceUpgrade)
+
+    @property
+    def captions(self) -> E_Captions | None:
+        return self.one_or_none(E_Captions)
+
+    @property
+    def readModeInkLockDown(self) -> E_ReadModeInkLockDown | None:
+        return self.one_or_none(E_ReadModeInkLockDown)
+
+    @property
+    def smartTagType(self) -> list[E_SmartTagType]:
+        return self.one_or_none(E_SmartTagType)
+
+    @property
+    def schemaLibrary(self) -> E_SchemaLibrary | None:
+        return self.one_or_none(E_SchemaLibrary)
+
+    @property
+    def shapeDefaults(self) -> E_ShapeDefaults | None:
+        return self.one_or_none(E_ShapeDefaults)
+
+    @property
+    def doNotEmbedSmartTags(self) -> E_DoNotEmbedSmartTags | None:
+        return self.one_or_none(E_DoNotEmbedSmartTags)
+
+    @property
+    def decimalSymbol(self) -> E_DecimalSymbol | None:
+        return self.one_or_none(E_DecimalSymbol)
+
+    @property
+    def listSeparator(self) -> E_ListSeparator | None:
+        return self.one_or_none(E_ListSeparator)
+
+
+# TODO: end
+class CT_StylePaneFilter(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_StyleSort(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_Captions(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_SmartTagType(OxmlNSWml):
+    pass
+
+
+# TODO: end
+class CT_ShapeDefaults(OxmlNSWml):
     pass
 
 
@@ -4606,6 +5138,430 @@ class E_CompatSetting(CT_CompatSetting, tag="compatSetting"):
     pass
 
 
+class E_DocVar(CT_DocVar, tag="docVar"):
+    pass
+
+
+class E_RsidRoot(CT_LongHexNumber, tag="rsidRoot"):
+    pass
+
+
+class E_Rsid(CT_LongHexNumber, tag="rsid"):
+    pass
+
+
+class E_PPrGeneral(CT_PPrGeneral, tag="pPr"):
+    pass
+
+
+class E_RPrDefault(CT_RPrDefault, tag="rPrDefault"):
+    pass
+
+
+class E_PPrDefault(CT_PPrDefault, tag="pPrDefault"):
+    pass
+
+
+class E_WriteProtection(CT_WriteProtection, tag="writeProtection"):
+    pass
+
+
+class E_View(CT_View, tag="view"):
+    pass
+
+
+class E_Zoom(CT_Zoom, tag="zoom"):
+    pass
+
+
+class E_RemovePersonalInformation(CT_OnOff, tag="removePersonalInformation"):
+    pass
+
+
+class E_RemoveDateAndTime(CT_OnOff, tag="removeDateAndTime"):
+    pass
+
+
+class E_DoNotDisplayPageBoundaries(CT_OnOff, tag="doNotDisplayPageBoundaries"):
+    pass
+
+
+class E_DisplayBackgroundShape(CT_OnOff, tag="displayBackgroundShape"):
+    pass
+
+
+class E_PrintPostScriptOverText(CT_OnOff, tag="printPostScriptOverText"):
+    pass
+
+
+class E_PrintFractionalCharacterWidth(
+    CT_OnOff, tag="printFractionalCharacterWidth"
+):
+    pass
+
+
+class E_PrintFormsData(CT_OnOff, tag="printFormsData"):
+    pass
+
+
+class E_EmbedTrueTypeFonts(CT_OnOff, tag="embedTrueTypeFonts"):
+    pass
+
+
+class E_EmbedSystemFonts(CT_OnOff, tag="embedSystemFonts"):
+    pass
+
+
+class E_SaveSubsetFonts(CT_OnOff, tag="saveSubsetFonts"):
+    pass
+
+
+class E_SaveFormsData(CT_OnOff, tag="saveFormsData"):
+    pass
+
+
+class E_MirrorMargins(CT_OnOff, tag="mirrorMargins"):
+    pass
+
+
+class E_AlignBordersAndEdges(CT_OnOff, tag="alignBordersAndEdges"):
+    pass
+
+
+class E_BordersDoNotSurroundHeader(CT_OnOff, tag="bordersDoNotSurroundHeader"):
+    pass
+
+
+class E_BordersDoNotSurroundFooter(CT_OnOff, tag="bordersDoNotSurroundFooter"):
+    pass
+
+
+class E_GutterAtTop(CT_OnOff, tag="gutterAtTop"):
+    pass
+
+
+class E_HideSpellingErrors(CT_OnOff, tag="hideSpellingErrors"):
+    pass
+
+
+class E_HideGrammaticalErrors(CT_OnOff, tag="hideGrammaticalErrors"):
+    pass
+
+
+class E_ActiveWritingStyle(CT_WritingStyle, tag="activeWritingStyle"):
+    pass
+
+
+class E_ProofState(CT_Proof, tag="proofState"):
+    pass
+
+
+class E_FormsDesign(CT_OnOff, tag="formsDesign"):
+    pass
+
+
+class E_AttachedTemplate(CT_Rel, tag="attachedTemplate"):
+    pass
+
+
+class E_LinkStyles(CT_OnOff, tag="linkStyles"):
+    pass
+
+
+class E_StylePaneFormatFilter(CT_StylePaneFilter, tag="stylePaneFormatFilter"):
+    pass
+
+
+class E_StylePaneSortMethod(CT_StyleSort, tag="stylePaneSortMethod"):
+    pass
+
+
+class E_DocumentType(CT_DocType, tag="documentType"):
+    pass
+
+
+class E_MailMerge(CT_MailMerge, tag="mailMerge"):
+    pass
+
+
+class E_RevisionView(CT_TrackChangesView, tag="revisionView"):
+    pass
+
+
+class E_TrackRevisions(CT_OnOff, tag="trackRevisions"):
+    pass
+
+
+class E_DoNotTrackMoves(CT_OnOff, tag="doNotTrackMoves"):
+    pass
+
+
+class E_DoNotTrackFormatting(CT_OnOff, tag="doNotTrackFormatting"):
+    pass
+
+
+class E_DocumentProtection(CT_DocProtect, tag="documentProtection"):
+    pass
+
+
+class E_AutoFormatOverride(CT_OnOff, tag="autoFormatOverride"):
+    pass
+
+
+class E_StyleLockTheme(CT_OnOff, tag="styleLockTheme"):
+    pass
+
+
+class E_StyleLockQFSet(CT_OnOff, tag="styleLockQFSet"):
+    pass
+
+
+class E_DefaultTabStop(CT_TwipsMeasure, tag="defaultTabStop"):
+    pass
+
+
+class E_AutoHyphenation(CT_OnOff, tag="autoHyphenation"):
+    pass
+
+
+class E_ConsecutiveHyphenLimit(CT_DecimalNumber, tag="consecutiveHyphenLimit"):
+    pass
+
+
+class E_HyphenationZone(CT_TwipsMeasure, tag="hyphenationZone"):
+    pass
+
+
+class E_DoNotHyphenateCaps(CT_OnOff, tag="doNotHyphenateCaps"):
+    pass
+
+
+class E_ShowEnvelope(CT_OnOff, tag="showEnvelope"):
+    pass
+
+
+class E_SummaryLength(CT_DecimalNumberOrPrecent, tag="summaryLength"):
+    pass
+
+
+class E_ClickAndTypeStyle(CT_String, tag="clickAndTypeStyle"):
+    pass
+
+
+class E_DefaultTableStyle(CT_String, tag="defaultTableStyle"):
+    pass
+
+
+class E_EvenAndOddHeaders(CT_OnOff, tag="evenAndOddHeaders"):
+    pass
+
+
+class E_BookFoldRevPrinting(CT_OnOff, tag="bookFoldRevPrinting"):
+    pass
+
+
+class E_BookFoldPrinting(CT_OnOff, tag="bookFoldPrinting"):
+    pass
+
+
+class E_BookFoldPrintingSheets(CT_DecimalNumber, tag="bookFoldPrintingSheets"):
+    pass
+
+
+class E_DrawingGridHorizontalSpacing(
+    CT_TwipsMeasure, tag="drawingGridHorizontalSpacing"
+):
+    pass
+
+
+class E_DrawingGridVerticalSpacing(
+    CT_TwipsMeasure, tag="drawingGridVerticalSpacing"
+):
+    pass
+
+
+class E_DisplayHorizontalDrawingGridEvery(
+    CT_DecimalNumber, tag="displayHorizontalDrawingGridEvery"
+):
+    pass
+
+
+class E_DisplayVerticalDrawingGridEvery(
+    CT_DecimalNumber, tag="displayVerticalDrawingGridEvery"
+):
+    pass
+
+
+class E_DoNotUseMarginsForDrawingGridOrigin(
+    CT_OnOff, tag="doNotUseMarginsForDrawingGridOrigin"
+):
+    pass
+
+
+class E_DrawingGridHorizontalOrigin(
+    CT_TwipsMeasure, tag="drawingGridHorizontalOrigin"
+):
+    pass
+
+
+class E_DrawingGridVerticalOrigin(
+    CT_TwipsMeasure, tag="drawingGridVerticalOrigin"
+):
+    pass
+
+
+class E_DoNotShadeFormData(CT_OnOff, tag="doNotShadeFormData"):
+    pass
+
+
+class E_NoPunctuationKerning(CT_OnOff, tag="noPunctuationKerning"):
+    pass
+
+
+class E_CharacterSpacingControl(
+    CT_CharacterSpacing, tag="characterSpacingControl"
+):
+    pass
+
+
+class E_PrintTwoOnOne(CT_OnOff, tag="printTwoOnOne"):
+    pass
+
+
+class E_StrictFirstAndLastChars(CT_OnOff, tag="strictFirstAndLastChars"):
+    pass
+
+
+class E_NoLineBreaksAfter(CT_Kinsoku, tag="noLineBreaksAfter"):
+    pass
+
+
+class E_NoLineBreaksBefore(CT_Kinsoku, tag="noLineBreaksBefore"):
+    pass
+
+
+class E_SavePreviewPicture(CT_OnOff, tag="savePreviewPicture"):
+    pass
+
+
+class E_DoNotValidateAgainstSchema(CT_OnOff, tag="doNotValidateAgainstSchema"):
+    pass
+
+
+class E_SaveInvalidXml(CT_OnOff, tag="saveInvalidXml"):
+    pass
+
+
+class E_IgnoreMixedContent(CT_OnOff, tag="ignoreMixedContent"):
+    pass
+
+
+class E_AlwaysShowPlaceholderText(CT_OnOff, tag="alwaysShowPlaceholderText"):
+    pass
+
+
+class E_DoNotDemarcateInvalidXml(CT_OnOff, tag="doNotDemarcateInvalidXml"):
+    pass
+
+
+class E_SaveXmlDataOnly(CT_OnOff, tag="saveXmlDataOnly"):
+    pass
+
+
+class E_UseXsltWhenSaving(CT_OnOff, tag="useXSLTWhenSaving"):
+    pass
+
+
+class E_SaveThroughXslt(CT_SaveThroughXslt, tag="saveThroughXslt"):
+    pass
+
+
+class E_ShowXmlTags(CT_OnOff, tag="showXMLTags"):
+    pass
+
+
+class E_AlwaysMergeEmptyNamespace(CT_OnOff, tag="alwaysMergeEmptyNamespace"):
+    pass
+
+
+class E_UpdateFields(CT_OnOff, tag="updateFields"):
+    pass
+
+
+class E_HdrShapeDefaults(CT_ShapeDefaults, tag="hdrShapeDefaults"):
+    pass
+
+
+class E_EndnotePr(CT_EdnDocProps, tag="endnotePr"):
+    pass
+
+
+class E_Compat(CT_Compat, tag="compat"):
+    pass
+
+
+class E_DocVars(CT_DocVars, tag="docVars"):
+    pass
+
+
+class E_Rsids(CT_DocRsids, tag="rsids"):
+    pass
+
+
+class E_AttachedSchema(CT_String, tag="attachedSchema"):
+    pass
+
+
+class E_ThemeFontLang(CT_Language, tag="themeFontLang"):
+    pass
+
+
+class E_ClrSchemeMapping(CT_ColorSchemeMapping, tag="clrSchemeMapping"):
+    pass
+
+
+class E_DoNotIncludeSubdocsInStats(CT_OnOff, tag="doNotIncludeSubdocsInStats"):
+    pass
+
+
+class E_DoNotAutoCompressPictures(CT_OnOff, tag="doNotAutoCompressPictures"):
+    pass
+
+
+class E_ForceUpgrade(CT_Empty, tag="forceUpgrade"):
+    pass
+
+
+class E_Captions(CT_Captions, tag="captions"):
+    pass
+
+
+class E_ReadModeInkLockDown(
+    CT_ReadingModeInkLockDown, tag="readModeInkLockDown"
+):
+    pass
+
+
+class E_SmartTagType(CT_SmartTagType, tag="smartTagType"):
+    pass
+
+
+class E_ShapeDefaults(CT_ShapeDefaults, tag="shapeDefaults"):
+    pass
+
+
+class E_DoNotEmbedSmartTags(CT_OnOff, tag="doNotEmbedSmartTags"):
+    pass
+
+
+class E_DecimalSymbol(CT_String, tag="decimalSymbol"):
+    pass
+
+
+class E_ListSeparator(CT_String, tag="listSeparator"):
+    pass
+
+
 EG_RangeMarkupElements = [
     E_BookmarkStart,
     E_BookmarkEnd,
@@ -4711,18 +5667,86 @@ SdtPrKind = [
     E_Bibliography,
 ]
 
-type EG_RangeMarkupElements_T = E_BookmarkStart | E_BookmarkEnd | E_MoveFromRangeStart | E_MoveFromRangeEnd | E_MoveToRangeStart | E_MoveToRangeEnd | E_CommentRangeStart | E_CommentRangeEnd | E_CustomXmlInsRangeStart | E_CustomXmlInsRangeEnd | E_CustomXmlDelRangeStart | E_CustomXmlDelRangeEnd | E_CustomXmlMoveFromRangeStart | E_CustomXmlMoveFromRangeEnd | E_CustomXmlMoveToRangeStart | E_CustomXmlMoveToRangeEnd
+type EG_RangeMarkupElements_T = (
+    E_BookmarkStart
+    | E_BookmarkEnd
+    | E_MoveFromRangeStart
+    | E_MoveFromRangeEnd
+    | E_MoveToRangeStart
+    | E_MoveToRangeEnd
+    | E_CommentRangeStart
+    | E_CommentRangeEnd
+    | E_CustomXmlInsRangeStart
+    | E_CustomXmlInsRangeEnd
+    | E_CustomXmlDelRangeStart
+    | E_CustomXmlDelRangeEnd
+    | E_CustomXmlMoveFromRangeStart
+    | E_CustomXmlMoveFromRangeEnd
+    | E_CustomXmlMoveToRangeStart
+    | E_CustomXmlMoveToRangeEnd
+)
 type EG_MathContent_T = E_OMathPara | E_OMath
-type EG_RunLevelElts_T = E_ProofErr | E_PermStart | E_PermEnd | EG_RangeMarkupElements_T | E_InsChange | E_Del | E_MoveFromRunTrackChange | E_MoveToRunTrackChange | EG_MathContent_T
-type EG_ContentBlockContent_T = E_CustomXmlBlock | E_Sdt | E_P | E_Tbl | EG_RunLevelElts_T
+type EG_RunLevelElts_T = (
+    E_ProofErr
+    | E_PermStart
+    | E_PermEnd
+    | EG_RangeMarkupElements_T
+    | E_InsChange
+    | E_Del
+    | E_MoveFromRunTrackChange
+    | E_MoveToRunTrackChange
+    | EG_MathContent_T
+)
+type EG_ContentBlockContent_T = (
+    E_CustomXmlBlock | E_Sdt | E_P | E_Tbl | EG_RunLevelElts_T
+)
 type EG_BlockLevelChunkElts_T = EG_ContentBlockContent_T
 type EG_BlockLevelElts_T = EG_BlockLevelChunkElts_T | E_AltChunk
 # TODO: end
 type EG_ContentRunContent_T = E_CustomXmlRun
 # TODO: end
 type EG_PContent_T = EG_ContentRunContent_T
-type EG_RunInnerContent_T = E_Br | E_T | E_ContentPart | E_DelText | E_InstrText | E_DelInstrText | E_NoBreakHyphen | E_SoftHyphen | E_DayShort | E_MonthShort | E_YearShort | E_DayLong | E_MonthLong | E_YearLong | E_AnnotationRef | E_FootnoteRef | E_EndnoteRef | E_Separator | E_ContinuationSeparator | E_Sym | E_PgNum | E_Cr | E_Tab | E_Object | E_Pict | E_FldChar | E_Ruby | E_FootnoteReference | E_EndnoteReference | E_CommentReference | E_Drawing | E_PTab | E_LastRenderedPageBreak
-type EG_ParaRPrTrackChanges_T = E_InsTrackChange | E_DelTrackChange | E_MoveFromTrackChange | E_MoveToTrackChange
+type EG_RunInnerContent_T = (
+    E_Br
+    | E_T
+    | E_ContentPart
+    | E_DelText
+    | E_InstrText
+    | E_DelInstrText
+    | E_NoBreakHyphen
+    | E_SoftHyphen
+    | E_DayShort
+    | E_MonthShort
+    | E_YearShort
+    | E_DayLong
+    | E_MonthLong
+    | E_YearLong
+    | E_AnnotationRef
+    | E_FootnoteRef
+    | E_EndnoteRef
+    | E_Separator
+    | E_ContinuationSeparator
+    | E_Sym
+    | E_PgNum
+    | E_Cr
+    | E_Tab
+    | E_Object
+    | E_Pict
+    | E_FldChar
+    | E_Ruby
+    | E_FootnoteReference
+    | E_EndnoteReference
+    | E_CommentReference
+    | E_Drawing
+    | E_PTab
+    | E_LastRenderedPageBreak
+)
+type EG_ParaRPrTrackChanges_T = (
+    E_InsTrackChange
+    | E_DelTrackChange
+    | E_MoveFromTrackChange
+    | E_MoveToTrackChange
+)
 # TODO: end
 type EG_ContentRowContent_T = EG_RunLevelElts_T
 # TODO: end

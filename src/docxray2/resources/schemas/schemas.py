@@ -87,3 +87,9 @@ DRAWING_SCHEMAS = SchemaMapping(
         "dml-wordprocessingDrawing.xsd", search_paths=[_XMLT_SEARCH_PATH]
     )
 )
+SCHEMA_LIBRARY_SCHEMAS = SchemaMapping(
+    SchemaSet.from_file(
+        "shared-customXmlSchemaProperties.xsd",
+        search_paths=[_XMLT_SEARCH_PATH],
+    )
+)
